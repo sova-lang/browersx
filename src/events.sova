@@ -1,0 +1,50 @@
+package browserx on frontend
+
+/// onClick attaches a click handler to the element. Returns a teardown closure that, when
+/// invoked, removes the listener. The returned closure is safe to call multiple times - it
+/// only detaches once.
+func onClick(el: Element, handler: func(e: MouseEvent)): func() {
+    let raw: any = __bxAddListener(el.handle, "click", handler)
+    return func() {
+        __bxRemoveListener(el.handle, "click", raw)
+    }
+}
+
+/// onInput is the dual for text input change events. The handler receives an InputEvent.
+func onInput(el: Element, handler: func(e: InputEvent)): func() {
+    let raw: any = __bxAddListener(el.handle, "input", handler)
+    return func() {
+        __bxRemoveListener(el.handle, "input", raw)
+    }
+}
+
+/// onSubmit mirrors form submission. Calling preventDefault() inside the handler keeps the
+/// page from navigating away, which is the typical pattern for SPA-style forms.
+func onSubmit(el: Element, handler: func(e: Event)): func() {
+    let raw: any = __bxAddListener(el.handle, "submit", handler)
+    return func() {
+        __bxRemoveListener(el.handle, "submit", raw)
+    }
+}
+
+/// on is the generic event binder for everything onClick/onInput/onSubmit don't cover.
+/// The handler receives a generic Event - cast via the underlying handle if you need a
+/// subtype's methods.
+func listen(el: Element, eventName: string, handler: func(e: Event)): func() {
+    let raw: any = __bxAddListener(el.handle, eventName, handler)
+    return func() {
+        __bxRemoveListener(el.handle, eventName, raw)
+    }
+}
+
+extern {
+    /// __bxAddListener wraps the user's Sova callback in a JS thunk that constructs a typed
+    /// Sova Event wrapper around the underlying event, then invokes the callback. The thunk
+    /// is returned so __bxRemoveListener can later detach the exact-same reference.
+    func __bxAddListener(h: any, eventType: string, cb: any): any = {
+        frontend: "(h, t, cb) => { const thunk = (e) => cb({ handle: e }); h.addEventListener(t, thunk); return thunk; }"
+    }
+    func __bxRemoveListener(h: any, eventType: string, thunk: any) = {
+        frontend: "(h, t, thunk) => h.removeEventListener(t, thunk)"
+    }
+}

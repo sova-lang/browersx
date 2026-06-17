@@ -1,0 +1,444 @@
+package browserx on frontend
+
+/// Blob - generated WebIDL binding. From FileAPI spec.
+type Blob {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute size: unsigned long long
+    func size(): int {
+        return __bx_Blob_get_size(this.handle)
+    }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_Blob_get_type_(this.handle)
+    }
+
+    /// IDL operation slice
+    func slice(start: int, end: int, contentType: string): Blob {
+        return new Blob(__bx_Blob_slice(this.handle, start, end, contentType))
+    }
+
+    /// IDL operation stream
+    func stream(): any {
+        return __bx_Blob_stream(this.handle)
+    }
+
+    /// IDL operation text
+    func text(): string {
+        return __bx_Blob_text(this.handle)
+    }
+
+    /// IDL operation arrayBuffer
+    func arrayBuffer(): any {
+        return __bx_Blob_arrayBuffer(this.handle)
+    }
+
+    /// IDL operation textStream
+    func textStream(): any {
+        return __bx_Blob_textStream(this.handle)
+    }
+
+    /// IDL operation bytes
+    func bytes(): any {
+        return __bx_Blob_bytes(this.handle)
+    }
+}
+
+/// Blob factory - WebIDL constructor binding.
+func newBlob(blobParts: []any, options: any): Blob {
+    return new Blob(__bx_Blob_construct(blobParts, options))
+}
+
+extern {
+    func __bx_Blob_get_size(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.size)"
+    }
+    func __bx_Blob_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_Blob_slice(h: any, start: int, end: int, contentType: string): Blob = {
+        frontend: "(h, start, end, contentType) => (h == null ? undefined : h.slice(start, end, contentType))"
+    }
+    func __bx_Blob_stream(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.stream())"
+    }
+    async func __bx_Blob_text(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.text())"
+    }
+    async func __bx_Blob_arrayBuffer(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
+    }
+    func __bx_Blob_textStream(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.textStream())"
+    }
+    async func __bx_Blob_bytes(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.bytes())"
+    }
+    func __bx_Blob_construct(blobParts: []any, options: any): any = {
+        frontend: "(blobParts, options) => new Blob(blobParts, options)"
+    }
+}
+
+/// inherits Blob
+/// File - generated WebIDL binding. From FileAPI spec.
+type File {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute size: unsigned long long
+    func size(): int {
+        return __bx_File_get_size(this.handle)
+    }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_File_get_type_(this.handle)
+    }
+
+    /// IDL operation slice
+    func slice(start: int, end: int, contentType: string): Blob {
+        return new Blob(__bx_File_slice(this.handle, start, end, contentType))
+    }
+
+    /// IDL operation stream
+    func stream(): any {
+        return __bx_File_stream(this.handle)
+    }
+
+    /// IDL operation text
+    func text(): string {
+        return __bx_File_text(this.handle)
+    }
+
+    /// IDL operation arrayBuffer
+    func arrayBuffer(): any {
+        return __bx_File_arrayBuffer(this.handle)
+    }
+
+    /// IDL operation textStream
+    func textStream(): any {
+        return __bx_File_textStream(this.handle)
+    }
+
+    /// IDL operation bytes
+    func bytes(): any {
+        return __bx_File_bytes(this.handle)
+    }
+
+    /// IDL attribute name: DOMString
+    func name(): string {
+        return __bx_File_get_name(this.handle)
+    }
+
+    /// IDL attribute lastModified: long long
+    func lastModified(): int {
+        return __bx_File_get_lastModified(this.handle)
+    }
+
+    /// IDL attribute webkitRelativePath: USVString
+    func webkitRelativePath(): string {
+        return __bx_File_get_webkitRelativePath(this.handle)
+    }
+}
+
+/// File factory - WebIDL constructor binding.
+func newFile(fileBits: []any, fileName: string, options: any): File {
+    return new File(__bx_File_construct(fileBits, fileName, options))
+}
+
+extern {
+    func __bx_File_get_size(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.size)"
+    }
+    func __bx_File_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_File_slice(h: any, start: int, end: int, contentType: string): Blob = {
+        frontend: "(h, start, end, contentType) => (h == null ? undefined : h.slice(start, end, contentType))"
+    }
+    func __bx_File_stream(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.stream())"
+    }
+    async func __bx_File_text(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.text())"
+    }
+    async func __bx_File_arrayBuffer(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
+    }
+    func __bx_File_textStream(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.textStream())"
+    }
+    async func __bx_File_bytes(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.bytes())"
+    }
+    func __bx_File_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+    func __bx_File_get_lastModified(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.lastModified)"
+    }
+    func __bx_File_get_webkitRelativePath(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.webkitRelativePath)"
+    }
+    func __bx_File_construct(fileBits: []any, fileName: string, options: any): any = {
+        frontend: "(fileBits, fileName, options) => new File(fileBits, fileName, options)"
+    }
+}
+
+/// FileList - generated WebIDL binding. From FileAPI spec.
+type FileList {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation item
+    func item(index: int): option<File> {
+        return new File(__bx_FileList_item(this.handle, index))
+    }
+
+    /// IDL attribute length: unsigned long
+    func length(): int {
+        return __bx_FileList_get_length(this.handle)
+    }
+
+    /// IDL indexed getter - returns the element at `index` or none when out of bounds.
+    func at(index: int): option<File> {
+        let v = __bx_FileList_at(this.handle, index)
+        if v == none {
+            return none
+        }
+        return new File(v)
+    }
+}
+
+extern {
+    func __bx_FileList_item(h: any, index: int): option<File> = {
+        frontend: "(h, index) => (h == null ? undefined : h.item(index))"
+    }
+    func __bx_FileList_get_length(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.length)"
+    }
+    func __bx_FileList_at(h: any, index: int): any = {
+        frontend: "(h, i) => (h == null ? undefined : h[i])"
+    }
+}
+
+/// inherits EventTarget
+/// FileReader - generated WebIDL binding. From FileAPI spec.
+type FileReader {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_FileReader_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_FileReader_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_FileReader_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_FileReader_when_(this.handle, type_, options)
+    }
+
+    /// IDL operation readAsArrayBuffer
+    func readAsArrayBuffer(blob: Blob) {
+        __bx_FileReader_readAsArrayBuffer(this.handle, blob)
+    }
+
+    /// IDL operation readAsBinaryString
+    func readAsBinaryString(blob: Blob) {
+        __bx_FileReader_readAsBinaryString(this.handle, blob)
+    }
+
+    /// IDL operation readAsText
+    func readAsText(blob: Blob, encoding: string) {
+        __bx_FileReader_readAsText(this.handle, blob, encoding)
+    }
+
+    /// IDL operation readAsDataURL
+    func readAsDataURL(blob: Blob) {
+        __bx_FileReader_readAsDataURL(this.handle, blob)
+    }
+
+    /// IDL operation abort
+    func abort() {
+        __bx_FileReader_abort(this.handle)
+    }
+
+    /// IDL attribute readyState: unsigned short
+    func readyState(): int {
+        return __bx_FileReader_get_readyState(this.handle)
+    }
+
+    /// IDL attribute result: [object Object],[object Object]
+    func result(): any {
+        return __bx_FileReader_get_result(this.handle)
+    }
+
+    /// IDL attribute error: DOMException
+    func error(): option<DOMException> {
+        return new DOMException(__bx_FileReader_get_error(this.handle))
+    }
+
+    /// IDL attribute onloadstart: EventHandler
+    func onloadstart(): option<func(event: Event): any> {
+        return __bx_FileReader_get_onloadstart(this.handle)
+    }
+
+    func setOnloadstart(v: option<func(event: Event): any>) {
+        __bx_FileReader_set_onloadstart(this.handle, v)
+    }
+
+    /// IDL attribute onprogress: EventHandler
+    func onprogress(): option<func(event: Event): any> {
+        return __bx_FileReader_get_onprogress(this.handle)
+    }
+
+    func setOnprogress(v: option<func(event: Event): any>) {
+        __bx_FileReader_set_onprogress(this.handle, v)
+    }
+
+    /// IDL attribute onload: EventHandler
+    func onload(): option<func(event: Event): any> {
+        return __bx_FileReader_get_onload(this.handle)
+    }
+
+    func setOnload(v: option<func(event: Event): any>) {
+        __bx_FileReader_set_onload(this.handle, v)
+    }
+
+    /// IDL attribute onabort: EventHandler
+    func onabort(): option<func(event: Event): any> {
+        return __bx_FileReader_get_onabort(this.handle)
+    }
+
+    func setOnabort(v: option<func(event: Event): any>) {
+        __bx_FileReader_set_onabort(this.handle, v)
+    }
+
+    /// IDL attribute onerror: EventHandler
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_FileReader_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_FileReader_set_onerror(this.handle, v)
+    }
+
+    /// IDL attribute onloadend: EventHandler
+    func onloadend(): option<func(event: Event): any> {
+        return __bx_FileReader_get_onloadend(this.handle)
+    }
+
+    func setOnloadend(v: option<func(event: Event): any>) {
+        __bx_FileReader_set_onloadend(this.handle, v)
+    }
+}
+
+/// FileReader.EMPTY - WebIDL const
+const FileReader_EMPTY: int = 0
+/// FileReader.LOADING - WebIDL const
+const FileReader_LOADING: int = 1
+/// FileReader.DONE - WebIDL const
+const FileReader_DONE: int = 2
+
+/// FileReader factory - WebIDL constructor binding.
+func newFileReader(): FileReader {
+    return new FileReader(__bx_FileReader_construct())
+}
+
+extern {
+    func __bx_FileReader_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_FileReader_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_FileReader_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_FileReader_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_FileReader_readAsArrayBuffer(h: any, blob: Blob) = {
+        frontend: "(h, blob) => { if (h != null) h.readAsArrayBuffer(blob.handle); }"
+    }
+    func __bx_FileReader_readAsBinaryString(h: any, blob: Blob) = {
+        frontend: "(h, blob) => { if (h != null) h.readAsBinaryString(blob.handle); }"
+    }
+    func __bx_FileReader_readAsText(h: any, blob: Blob, encoding: string) = {
+        frontend: "(h, blob, encoding) => { if (h != null) h.readAsText(blob.handle, encoding); }"
+    }
+    func __bx_FileReader_readAsDataURL(h: any, blob: Blob) = {
+        frontend: "(h, blob) => { if (h != null) h.readAsDataURL(blob.handle); }"
+    }
+    func __bx_FileReader_abort(h: any) = {
+        frontend: "(h) => { if (h != null) h.abort(); }"
+    }
+    func __bx_FileReader_get_readyState(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.readyState)"
+    }
+    func __bx_FileReader_get_result(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.result)"
+    }
+    func __bx_FileReader_get_error(h: any): option<DOMException> = {
+        frontend: "(h) => (h == null ? undefined : h.error)"
+    }
+    func __bx_FileReader_get_onloadstart(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onloadstart)"
+    }
+    func __bx_FileReader_set_onloadstart(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onloadstart = v; }"
+    }
+    func __bx_FileReader_get_onprogress(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onprogress)"
+    }
+    func __bx_FileReader_set_onprogress(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onprogress = v; }"
+    }
+    func __bx_FileReader_get_onload(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onload)"
+    }
+    func __bx_FileReader_set_onload(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onload = v; }"
+    }
+    func __bx_FileReader_get_onabort(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onabort)"
+    }
+    func __bx_FileReader_set_onabort(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onabort = v; }"
+    }
+    func __bx_FileReader_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_FileReader_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+    func __bx_FileReader_get_onloadend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onloadend)"
+    }
+    func __bx_FileReader_set_onloadend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onloadend = v; }"
+    }
+    func __bx_FileReader_construct(): any = {
+        frontend: "() => new FileReader()"
+    }
+}

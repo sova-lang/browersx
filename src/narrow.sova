@@ -1,0 +1,113 @@
+package browserx on frontend
+
+/// asHTMLElement narrows an Element to HTMLElement (covers every HTML tag). Returns none
+/// when the underlying handle is an SVG/MathML element or a custom element that doesn't
+/// inherit from HTMLElement.
+func asHTMLElement(el: Element): option<HTMLElement> {
+    if !__bxIsInstance(el.handle, "HTMLElement") { return none }
+    return new HTMLElement(el.handle)
+}
+
+/// asInput narrows to HTMLInputElement (`<input>` tags).
+func asInput(el: Element): option<HTMLInputElement> {
+    if !__bxIsInstance(el.handle, "HTMLInputElement") { return none }
+    return new HTMLInputElement(el.handle)
+}
+
+/// asButton narrows to HTMLButtonElement (`<button>` tags).
+func asButton(el: Element): option<HTMLButtonElement> {
+    if !__bxIsInstance(el.handle, "HTMLButtonElement") { return none }
+    return new HTMLButtonElement(el.handle)
+}
+
+/// asForm narrows to HTMLFormElement.
+func asForm(el: Element): option<HTMLFormElement> {
+    if !__bxIsInstance(el.handle, "HTMLFormElement") { return none }
+    return new HTMLFormElement(el.handle)
+}
+
+/// asSelect narrows to HTMLSelectElement.
+func asSelect(el: Element): option<HTMLSelectElement> {
+    if !__bxIsInstance(el.handle, "HTMLSelectElement") { return none }
+    return new HTMLSelectElement(el.handle)
+}
+
+/// asTextarea narrows to HTMLTextAreaElement.
+func asTextarea(el: Element): option<HTMLTextAreaElement> {
+    if !__bxIsInstance(el.handle, "HTMLTextAreaElement") { return none }
+    return new HTMLTextAreaElement(el.handle)
+}
+
+/// asAnchor narrows to HTMLAnchorElement (`<a>` tags).
+func asAnchor(el: Element): option<HTMLAnchorElement> {
+    if !__bxIsInstance(el.handle, "HTMLAnchorElement") { return none }
+    return new HTMLAnchorElement(el.handle)
+}
+
+/// asImage narrows to HTMLImageElement (`<img>` tags).
+func asImage(el: Element): option<HTMLImageElement> {
+    if !__bxIsInstance(el.handle, "HTMLImageElement") { return none }
+    return new HTMLImageElement(el.handle)
+}
+
+/// asCanvas narrows to HTMLCanvasElement (`<canvas>` tags).
+func asCanvas(el: Element): option<HTMLCanvasElement> {
+    if !__bxIsInstance(el.handle, "HTMLCanvasElement") { return none }
+    return new HTMLCanvasElement(el.handle)
+}
+
+/// asDialog narrows to HTMLDialogElement (`<dialog>` tags).
+func asDialog(el: Element): option<HTMLDialogElement> {
+    if !__bxIsInstance(el.handle, "HTMLDialogElement") { return none }
+    return new HTMLDialogElement(el.handle)
+}
+
+/// asTemplate narrows to HTMLTemplateElement (`<template>` tags).
+func asTemplate(el: Element): option<HTMLTemplateElement> {
+    if !__bxIsInstance(el.handle, "HTMLTemplateElement") { return none }
+    return new HTMLTemplateElement(el.handle)
+}
+
+/// asIframe narrows to HTMLIFrameElement (`<iframe>` tags).
+func asIframe(el: Element): option<HTMLIFrameElement> {
+    if !__bxIsInstance(el.handle, "HTMLIFrameElement") { return none }
+    return new HTMLIFrameElement(el.handle)
+}
+
+/// asVideo narrows to HTMLVideoElement.
+func asVideo(el: Element): option<HTMLVideoElement> {
+    if !__bxIsInstance(el.handle, "HTMLVideoElement") { return none }
+    return new HTMLVideoElement(el.handle)
+}
+
+/// asAudio narrows to HTMLAudioElement.
+func asAudio(el: Element): option<HTMLAudioElement> {
+    if !__bxIsInstance(el.handle, "HTMLAudioElement") { return none }
+    return new HTMLAudioElement(el.handle)
+}
+
+/// asMedia narrows to HTMLMediaElement - the shared base of `<video>` and `<audio>`.
+/// Use this when the code only needs play/pause/currentTime semantics and doesn't care
+/// whether the element is a video or an audio.
+func asMedia(el: Element): option<HTMLMediaElement> {
+    if !__bxIsInstance(el.handle, "HTMLMediaElement") { return none }
+    return new HTMLMediaElement(el.handle)
+}
+
+/// tagName reads the underlying handle's HTML tag in upper-case (`"DIV"`, `"INPUT"`,
+/// ...). The browser's normal contract - useful when narrowing by tag rather than by class.
+func tagName(el: Element): string {
+    return __bxTagName(el.handle)
+}
+
+extern {
+    /// __bxIsInstance does a single `handle instanceof globalThis[className]` check, guarded
+    /// against missing globals so the helper still returns false in non-browser runtimes
+    /// (Node-side smoke tests, server-rendered pre-checks) instead of throwing.
+    func __bxIsInstance(h: any, className: string): bool = {
+        frontend: "(h, c) => { if (h == null) return false; const ctor = globalThis[c]; if (typeof ctor !== 'function') return false; return h instanceof ctor; }"
+    }
+    func __bxTagName(h: any): string = {
+        frontend: "(h) => (h == null ? '' : (h.tagName || ''))"
+    }
+}

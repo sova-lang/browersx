@@ -1,0 +1,56 @@
+package browserx on frontend
+
+/// document returns the global Document instance wrapped in the generated Sova type. The
+/// underlying JS handle is the page's actual document; calling document() repeatedly returns
+/// fresh wrappers around the same handle (handles compare by reference inside the JS engine,
+/// so two wrappers around the same document still work the same way).
+func document(): Document {
+    return new Document(__bxDocumentHandle())
+}
+
+/// window returns the global Window instance.
+func window(): Window {
+    return new Window(__bxWindowHandle())
+}
+
+/// alert displays a native browser alert with the given message - thin shortcut for
+/// window().alert(msg).
+func alert(msg: string) {
+    __bxAlert(msg)
+}
+
+/// log writes to the browser console. Mirrors console.log; uses any so values of any Sova type
+/// flow through.
+func log(value: any) {
+    __bxConsoleLog(value)
+}
+
+/// warn / err are the corresponding console.warn / console.error variants.
+func warn(value: any) {
+    __bxConsoleWarn(value)
+}
+
+func err(value: any) {
+    __bxConsoleError(value)
+}
+
+extern {
+    func __bxDocumentHandle(): any = {
+        frontend: "() => document"
+    }
+    func __bxWindowHandle(): any = {
+        frontend: "() => window"
+    }
+    func __bxAlert(msg: string) = {
+        frontend: "(m) => window.alert(m)"
+    }
+    func __bxConsoleLog(v: any) = {
+        frontend: "(v) => console.log(v)"
+    }
+    func __bxConsoleWarn(v: any) = {
+        frontend: "(v) => console.warn(v)"
+    }
+    func __bxConsoleError(v: any) = {
+        frontend: "(v) => console.error(v)"
+    }
+}

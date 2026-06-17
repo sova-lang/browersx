@@ -1,0 +1,55 @@
+package browserx on frontend
+
+import "std/streams"
+
+/// query finds the first element matching the CSS selector, or none. Thin typed wrapper
+/// around document.querySelector that returns the element as a typed Element wrapper.
+func query(selector: string): option<Element> {
+    let h = __bxQuery(selector)
+    if h == none {
+        return none
+    }
+    return new Element(h)
+}
+
+/// queryAll returns every element matching the selector as a Stream<Element>. Snapshot at
+/// call time; subsequent DOM mutations do not affect the stream.
+func queryAll(selector: string): streams.Stream<Element> {
+    let handles = __bxQueryAll(selector)
+    let out: []Element = [ ]
+    for h in handles {
+        out = out + [new Element(h)]
+    }
+    return streams.of(out)
+}
+
+/// byId returns the element with the given id, or none. Wrapper around
+/// document.getElementById that types its return as an Element.
+func byId(id: string): option<Element> {
+    let h = __bxById(id)
+    if h == none {
+        return none
+    }
+    return new Element(h)
+}
+
+/// create makes a new detached element of the given tag. Returns the wrapper around the
+/// freshly-constructed JS Element.
+func create(tagName: string): Element {
+    return new Element(__bxCreate(tagName))
+}
+
+extern {
+    func __bxQuery(selector: string): any = {
+        frontend: "(s) => document.querySelector(s)"
+    }
+    func __bxQueryAll(selector: string): []any = {
+        frontend: "(s) => Array.from(document.querySelectorAll(s))"
+    }
+    func __bxById(id: string): any = {
+        frontend: "(i) => document.getElementById(i)"
+    }
+    func __bxCreate(tagName: string): any = {
+        frontend: "(t) => document.createElement(t)"
+    }
+}

@@ -1,0 +1,496 @@
+package browserx on frontend
+
+/// Headers - generated WebIDL binding. From fetch spec.
+type Headers {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation append
+    func append(name: string, value: string) {
+        __bx_Headers_append(this.handle, name, value)
+    }
+
+    /// IDL operation delete
+    func delete(name: string) {
+        __bx_Headers_delete(this.handle, name)
+    }
+
+    /// IDL operation get
+    func get(name: string): option<string> {
+        return __bx_Headers_get(this.handle, name)
+    }
+
+    /// IDL operation getSetCookie
+    func getSetCookie(): []string {
+        return __bx_Headers_getSetCookie(this.handle)
+    }
+
+    /// IDL operation has
+    func has(name: string): bool {
+        return __bx_Headers_has(this.handle, name)
+    }
+
+    /// IDL operation set
+    func set(name: string, value: string) {
+        __bx_Headers_set(this.handle, name, value)
+    }
+
+    /// Pair-iteration protocol - yields the next (key, value) entry, auto-reset on end-of-stream.
+    func next(): option<(string, string)> {
+        let entry = __bx_Headers_iterAt(this.handle, this._iterCursor)
+        if entry == none {
+            this._iterCursor = 0
+            return none
+        }
+        this._iterCursor = this._iterCursor + 1
+        let k = (entry as map<int, any>)[0] as string
+        let v = (entry as map<int, any>)[1] as string
+        return (k, v)
+    }
+}
+
+/// Headers factory - WebIDL constructor binding.
+func newHeaders(init: any): Headers {
+    return new Headers(__bx_Headers_construct(init))
+}
+
+extern {
+    func __bx_Headers_append(h: any, name: string, value: string) = {
+        frontend: "(h, name, value) => { if (h != null) h.append(name, value); }"
+    }
+    func __bx_Headers_delete(h: any, name: string) = {
+        frontend: "(h, name) => { if (h != null) h.delete(name); }"
+    }
+    func __bx_Headers_get(h: any, name: string): option<string> = {
+        frontend: "(h, name) => (h == null ? undefined : h.get(name))"
+    }
+    func __bx_Headers_getSetCookie(h: any): []string = {
+        frontend: "(h) => (h == null ? undefined : h.getSetCookie())"
+    }
+    func __bx_Headers_has(h: any, name: string): bool = {
+        frontend: "(h, name) => (h == null ? undefined : h.has(name))"
+    }
+    func __bx_Headers_set(h: any, name: string, value: string) = {
+        frontend: "(h, name, value) => { if (h != null) h.set(name, value); }"
+    }
+    func __bx_Headers_iterAt(h: any, i: int): any = {
+        frontend: "(h, i) => { if (h == null) return undefined; if (i === 0 || h.__bxIterCache == null) { try { h.__bxIterCache = Array.from(h.entries ? h.entries() : []); } catch (e) { h.__bxIterCache = []; } } const arr = h.__bxIterCache; if (arr == null || i >= arr.length) return undefined; return arr[i]; }"
+    }
+    func __bx_Headers_construct(init: any): any = {
+        frontend: "(init) => new Headers(init)"
+    }
+}
+
+/// Request - generated WebIDL binding. From fetch spec.
+type Request {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute method: ByteString
+    func method(): string {
+        return __bx_Request_get_method(this.handle)
+    }
+
+    /// IDL attribute url: USVString
+    func url(): string {
+        return __bx_Request_get_url(this.handle)
+    }
+
+    /// IDL attribute headers: Headers
+    func headers(): Headers {
+        return new Headers(__bx_Request_get_headers(this.handle))
+    }
+
+    /// IDL attribute destination: RequestDestination
+    func destination(): RequestDestination {
+        return __bx_Request_get_destination(this.handle)
+    }
+
+    /// IDL attribute referrer: USVString
+    func referrer(): string {
+        return __bx_Request_get_referrer(this.handle)
+    }
+
+    /// IDL attribute referrerPolicy: ReferrerPolicy
+    func referrerPolicy(): ReferrerPolicy {
+        return __bx_Request_get_referrerPolicy(this.handle)
+    }
+
+    /// IDL attribute mode: RequestMode
+    func mode(): RequestMode {
+        return __bx_Request_get_mode(this.handle)
+    }
+
+    /// IDL attribute credentials: RequestCredentials
+    func credentials(): RequestCredentials {
+        return __bx_Request_get_credentials(this.handle)
+    }
+
+    /// IDL attribute cache: RequestCache
+    func cache(): RequestCache {
+        return __bx_Request_get_cache(this.handle)
+    }
+
+    /// IDL attribute redirect: RequestRedirect
+    func redirect(): RequestRedirect {
+        return __bx_Request_get_redirect(this.handle)
+    }
+
+    /// IDL attribute integrity: DOMString
+    func integrity(): string {
+        return __bx_Request_get_integrity(this.handle)
+    }
+
+    /// IDL attribute keepalive: boolean
+    func keepalive(): bool {
+        return __bx_Request_get_keepalive(this.handle)
+    }
+
+    /// IDL attribute isReloadNavigation: boolean
+    func isReloadNavigation(): bool {
+        return __bx_Request_get_isReloadNavigation(this.handle)
+    }
+
+    /// IDL attribute isHistoryNavigation: boolean
+    func isHistoryNavigation(): bool {
+        return __bx_Request_get_isHistoryNavigation(this.handle)
+    }
+
+    /// IDL attribute signal: AbortSignal
+    func signal(): AbortSignal {
+        return new AbortSignal(__bx_Request_get_signal(this.handle))
+    }
+
+    /// IDL attribute duplex: RequestDuplex
+    func duplex(): RequestDuplex {
+        return __bx_Request_get_duplex(this.handle)
+    }
+
+    /// IDL operation clone
+    func clone(): Request {
+        return new Request(__bx_Request_clone(this.handle))
+    }
+
+    /// IDL attribute targetAddressSpace: IPAddressSpace
+    func targetAddressSpace(): IPAddressSpace {
+        return __bx_Request_get_targetAddressSpace(this.handle)
+    }
+
+    /// IDL attribute body: ReadableStream
+    func body(): any {
+        return __bx_Request_get_body(this.handle)
+    }
+
+    /// IDL attribute bodyUsed: boolean
+    func bodyUsed(): bool {
+        return __bx_Request_get_bodyUsed(this.handle)
+    }
+
+    /// IDL operation arrayBuffer
+    func arrayBuffer(): any {
+        return __bx_Request_arrayBuffer(this.handle)
+    }
+
+    /// IDL operation blob
+    func blob(): Blob {
+        return new Blob(__bx_Request_blob(this.handle))
+    }
+
+    /// IDL operation bytes
+    func bytes(): any {
+        return __bx_Request_bytes(this.handle)
+    }
+
+    /// IDL operation formData
+    func formData(): FormData {
+        return new FormData(__bx_Request_formData(this.handle))
+    }
+
+    /// IDL operation json
+    func json(): any {
+        return __bx_Request_json(this.handle)
+    }
+
+    /// IDL operation text
+    func text(): string {
+        return __bx_Request_text(this.handle)
+    }
+
+    /// IDL operation textStream
+    func textStream(): any {
+        return __bx_Request_textStream(this.handle)
+    }
+}
+
+/// Request factory - WebIDL constructor binding.
+func newRequest(input: any, init: RequestInit): Request {
+    return new Request(__bx_Request_construct(input, init))
+}
+
+extern {
+    func __bx_Request_get_method(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.method)"
+    }
+    func __bx_Request_get_url(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.url)"
+    }
+    func __bx_Request_get_headers(h: any): Headers = {
+        frontend: "(h) => (h == null ? undefined : h.headers)"
+    }
+    func __bx_Request_get_destination(h: any): RequestDestination = {
+        frontend: "(h) => (h == null ? undefined : h.destination)"
+    }
+    func __bx_Request_get_referrer(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.referrer)"
+    }
+    func __bx_Request_get_referrerPolicy(h: any): ReferrerPolicy = {
+        frontend: "(h) => (h == null ? undefined : h.referrerPolicy)"
+    }
+    func __bx_Request_get_mode(h: any): RequestMode = {
+        frontend: "(h) => (h == null ? undefined : h.mode)"
+    }
+    func __bx_Request_get_credentials(h: any): RequestCredentials = {
+        frontend: "(h) => (h == null ? undefined : h.credentials)"
+    }
+    func __bx_Request_get_cache(h: any): RequestCache = {
+        frontend: "(h) => (h == null ? undefined : h.cache)"
+    }
+    func __bx_Request_get_redirect(h: any): RequestRedirect = {
+        frontend: "(h) => (h == null ? undefined : h.redirect)"
+    }
+    func __bx_Request_get_integrity(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.integrity)"
+    }
+    func __bx_Request_get_keepalive(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.keepalive)"
+    }
+    func __bx_Request_get_isReloadNavigation(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isReloadNavigation)"
+    }
+    func __bx_Request_get_isHistoryNavigation(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isHistoryNavigation)"
+    }
+    func __bx_Request_get_signal(h: any): AbortSignal = {
+        frontend: "(h) => (h == null ? undefined : h.signal)"
+    }
+    func __bx_Request_get_duplex(h: any): RequestDuplex = {
+        frontend: "(h) => (h == null ? undefined : h.duplex)"
+    }
+    func __bx_Request_clone(h: any): Request = {
+        frontend: "(h) => (h == null ? undefined : h.clone())"
+    }
+    func __bx_Request_get_targetAddressSpace(h: any): IPAddressSpace = {
+        frontend: "(h) => (h == null ? undefined : h.targetAddressSpace)"
+    }
+    func __bx_Request_get_body(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.body)"
+    }
+    func __bx_Request_get_bodyUsed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bodyUsed)"
+    }
+    async func __bx_Request_arrayBuffer(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
+    }
+    async func __bx_Request_blob(h: any): Blob = {
+        frontend: "(h) => (h == null ? undefined : h.blob())"
+    }
+    async func __bx_Request_bytes(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.bytes())"
+    }
+    async func __bx_Request_formData(h: any): FormData = {
+        frontend: "(h) => (h == null ? undefined : h.formData())"
+    }
+    async func __bx_Request_json(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.json())"
+    }
+    async func __bx_Request_text(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.text())"
+    }
+    func __bx_Request_textStream(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.textStream())"
+    }
+    func __bx_Request_construct(input: any, init: RequestInit): any = {
+        frontend: "(input, init) => new Request(input, init)"
+    }
+}
+
+/// Response - generated WebIDL binding. From fetch spec.
+type Response {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: ResponseType
+    func type_(): ResponseType {
+        return __bx_Response_get_type_(this.handle)
+    }
+
+    /// IDL attribute url: USVString
+    func url(): string {
+        return __bx_Response_get_url(this.handle)
+    }
+
+    /// IDL attribute redirected: boolean
+    func redirected(): bool {
+        return __bx_Response_get_redirected(this.handle)
+    }
+
+    /// IDL attribute status: unsigned short
+    func status(): int {
+        return __bx_Response_get_status(this.handle)
+    }
+
+    /// IDL attribute ok: boolean
+    func ok(): bool {
+        return __bx_Response_get_ok(this.handle)
+    }
+
+    /// IDL attribute statusText: ByteString
+    func statusText(): string {
+        return __bx_Response_get_statusText(this.handle)
+    }
+
+    /// IDL attribute headers: Headers
+    func headers(): Headers {
+        return new Headers(__bx_Response_get_headers(this.handle))
+    }
+
+    /// IDL operation clone
+    func clone(): Response {
+        return new Response(__bx_Response_clone(this.handle))
+    }
+
+    /// IDL attribute body: ReadableStream
+    func body(): any {
+        return __bx_Response_get_body(this.handle)
+    }
+
+    /// IDL attribute bodyUsed: boolean
+    func bodyUsed(): bool {
+        return __bx_Response_get_bodyUsed(this.handle)
+    }
+
+    /// IDL operation arrayBuffer
+    func arrayBuffer(): any {
+        return __bx_Response_arrayBuffer(this.handle)
+    }
+
+    /// IDL operation blob
+    func blob(): Blob {
+        return new Blob(__bx_Response_blob(this.handle))
+    }
+
+    /// IDL operation bytes
+    func bytes(): any {
+        return __bx_Response_bytes(this.handle)
+    }
+
+    /// IDL operation formData
+    func formData(): FormData {
+        return new FormData(__bx_Response_formData(this.handle))
+    }
+
+    /// IDL operation json
+    func json(): any {
+        return __bx_Response_json(this.handle)
+    }
+
+    /// IDL operation text
+    func text(): string {
+        return __bx_Response_text(this.handle)
+    }
+
+    /// IDL operation textStream
+    func textStream(): any {
+        return __bx_Response_textStream(this.handle)
+    }
+}
+
+/// Response factory - WebIDL constructor binding.
+func newResponse(body: any, init: ResponseInit): Response {
+    return new Response(__bx_Response_construct(body, init))
+}
+
+/// Response.error - WebIDL static method.
+func ResponseError(): Response {
+    return new Response(__bx_Response_static_error())
+}
+/// Response.redirect - WebIDL static method.
+func ResponseRedirect(url: string, status: int): Response {
+    return new Response(__bx_Response_static_redirect(url, status))
+}
+/// Response.json - WebIDL static method.
+func ResponseJson(data: any, init: ResponseInit): Response {
+    return new Response(__bx_Response_static_json(data, init))
+}
+
+extern {
+    func __bx_Response_get_type_(h: any): ResponseType = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_Response_get_url(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.url)"
+    }
+    func __bx_Response_get_redirected(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.redirected)"
+    }
+    func __bx_Response_get_status(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.status)"
+    }
+    func __bx_Response_get_ok(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.ok)"
+    }
+    func __bx_Response_get_statusText(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.statusText)"
+    }
+    func __bx_Response_get_headers(h: any): Headers = {
+        frontend: "(h) => (h == null ? undefined : h.headers)"
+    }
+    func __bx_Response_clone(h: any): Response = {
+        frontend: "(h) => (h == null ? undefined : h.clone())"
+    }
+    func __bx_Response_get_body(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.body)"
+    }
+    func __bx_Response_get_bodyUsed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bodyUsed)"
+    }
+    async func __bx_Response_arrayBuffer(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
+    }
+    async func __bx_Response_blob(h: any): Blob = {
+        frontend: "(h) => (h == null ? undefined : h.blob())"
+    }
+    async func __bx_Response_bytes(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.bytes())"
+    }
+    async func __bx_Response_formData(h: any): FormData = {
+        frontend: "(h) => (h == null ? undefined : h.formData())"
+    }
+    async func __bx_Response_json(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.json())"
+    }
+    async func __bx_Response_text(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.text())"
+    }
+    func __bx_Response_textStream(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.textStream())"
+    }
+    func __bx_Response_construct(body: any, init: ResponseInit): any = {
+        frontend: "(body, init) => new Response(body, init)"
+    }
+    func __bx_Response_static_error(): Response = {
+        frontend: "() => Response.error()"
+    }
+    func __bx_Response_static_redirect(url: string, status: int): Response = {
+        frontend: "(url, status) => Response.redirect(url, status)"
+    }
+    func __bx_Response_static_json(data: any, init: ResponseInit): Response = {
+        frontend: "(data, init) => Response.json(data, init)"
+    }
+}

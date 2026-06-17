@@ -1,0 +1,29 @@
+package browserx on frontend
+
+/// mediaMatches returns true when the given CSS media query currently matches the
+/// viewport (e.g. `mediaMatches("(prefers-color-scheme: dark)")`).
+func mediaMatches(query: string): bool {
+    return __bxMediaMatches(query)
+}
+
+/// mediaListen subscribes to changes in a media query. The callback fires immediately
+/// with the current matches state, then again each time the match flips. Returns a
+/// teardown closure.
+func mediaListen(query: string, callback: func(matches: bool)): func() {
+    let h = __bxMediaListen(query, callback)
+    return func() {
+        __bxMediaUnlisten(h)
+    }
+}
+
+extern {
+    func __bxMediaMatches(q: string): bool = {
+        frontend: "(q) => window.matchMedia(q).matches"
+    }
+    func __bxMediaListen(q: string, cb: any): any = {
+        frontend: "(q, cb) => { const mm = window.matchMedia(q); cb(mm.matches); const fn = (e) => cb(e.matches); mm.addEventListener('change', fn); return { mm, fn }; }"
+    }
+    func __bxMediaUnlisten(h: any) = {
+        frontend: "(h) => { if (h != null && h.mm != null && h.fn != null) h.mm.removeEventListener('change', h.fn); }"
+    }
+}

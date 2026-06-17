@@ -1,0 +1,397 @@
+package browserx on frontend
+
+/// CSSRule - generated WebIDL binding. From cssom spec.
+type CSSRule {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute cssText: CSSOMString
+    func cssText(): string {
+        return __bx_CSSRule_get_cssText(this.handle)
+    }
+
+    func setCssText(v: string) {
+        __bx_CSSRule_set_cssText(this.handle, v)
+    }
+
+    /// IDL attribute parentRule: CSSRule
+    func parentRule(): option<CSSRule> {
+        return new CSSRule(__bx_CSSRule_get_parentRule(this.handle))
+    }
+
+    /// IDL attribute parentStyleSheet: CSSStyleSheet
+    func parentStyleSheet(): option<CSSStyleSheet> {
+        return new CSSStyleSheet(__bx_CSSRule_get_parentStyleSheet(this.handle))
+    }
+
+    /// IDL attribute type: unsigned short
+    func type_(): int {
+        return __bx_CSSRule_get_type_(this.handle)
+    }
+}
+
+/// CSSRule.STYLE_RULE - WebIDL const
+const CSSRule_STYLE_RULE: int = 1
+/// CSSRule.CHARSET_RULE - WebIDL const
+const CSSRule_CHARSET_RULE: int = 2
+/// CSSRule.IMPORT_RULE - WebIDL const
+const CSSRule_IMPORT_RULE: int = 3
+/// CSSRule.MEDIA_RULE - WebIDL const
+const CSSRule_MEDIA_RULE: int = 4
+/// CSSRule.FONT_FACE_RULE - WebIDL const
+const CSSRule_FONT_FACE_RULE: int = 5
+/// CSSRule.PAGE_RULE - WebIDL const
+const CSSRule_PAGE_RULE: int = 6
+/// CSSRule.MARGIN_RULE - WebIDL const
+const CSSRule_MARGIN_RULE: int = 9
+/// CSSRule.NAMESPACE_RULE - WebIDL const
+const CSSRule_NAMESPACE_RULE: int = 10
+/// CSSRule.KEYFRAMES_RULE - WebIDL const
+const CSSRule_KEYFRAMES_RULE: int = 7
+/// CSSRule.KEYFRAME_RULE - WebIDL const
+const CSSRule_KEYFRAME_RULE: int = 8
+/// CSSRule.SUPPORTS_RULE - WebIDL const
+const CSSRule_SUPPORTS_RULE: int = 12
+/// CSSRule.COUNTER_STYLE_RULE - WebIDL const
+const CSSRule_COUNTER_STYLE_RULE: int = 11
+/// CSSRule.FONT_FEATURE_VALUES_RULE - WebIDL const
+const CSSRule_FONT_FEATURE_VALUES_RULE: int = 14
+
+extern {
+    func __bx_CSSRule_get_cssText(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.cssText)"
+    }
+    func __bx_CSSRule_set_cssText(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.cssText = v; }"
+    }
+    func __bx_CSSRule_get_parentRule(h: any): option<CSSRule> = {
+        frontend: "(h) => (h == null ? undefined : h.parentRule)"
+    }
+    func __bx_CSSRule_get_parentStyleSheet(h: any): option<CSSStyleSheet> = {
+        frontend: "(h) => (h == null ? undefined : h.parentStyleSheet)"
+    }
+    func __bx_CSSRule_get_type_(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+}
+
+/// CSSStyleDeclaration - generated WebIDL binding. From cssom spec.
+type CSSStyleDeclaration {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute cssText: CSSOMString
+    func cssText(): string {
+        return __bx_CSSStyleDeclaration_get_cssText(this.handle)
+    }
+
+    func setCssText(v: string) {
+        __bx_CSSStyleDeclaration_set_cssText(this.handle, v)
+    }
+
+    /// IDL attribute length: unsigned long
+    func length(): int {
+        return __bx_CSSStyleDeclaration_get_length(this.handle)
+    }
+
+    /// IDL operation item
+    func item(index: int): string {
+        return __bx_CSSStyleDeclaration_item(this.handle, index)
+    }
+
+    /// IDL operation getPropertyValue
+    func getPropertyValue(property: string): string {
+        return __bx_CSSStyleDeclaration_getPropertyValue(this.handle, property)
+    }
+
+    /// IDL operation getPropertyPriority
+    func getPropertyPriority(property: string): string {
+        return __bx_CSSStyleDeclaration_getPropertyPriority(this.handle, property)
+    }
+
+    /// IDL operation setProperty
+    func setProperty(property: string, value: string, priority: string) {
+        __bx_CSSStyleDeclaration_setProperty(this.handle, property, value, priority)
+    }
+
+    /// IDL operation removeProperty
+    func removeProperty(property: string): string {
+        return __bx_CSSStyleDeclaration_removeProperty(this.handle, property)
+    }
+
+    /// IDL attribute parentRule: CSSRule
+    func parentRule(): option<CSSRule> {
+        return new CSSRule(__bx_CSSStyleDeclaration_get_parentRule(this.handle))
+    }
+
+    /// IDL indexed getter - returns the element at `index` or none when out of bounds.
+    func at(index: int): option<string> {
+        return __bx_CSSStyleDeclaration_at(this.handle, index)
+    }
+}
+
+extern {
+    func __bx_CSSStyleDeclaration_get_cssText(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.cssText)"
+    }
+    func __bx_CSSStyleDeclaration_set_cssText(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.cssText = v; }"
+    }
+    func __bx_CSSStyleDeclaration_get_length(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.length)"
+    }
+    func __bx_CSSStyleDeclaration_item(h: any, index: int): string = {
+        frontend: "(h, index) => (h == null ? undefined : h.item(index))"
+    }
+    func __bx_CSSStyleDeclaration_getPropertyValue(h: any, property: string): string = {
+        frontend: "(h, property) => (h == null ? undefined : h.getPropertyValue(property))"
+    }
+    func __bx_CSSStyleDeclaration_getPropertyPriority(h: any, property: string): string = {
+        frontend: "(h, property) => (h == null ? undefined : h.getPropertyPriority(property))"
+    }
+    func __bx_CSSStyleDeclaration_setProperty(h: any, property: string, value: string, priority: string) = {
+        frontend: "(h, property, value, priority) => { if (h != null) h.setProperty(property, value, priority); }"
+    }
+    func __bx_CSSStyleDeclaration_removeProperty(h: any, property: string): string = {
+        frontend: "(h, property) => (h == null ? undefined : h.removeProperty(property))"
+    }
+    func __bx_CSSStyleDeclaration_get_parentRule(h: any): option<CSSRule> = {
+        frontend: "(h) => (h == null ? undefined : h.parentRule)"
+    }
+    func __bx_CSSStyleDeclaration_at(h: any, index: int): any = {
+        frontend: "(h, i) => (h == null ? undefined : h[i])"
+    }
+}
+
+/// inherits StyleSheet
+/// CSSStyleSheet - generated WebIDL binding. From cssom spec.
+type CSSStyleSheet {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: CSSOMString
+    func type_(): string {
+        return __bx_CSSStyleSheet_get_type_(this.handle)
+    }
+
+    /// IDL attribute href: USVString
+    func href(): option<string> {
+        return __bx_CSSStyleSheet_get_href(this.handle)
+    }
+
+    /// IDL attribute ownerNode: [object Object],[object Object]
+    func ownerNode(): any {
+        return __bx_CSSStyleSheet_get_ownerNode(this.handle)
+    }
+
+    /// IDL attribute parentStyleSheet: CSSStyleSheet
+    func parentStyleSheet(): option<CSSStyleSheet> {
+        return new CSSStyleSheet(__bx_CSSStyleSheet_get_parentStyleSheet(this.handle))
+    }
+
+    /// IDL attribute title: DOMString
+    func title(): option<string> {
+        return __bx_CSSStyleSheet_get_title(this.handle)
+    }
+
+    /// IDL attribute media: MediaList
+    func media(): any {
+        return __bx_CSSStyleSheet_get_media(this.handle)
+    }
+
+    /// IDL attribute disabled: boolean
+    func disabled(): bool {
+        return __bx_CSSStyleSheet_get_disabled(this.handle)
+    }
+
+    func setDisabled(v: bool) {
+        __bx_CSSStyleSheet_set_disabled(this.handle, v)
+    }
+
+    /// IDL attribute ownerRule: CSSRule
+    func ownerRule(): option<CSSRule> {
+        return new CSSRule(__bx_CSSStyleSheet_get_ownerRule(this.handle))
+    }
+
+    /// IDL attribute cssRules: CSSRuleList
+    func cssRules(): any {
+        return __bx_CSSStyleSheet_get_cssRules(this.handle)
+    }
+
+    /// IDL operation insertRule
+    func insertRule(rule: string, index: int): int {
+        return __bx_CSSStyleSheet_insertRule(this.handle, rule, index)
+    }
+
+    /// IDL operation deleteRule
+    func deleteRule(index: int) {
+        __bx_CSSStyleSheet_deleteRule(this.handle, index)
+    }
+
+    /// IDL operation replace
+    func replace(text: string): CSSStyleSheet {
+        return new CSSStyleSheet(__bx_CSSStyleSheet_replace(this.handle, text))
+    }
+
+    /// IDL operation replaceSync
+    func replaceSync(text: string) {
+        __bx_CSSStyleSheet_replaceSync(this.handle, text)
+    }
+
+    /// IDL attribute rules: CSSRuleList
+    func rules(): any {
+        return __bx_CSSStyleSheet_get_rules(this.handle)
+    }
+
+    /// IDL operation addRule
+    func addRule(selector: string, style: string, index: int): int {
+        return __bx_CSSStyleSheet_addRule(this.handle, selector, style, index)
+    }
+
+    /// IDL operation removeRule
+    func removeRule(index: int) {
+        __bx_CSSStyleSheet_removeRule(this.handle, index)
+    }
+}
+
+/// CSSStyleSheet factory - WebIDL constructor binding.
+func newCSSStyleSheet(options: any): CSSStyleSheet {
+    return new CSSStyleSheet(__bx_CSSStyleSheet_construct(options))
+}
+
+extern {
+    func __bx_CSSStyleSheet_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_CSSStyleSheet_get_href(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.href)"
+    }
+    func __bx_CSSStyleSheet_get_ownerNode(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.ownerNode)"
+    }
+    func __bx_CSSStyleSheet_get_parentStyleSheet(h: any): option<CSSStyleSheet> = {
+        frontend: "(h) => (h == null ? undefined : h.parentStyleSheet)"
+    }
+    func __bx_CSSStyleSheet_get_title(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.title)"
+    }
+    func __bx_CSSStyleSheet_get_media(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.media)"
+    }
+    func __bx_CSSStyleSheet_get_disabled(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.disabled)"
+    }
+    func __bx_CSSStyleSheet_set_disabled(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.disabled = v; }"
+    }
+    func __bx_CSSStyleSheet_get_ownerRule(h: any): option<CSSRule> = {
+        frontend: "(h) => (h == null ? undefined : h.ownerRule)"
+    }
+    func __bx_CSSStyleSheet_get_cssRules(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.cssRules)"
+    }
+    func __bx_CSSStyleSheet_insertRule(h: any, rule: string, index: int): int = {
+        frontend: "(h, rule, index) => (h == null ? undefined : h.insertRule(rule, index))"
+    }
+    func __bx_CSSStyleSheet_deleteRule(h: any, index: int) = {
+        frontend: "(h, index) => { if (h != null) h.deleteRule(index); }"
+    }
+    async func __bx_CSSStyleSheet_replace(h: any, text: string): CSSStyleSheet = {
+        frontend: "(h, text) => (h == null ? undefined : h.replace(text))"
+    }
+    func __bx_CSSStyleSheet_replaceSync(h: any, text: string) = {
+        frontend: "(h, text) => { if (h != null) h.replaceSync(text); }"
+    }
+    func __bx_CSSStyleSheet_get_rules(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.rules)"
+    }
+    func __bx_CSSStyleSheet_addRule(h: any, selector: string, style: string, index: int): int = {
+        frontend: "(h, selector, style, index) => (h == null ? undefined : h.addRule(selector, style, index))"
+    }
+    func __bx_CSSStyleSheet_removeRule(h: any, index: int) = {
+        frontend: "(h, index) => { if (h != null) h.removeRule(index); }"
+    }
+    func __bx_CSSStyleSheet_construct(options: any): any = {
+        frontend: "(options) => new CSSStyleSheet(options)"
+    }
+}
+
+/// StyleSheet - generated WebIDL binding. From cssom spec.
+type StyleSheet {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: CSSOMString
+    func type_(): string {
+        return __bx_StyleSheet_get_type_(this.handle)
+    }
+
+    /// IDL attribute href: USVString
+    func href(): option<string> {
+        return __bx_StyleSheet_get_href(this.handle)
+    }
+
+    /// IDL attribute ownerNode: [object Object],[object Object]
+    func ownerNode(): any {
+        return __bx_StyleSheet_get_ownerNode(this.handle)
+    }
+
+    /// IDL attribute parentStyleSheet: CSSStyleSheet
+    func parentStyleSheet(): option<CSSStyleSheet> {
+        return new CSSStyleSheet(__bx_StyleSheet_get_parentStyleSheet(this.handle))
+    }
+
+    /// IDL attribute title: DOMString
+    func title(): option<string> {
+        return __bx_StyleSheet_get_title(this.handle)
+    }
+
+    /// IDL attribute media: MediaList
+    func media(): any {
+        return __bx_StyleSheet_get_media(this.handle)
+    }
+
+    /// IDL attribute disabled: boolean
+    func disabled(): bool {
+        return __bx_StyleSheet_get_disabled(this.handle)
+    }
+
+    func setDisabled(v: bool) {
+        __bx_StyleSheet_set_disabled(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_StyleSheet_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_StyleSheet_get_href(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.href)"
+    }
+    func __bx_StyleSheet_get_ownerNode(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.ownerNode)"
+    }
+    func __bx_StyleSheet_get_parentStyleSheet(h: any): option<CSSStyleSheet> = {
+        frontend: "(h) => (h == null ? undefined : h.parentStyleSheet)"
+    }
+    func __bx_StyleSheet_get_title(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.title)"
+    }
+    func __bx_StyleSheet_get_media(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.media)"
+    }
+    func __bx_StyleSheet_get_disabled(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.disabled)"
+    }
+    func __bx_StyleSheet_set_disabled(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.disabled = v; }"
+    }
+}

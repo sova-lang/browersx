@@ -1,0 +1,8 @@
+[package]
+name = "browserx"
+version = "0.1.0"
+
+[project]
+entry = "src/main.sova"
+
+[dependencies]

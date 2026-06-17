@@ -1,0 +1,3945 @@
+package browserx on frontend
+
+/// History - generated WebIDL binding. From html spec.
+type History {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute length: unsigned long
+    func length(): int {
+        return __bx_History_get_length(this.handle)
+    }
+
+    /// IDL attribute scrollRestoration: ScrollRestoration
+    func scrollRestoration(): ScrollRestoration {
+        return __bx_History_get_scrollRestoration(this.handle)
+    }
+
+    func setScrollRestoration(v: ScrollRestoration) {
+        __bx_History_set_scrollRestoration(this.handle, v)
+    }
+
+    /// IDL attribute state: any
+    func state(): any {
+        return __bx_History_get_state(this.handle)
+    }
+
+    /// IDL operation go
+    func go_(delta: int) {
+        __bx_History_go_(this.handle, delta)
+    }
+
+    /// IDL operation back
+    func back() {
+        __bx_History_back(this.handle)
+    }
+
+    /// IDL operation forward
+    func forward() {
+        __bx_History_forward(this.handle)
+    }
+
+    /// IDL operation pushState
+    func pushState(data: any, unused: string, url: option<string>) {
+        __bx_History_pushState(this.handle, data, unused, url)
+    }
+
+    /// IDL operation replaceState
+    func replaceState(data: any, unused: string, url: option<string>) {
+        __bx_History_replaceState(this.handle, data, unused, url)
+    }
+}
+
+extern {
+    func __bx_History_get_length(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.length)"
+    }
+    func __bx_History_get_scrollRestoration(h: any): ScrollRestoration = {
+        frontend: "(h) => (h == null ? undefined : h.scrollRestoration)"
+    }
+    func __bx_History_set_scrollRestoration(h: any, v: ScrollRestoration) = {
+        frontend: "(h, v) => { if (h != null) h.scrollRestoration = v; }"
+    }
+    func __bx_History_get_state(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.state)"
+    }
+    func __bx_History_go_(h: any, delta: int) = {
+        frontend: "(h, delta) => { if (h != null) h.go(delta); }"
+    }
+    func __bx_History_back(h: any) = {
+        frontend: "(h) => { if (h != null) h.back(); }"
+    }
+    func __bx_History_forward(h: any) = {
+        frontend: "(h) => { if (h != null) h.forward(); }"
+    }
+    func __bx_History_pushState(h: any, data: any, unused: string, url: option<string>) = {
+        frontend: "(h, data, unused, url) => { if (h != null) h.pushState(data, unused, url); }"
+    }
+    func __bx_History_replaceState(h: any, data: any, unused: string, url: option<string>) = {
+        frontend: "(h, data, unused, url) => { if (h != null) h.replaceState(data, unused, url); }"
+    }
+}
+
+/// Location - generated WebIDL binding. From html spec.
+type Location {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute href: USVString
+    func href(): string {
+        return __bx_Location_get_href(this.handle)
+    }
+
+    func setHref(v: string) {
+        __bx_Location_set_href(this.handle, v)
+    }
+
+    /// IDL attribute origin: USVString
+    func origin(): string {
+        return __bx_Location_get_origin(this.handle)
+    }
+
+    /// IDL attribute protocol: USVString
+    func protocol(): string {
+        return __bx_Location_get_protocol(this.handle)
+    }
+
+    func setProtocol(v: string) {
+        __bx_Location_set_protocol(this.handle, v)
+    }
+
+    /// IDL attribute host: USVString
+    func host(): string {
+        return __bx_Location_get_host(this.handle)
+    }
+
+    func setHost(v: string) {
+        __bx_Location_set_host(this.handle, v)
+    }
+
+    /// IDL attribute hostname: USVString
+    func hostname(): string {
+        return __bx_Location_get_hostname(this.handle)
+    }
+
+    func setHostname(v: string) {
+        __bx_Location_set_hostname(this.handle, v)
+    }
+
+    /// IDL attribute port: USVString
+    func port(): string {
+        return __bx_Location_get_port(this.handle)
+    }
+
+    func setPort(v: string) {
+        __bx_Location_set_port(this.handle, v)
+    }
+
+    /// IDL attribute pathname: USVString
+    func pathname(): string {
+        return __bx_Location_get_pathname(this.handle)
+    }
+
+    func setPathname(v: string) {
+        __bx_Location_set_pathname(this.handle, v)
+    }
+
+    /// IDL attribute search: USVString
+    func search(): string {
+        return __bx_Location_get_search(this.handle)
+    }
+
+    func setSearch(v: string) {
+        __bx_Location_set_search(this.handle, v)
+    }
+
+    /// IDL attribute hash: USVString
+    func hash(): string {
+        return __bx_Location_get_hash(this.handle)
+    }
+
+    func setHash(v: string) {
+        __bx_Location_set_hash(this.handle, v)
+    }
+
+    /// IDL operation assign
+    func assign(url: string) {
+        __bx_Location_assign(this.handle, url)
+    }
+
+    /// IDL operation replace
+    func replace(url: string) {
+        __bx_Location_replace(this.handle, url)
+    }
+
+    /// IDL operation reload
+    func reload() {
+        __bx_Location_reload(this.handle)
+    }
+
+    /// IDL attribute ancestorOrigins: DOMStringList
+    func ancestorOrigins(): any {
+        return __bx_Location_get_ancestorOrigins(this.handle)
+    }
+}
+
+extern {
+    func __bx_Location_get_href(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.href)"
+    }
+    func __bx_Location_set_href(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.href = v; }"
+    }
+    func __bx_Location_get_origin(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.origin)"
+    }
+    func __bx_Location_get_protocol(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.protocol)"
+    }
+    func __bx_Location_set_protocol(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.protocol = v; }"
+    }
+    func __bx_Location_get_host(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.host)"
+    }
+    func __bx_Location_set_host(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.host = v; }"
+    }
+    func __bx_Location_get_hostname(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.hostname)"
+    }
+    func __bx_Location_set_hostname(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.hostname = v; }"
+    }
+    func __bx_Location_get_port(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.port)"
+    }
+    func __bx_Location_set_port(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.port = v; }"
+    }
+    func __bx_Location_get_pathname(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.pathname)"
+    }
+    func __bx_Location_set_pathname(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.pathname = v; }"
+    }
+    func __bx_Location_get_search(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.search)"
+    }
+    func __bx_Location_set_search(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.search = v; }"
+    }
+    func __bx_Location_get_hash(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.hash)"
+    }
+    func __bx_Location_set_hash(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.hash = v; }"
+    }
+    func __bx_Location_assign(h: any, url: string) = {
+        frontend: "(h, url) => { if (h != null) h.assign(url); }"
+    }
+    func __bx_Location_replace(h: any, url: string) = {
+        frontend: "(h, url) => { if (h != null) h.replace(url); }"
+    }
+    func __bx_Location_reload(h: any) = {
+        frontend: "(h) => { if (h != null) h.reload(); }"
+    }
+    func __bx_Location_get_ancestorOrigins(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.ancestorOrigins)"
+    }
+}
+
+/// Navigator - generated WebIDL binding. From html spec.
+type Navigator {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute ink: Ink
+    func ink(): any {
+        return __bx_Navigator_get_ink(this.handle)
+    }
+
+    /// IDL attribute scheduling: Scheduling
+    func scheduling(): any {
+        return __bx_Navigator_get_scheduling(this.handle)
+    }
+
+    /// IDL attribute keyboard: Keyboard
+    func keyboard(): any {
+        return __bx_Navigator_get_keyboard(this.handle)
+    }
+
+    /// IDL attribute login: NavigatorLogin
+    func login(): any {
+        return __bx_Navigator_get_login(this.handle)
+    }
+
+    /// IDL attribute managed: NavigatorManagedData
+    func managed(): any {
+        return __bx_Navigator_get_managed(this.handle)
+    }
+
+    /// IDL attribute mediaCapabilities: MediaCapabilities
+    func mediaCapabilities(): any {
+        return __bx_Navigator_get_mediaCapabilities(this.handle)
+    }
+
+    /// IDL attribute mediaDevices: MediaDevices
+    func mediaDevices(): any {
+        return __bx_Navigator_get_mediaDevices(this.handle)
+    }
+
+    /// IDL attribute preferences: PreferenceManager
+    func preferences(): any {
+        return __bx_Navigator_get_preferences(this.handle)
+    }
+
+    /// IDL attribute mediaSession: MediaSession
+    func mediaSession(): any {
+        return __bx_Navigator_get_mediaSession(this.handle)
+    }
+
+    /// IDL attribute permissions: Permissions
+    func permissions(): any {
+        return __bx_Navigator_get_permissions(this.handle)
+    }
+
+    /// IDL attribute maxTouchPoints: long
+    func maxTouchPoints(): int {
+        return __bx_Navigator_get_maxTouchPoints(this.handle)
+    }
+
+    /// IDL attribute presentation: Presentation
+    func presentation(): any {
+        return __bx_Navigator_get_presentation(this.handle)
+    }
+
+    /// IDL attribute wakeLock: WakeLock
+    func wakeLock(): any {
+        return __bx_Navigator_get_wakeLock(this.handle)
+    }
+
+    /// IDL attribute serial: Serial
+    func serial(): any {
+        return __bx_Navigator_get_serial(this.handle)
+    }
+
+    /// IDL attribute serviceWorker: ServiceWorkerContainer
+    func serviceWorker(): any {
+        return __bx_Navigator_get_serviceWorker(this.handle)
+    }
+
+    /// IDL operation vibrate
+    func vibrate(pattern: any): bool {
+        return __bx_Navigator_vibrate(this.handle, pattern)
+    }
+
+    /// IDL attribute virtualKeyboard: VirtualKeyboard
+    func virtualKeyboard(): any {
+        return __bx_Navigator_get_virtualKeyboard(this.handle)
+    }
+
+    /// IDL attribute bluetooth: Bluetooth
+    func bluetooth(): any {
+        return __bx_Navigator_get_bluetooth(this.handle)
+    }
+
+    /// IDL operation share
+    func share(data: ShareData) {
+        __bx_Navigator_share(this.handle, data)
+    }
+
+    /// IDL operation canShare
+    func canShare(data: ShareData): bool {
+        return __bx_Navigator_canShare(this.handle, data)
+    }
+
+    /// IDL attribute hid: HID
+    func hid(): any {
+        return __bx_Navigator_get_hid(this.handle)
+    }
+
+    /// IDL operation requestMIDIAccess
+    func requestMIDIAccess(options: MIDIOptions): any {
+        return __bx_Navigator_requestMIDIAccess(this.handle, options)
+    }
+
+    /// IDL attribute usb: USB
+    func usb(): any {
+        return __bx_Navigator_get_usb(this.handle)
+    }
+
+    /// IDL attribute xr: XRSystem
+    func xr(): any {
+        return __bx_Navigator_get_xr(this.handle)
+    }
+
+    /// IDL attribute windowControlsOverlay: WindowControlsOverlay
+    func windowControlsOverlay(): any {
+        return __bx_Navigator_get_windowControlsOverlay(this.handle)
+    }
+
+    /// IDL attribute attribution: Attribution
+    func attribution(): any {
+        return __bx_Navigator_get_attribution(this.handle)
+    }
+
+    /// IDL attribute audioSession: AudioSession
+    func audioSession(): any {
+        return __bx_Navigator_get_audioSession(this.handle)
+    }
+
+    /// IDL operation getAutoplayPolicy
+    func getAutoplayPolicy(type_: AutoplayPolicyMediaType): AutoplayPolicy {
+        return __bx_Navigator_getAutoplayPolicy(this.handle, type_)
+    }
+
+    /// IDL operation getBattery
+    func getBattery(): any {
+        return __bx_Navigator_getBattery(this.handle)
+    }
+
+    /// IDL operation sendBeacon
+    func sendBeacon(url: string, data: any): bool {
+        return __bx_Navigator_sendBeacon(this.handle, url, data)
+    }
+
+    /// IDL attribute clipboard: Clipboard
+    func clipboard(): any {
+        return __bx_Navigator_get_clipboard(this.handle)
+    }
+
+    /// IDL attribute contacts: ContactsManager
+    func contacts(): any {
+        return __bx_Navigator_get_contacts(this.handle)
+    }
+
+    /// IDL attribute credentials: CredentialsContainer
+    func credentials(): any {
+        return __bx_Navigator_get_credentials(this.handle)
+    }
+
+    /// IDL attribute devicePosture: DevicePosture
+    func devicePosture(): any {
+        return __bx_Navigator_get_devicePosture(this.handle)
+    }
+
+    /// IDL operation requestMediaKeySystemAccess
+    func requestMediaKeySystemAccess(keySystem: string, supportedConfigurations: []MediaKeySystemConfiguration): any {
+        return __bx_Navigator_requestMediaKeySystemAccess(this.handle, keySystem, supportedConfigurations)
+    }
+
+    /// IDL operation deprecatedReplaceInURN
+    func deprecatedReplaceInURN(urnOrConfig: any, replacements: map<string, string>) {
+        __bx_Navigator_deprecatedReplaceInURN(this.handle, urnOrConfig, replacements)
+    }
+
+    /// IDL operation deprecatedURNtoURL
+    func deprecatedURNtoURL(urnOrConfig: any, send_reports: bool): string {
+        return __bx_Navigator_deprecatedURNtoURL(this.handle, urnOrConfig, send_reports)
+    }
+
+    /// IDL operation adAuctionComponents
+    func adAuctionComponents(numAdComponents: int): []string {
+        return __bx_Navigator_adAuctionComponents(this.handle, numAdComponents)
+    }
+
+    /// IDL operation getGamepads
+    func getGamepads(): []any {
+        return __bx_Navigator_getGamepads(this.handle)
+    }
+
+    /// IDL attribute geolocation: Geolocation
+    func geolocation(): any {
+        return __bx_Navigator_get_geolocation(this.handle)
+    }
+
+    /// IDL operation getInstalledRelatedApps
+    func getInstalledRelatedApps(): []RelatedApplication {
+        return __bx_Navigator_getInstalledRelatedApps(this.handle)
+    }
+
+    /// IDL operation queryHandwritingRecognizer
+    func queryHandwritingRecognizer(constraint: HandwritingModelConstraint): option<HandwritingRecognizerQueryResult> {
+        return __bx_Navigator_queryHandwritingRecognizer(this.handle, constraint)
+    }
+
+    /// IDL operation createHandwritingRecognizer
+    func createHandwritingRecognizer(constraint: HandwritingModelConstraint): any {
+        return __bx_Navigator_createHandwritingRecognizer(this.handle, constraint)
+    }
+
+    /// IDL attribute userActivation: UserActivation
+    func userActivation(): any {
+        return __bx_Navigator_get_userActivation(this.handle)
+    }
+
+    /// IDL operation setAppBadge
+    func setAppBadge(contents: int) {
+        __bx_Navigator_setAppBadge(this.handle, contents)
+    }
+
+    /// IDL operation clearAppBadge
+    func clearAppBadge() {
+        __bx_Navigator_clearAppBadge(this.handle)
+    }
+
+    /// IDL attribute deviceMemory: double
+    func deviceMemory(): float {
+        return __bx_Navigator_get_deviceMemory(this.handle)
+    }
+
+    /// IDL attribute globalPrivacyControl: boolean
+    func globalPrivacyControl(): bool {
+        return __bx_Navigator_get_globalPrivacyControl(this.handle)
+    }
+
+    /// IDL attribute appCodeName: DOMString
+    func appCodeName(): string {
+        return __bx_Navigator_get_appCodeName(this.handle)
+    }
+
+    /// IDL attribute appName: DOMString
+    func appName(): string {
+        return __bx_Navigator_get_appName(this.handle)
+    }
+
+    /// IDL attribute appVersion: DOMString
+    func appVersion(): string {
+        return __bx_Navigator_get_appVersion(this.handle)
+    }
+
+    /// IDL attribute platform: DOMString
+    func platform(): string {
+        return __bx_Navigator_get_platform(this.handle)
+    }
+
+    /// IDL attribute product: DOMString
+    func product(): string {
+        return __bx_Navigator_get_product(this.handle)
+    }
+
+    /// IDL attribute productSub: DOMString
+    func productSub(): string {
+        return __bx_Navigator_get_productSub(this.handle)
+    }
+
+    /// IDL attribute userAgent: DOMString
+    func userAgent(): string {
+        return __bx_Navigator_get_userAgent(this.handle)
+    }
+
+    /// IDL attribute vendor: DOMString
+    func vendor(): string {
+        return __bx_Navigator_get_vendor(this.handle)
+    }
+
+    /// IDL attribute vendorSub: DOMString
+    func vendorSub(): string {
+        return __bx_Navigator_get_vendorSub(this.handle)
+    }
+
+    /// IDL operation taintEnabled
+    func taintEnabled(): bool {
+        return __bx_Navigator_taintEnabled(this.handle)
+    }
+
+    /// IDL attribute oscpu: DOMString
+    func oscpu(): string {
+        return __bx_Navigator_get_oscpu(this.handle)
+    }
+
+    /// IDL attribute language: DOMString
+    func language(): string {
+        return __bx_Navigator_get_language(this.handle)
+    }
+
+    /// IDL attribute languages: [object Object]
+    func languages(): []string {
+        return __bx_Navigator_get_languages(this.handle)
+    }
+
+    /// IDL attribute onLine: boolean
+    func onLine(): bool {
+        return __bx_Navigator_get_onLine(this.handle)
+    }
+
+    /// IDL operation registerProtocolHandler
+    func registerProtocolHandler(scheme: string, url: string) {
+        __bx_Navigator_registerProtocolHandler(this.handle, scheme, url)
+    }
+
+    /// IDL operation unregisterProtocolHandler
+    func unregisterProtocolHandler(scheme: string, url: string) {
+        __bx_Navigator_unregisterProtocolHandler(this.handle, scheme, url)
+    }
+
+    /// IDL attribute cookieEnabled: boolean
+    func cookieEnabled(): bool {
+        return __bx_Navigator_get_cookieEnabled(this.handle)
+    }
+
+    /// IDL attribute plugins: PluginArray
+    func plugins(): any {
+        return __bx_Navigator_get_plugins(this.handle)
+    }
+
+    /// IDL attribute mimeTypes: MimeTypeArray
+    func mimeTypes(): any {
+        return __bx_Navigator_get_mimeTypes(this.handle)
+    }
+
+    /// IDL operation javaEnabled
+    func javaEnabled(): bool {
+        return __bx_Navigator_javaEnabled(this.handle)
+    }
+
+    /// IDL attribute pdfViewerEnabled: boolean
+    func pdfViewerEnabled(): bool {
+        return __bx_Navigator_get_pdfViewerEnabled(this.handle)
+    }
+
+    /// IDL attribute hardwareConcurrency: unsigned long long
+    func hardwareConcurrency(): int {
+        return __bx_Navigator_get_hardwareConcurrency(this.handle)
+    }
+
+    /// IDL attribute connection: NetworkInformation
+    func connection(): any {
+        return __bx_Navigator_get_connection(this.handle)
+    }
+
+    /// IDL attribute storageBuckets: StorageBucketManager
+    func storageBuckets(): any {
+        return __bx_Navigator_get_storageBuckets(this.handle)
+    }
+
+    /// IDL attribute storage: StorageManager
+    func storage(): any {
+        return __bx_Navigator_get_storage(this.handle)
+    }
+
+    /// IDL attribute userAgentData: NavigatorUAData
+    func userAgentData(): any {
+        return __bx_Navigator_get_userAgentData(this.handle)
+    }
+
+    /// IDL attribute locks: LockManager
+    func locks(): any {
+        return __bx_Navigator_get_locks(this.handle)
+    }
+
+    /// IDL attribute webdriver: boolean
+    func webdriver(): bool {
+        return __bx_Navigator_get_webdriver(this.handle)
+    }
+
+    /// IDL attribute gpu: GPU
+    func gpu(): any {
+        return __bx_Navigator_get_gpu(this.handle)
+    }
+
+    /// IDL attribute ml: ML
+    func ml(): any {
+        return __bx_Navigator_get_ml(this.handle)
+    }
+}
+
+extern {
+    func __bx_Navigator_get_ink(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.ink)"
+    }
+    func __bx_Navigator_get_scheduling(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.scheduling)"
+    }
+    func __bx_Navigator_get_keyboard(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.keyboard)"
+    }
+    func __bx_Navigator_get_login(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.login)"
+    }
+    func __bx_Navigator_get_managed(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.managed)"
+    }
+    func __bx_Navigator_get_mediaCapabilities(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.mediaCapabilities)"
+    }
+    func __bx_Navigator_get_mediaDevices(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.mediaDevices)"
+    }
+    func __bx_Navigator_get_preferences(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.preferences)"
+    }
+    func __bx_Navigator_get_mediaSession(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.mediaSession)"
+    }
+    func __bx_Navigator_get_permissions(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.permissions)"
+    }
+    func __bx_Navigator_get_maxTouchPoints(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.maxTouchPoints)"
+    }
+    func __bx_Navigator_get_presentation(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.presentation)"
+    }
+    func __bx_Navigator_get_wakeLock(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.wakeLock)"
+    }
+    func __bx_Navigator_get_serial(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.serial)"
+    }
+    func __bx_Navigator_get_serviceWorker(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.serviceWorker)"
+    }
+    func __bx_Navigator_vibrate(h: any, pattern: any): bool = {
+        frontend: "(h, pattern) => (h == null ? undefined : h.vibrate(pattern))"
+    }
+    func __bx_Navigator_get_virtualKeyboard(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.virtualKeyboard)"
+    }
+    func __bx_Navigator_get_bluetooth(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.bluetooth)"
+    }
+    async func __bx_Navigator_share(h: any, data: ShareData) = {
+        frontend: "(h, data) => { if (h != null) h.share(data); }"
+    }
+    func __bx_Navigator_canShare(h: any, data: ShareData): bool = {
+        frontend: "(h, data) => (h == null ? undefined : h.canShare(data))"
+    }
+    func __bx_Navigator_get_hid(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.hid)"
+    }
+    async func __bx_Navigator_requestMIDIAccess(h: any, options: MIDIOptions): any = {
+        frontend: "(h, options) => (h == null ? undefined : h.requestMIDIAccess(options))"
+    }
+    func __bx_Navigator_get_usb(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.usb)"
+    }
+    func __bx_Navigator_get_xr(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.xr)"
+    }
+    func __bx_Navigator_get_windowControlsOverlay(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.windowControlsOverlay)"
+    }
+    func __bx_Navigator_get_attribution(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.attribution)"
+    }
+    func __bx_Navigator_get_audioSession(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.audioSession)"
+    }
+    func __bx_Navigator_getAutoplayPolicy(h: any, type_: AutoplayPolicyMediaType): AutoplayPolicy = {
+        frontend: "(h, type_) => (h == null ? undefined : h.getAutoplayPolicy(type_))"
+    }
+    async func __bx_Navigator_getBattery(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.getBattery())"
+    }
+    func __bx_Navigator_sendBeacon(h: any, url: string, data: any): bool = {
+        frontend: "(h, url, data) => (h == null ? undefined : h.sendBeacon(url, data))"
+    }
+    func __bx_Navigator_get_clipboard(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.clipboard)"
+    }
+    func __bx_Navigator_get_contacts(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.contacts)"
+    }
+    func __bx_Navigator_get_credentials(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.credentials)"
+    }
+    func __bx_Navigator_get_devicePosture(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.devicePosture)"
+    }
+    async func __bx_Navigator_requestMediaKeySystemAccess(h: any, keySystem: string, supportedConfigurations: []MediaKeySystemConfiguration): any = {
+        frontend: "(h, keySystem, supportedConfigurations) => (h == null ? undefined : h.requestMediaKeySystemAccess(keySystem, supportedConfigurations))"
+    }
+    async func __bx_Navigator_deprecatedReplaceInURN(h: any, urnOrConfig: any, replacements: map<string, string>) = {
+        frontend: "(h, urnOrConfig, replacements) => { if (h != null) h.deprecatedReplaceInURN(urnOrConfig, replacements); }"
+    }
+    async func __bx_Navigator_deprecatedURNtoURL(h: any, urnOrConfig: any, send_reports: bool): string = {
+        frontend: "(h, urnOrConfig, send_reports) => (h == null ? undefined : h.deprecatedURNtoURL(urnOrConfig, send_reports))"
+    }
+    func __bx_Navigator_adAuctionComponents(h: any, numAdComponents: int): []string = {
+        frontend: "(h, numAdComponents) => (h == null ? undefined : h.adAuctionComponents(numAdComponents))"
+    }
+    func __bx_Navigator_getGamepads(h: any): []any = {
+        frontend: "(h) => (h == null ? undefined : h.getGamepads())"
+    }
+    func __bx_Navigator_get_geolocation(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.geolocation)"
+    }
+    async func __bx_Navigator_getInstalledRelatedApps(h: any): []RelatedApplication = {
+        frontend: "(h) => (h == null ? undefined : h.getInstalledRelatedApps())"
+    }
+    async func __bx_Navigator_queryHandwritingRecognizer(h: any, constraint: HandwritingModelConstraint): option<HandwritingRecognizerQueryResult> = {
+        frontend: "(h, constraint) => (h == null ? undefined : h.queryHandwritingRecognizer(constraint))"
+    }
+    async func __bx_Navigator_createHandwritingRecognizer(h: any, constraint: HandwritingModelConstraint): any = {
+        frontend: "(h, constraint) => (h == null ? undefined : h.createHandwritingRecognizer(constraint))"
+    }
+    func __bx_Navigator_get_userActivation(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.userActivation)"
+    }
+    async func __bx_Navigator_setAppBadge(h: any, contents: int) = {
+        frontend: "(h, contents) => { if (h != null) h.setAppBadge(contents); }"
+    }
+    async func __bx_Navigator_clearAppBadge(h: any) = {
+        frontend: "(h) => { if (h != null) h.clearAppBadge(); }"
+    }
+    func __bx_Navigator_get_deviceMemory(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.deviceMemory)"
+    }
+    func __bx_Navigator_get_globalPrivacyControl(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.globalPrivacyControl)"
+    }
+    func __bx_Navigator_get_appCodeName(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.appCodeName)"
+    }
+    func __bx_Navigator_get_appName(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.appName)"
+    }
+    func __bx_Navigator_get_appVersion(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.appVersion)"
+    }
+    func __bx_Navigator_get_platform(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.platform)"
+    }
+    func __bx_Navigator_get_product(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.product)"
+    }
+    func __bx_Navigator_get_productSub(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.productSub)"
+    }
+    func __bx_Navigator_get_userAgent(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.userAgent)"
+    }
+    func __bx_Navigator_get_vendor(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.vendor)"
+    }
+    func __bx_Navigator_get_vendorSub(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.vendorSub)"
+    }
+    func __bx_Navigator_taintEnabled(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.taintEnabled())"
+    }
+    func __bx_Navigator_get_oscpu(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.oscpu)"
+    }
+    func __bx_Navigator_get_language(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.language)"
+    }
+    func __bx_Navigator_get_languages(h: any): []string = {
+        frontend: "(h) => (h == null ? undefined : h.languages)"
+    }
+    func __bx_Navigator_get_onLine(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.onLine)"
+    }
+    func __bx_Navigator_registerProtocolHandler(h: any, scheme: string, url: string) = {
+        frontend: "(h, scheme, url) => { if (h != null) h.registerProtocolHandler(scheme, url); }"
+    }
+    func __bx_Navigator_unregisterProtocolHandler(h: any, scheme: string, url: string) = {
+        frontend: "(h, scheme, url) => { if (h != null) h.unregisterProtocolHandler(scheme, url); }"
+    }
+    func __bx_Navigator_get_cookieEnabled(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cookieEnabled)"
+    }
+    func __bx_Navigator_get_plugins(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.plugins)"
+    }
+    func __bx_Navigator_get_mimeTypes(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.mimeTypes)"
+    }
+    func __bx_Navigator_javaEnabled(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.javaEnabled())"
+    }
+    func __bx_Navigator_get_pdfViewerEnabled(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.pdfViewerEnabled)"
+    }
+    func __bx_Navigator_get_hardwareConcurrency(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.hardwareConcurrency)"
+    }
+    func __bx_Navigator_get_connection(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.connection)"
+    }
+    func __bx_Navigator_get_storageBuckets(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.storageBuckets)"
+    }
+    func __bx_Navigator_get_storage(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.storage)"
+    }
+    func __bx_Navigator_get_userAgentData(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.userAgentData)"
+    }
+    func __bx_Navigator_get_locks(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.locks)"
+    }
+    func __bx_Navigator_get_webdriver(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.webdriver)"
+    }
+    func __bx_Navigator_get_gpu(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.gpu)"
+    }
+    func __bx_Navigator_get_ml(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.ml)"
+    }
+}
+
+/// Storage - generated WebIDL binding. From html spec.
+type Storage {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute length: unsigned long
+    func length(): int {
+        return __bx_Storage_get_length(this.handle)
+    }
+
+    /// IDL operation key
+    func key(index: int): option<string> {
+        return __bx_Storage_key(this.handle, index)
+    }
+
+    /// IDL operation getItem
+    func getItem(key: string): option<string> {
+        return __bx_Storage_getItem(this.handle, key)
+    }
+
+    /// IDL operation setItem
+    func setItem(key: string, value: string) {
+        __bx_Storage_setItem(this.handle, key, value)
+    }
+
+    /// IDL operation removeItem
+    func removeItem(key: string) {
+        __bx_Storage_removeItem(this.handle, key)
+    }
+
+    /// IDL operation clear
+    func clear() {
+        __bx_Storage_clear(this.handle)
+    }
+
+    /// IDL named getter - returns the value associated with `key` or none.
+    func get(key: string): option<string> {
+        return __bx_Storage_namedGet(this.handle, key)
+    }
+
+    /// IDL named setter - assigns `value` at `key`.
+    func set(key: string, value: string) {
+        __bx_Storage_namedSet(this.handle, key, value)
+    }
+}
+
+extern {
+    func __bx_Storage_get_length(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.length)"
+    }
+    func __bx_Storage_key(h: any, index: int): option<string> = {
+        frontend: "(h, index) => (h == null ? undefined : h.key(index))"
+    }
+    func __bx_Storage_getItem(h: any, key: string): option<string> = {
+        frontend: "(h, key) => (h == null ? undefined : h.getItem(key))"
+    }
+    func __bx_Storage_setItem(h: any, key: string, value: string) = {
+        frontend: "(h, key, value) => { if (h != null) h.setItem(key, value); }"
+    }
+    func __bx_Storage_removeItem(h: any, key: string) = {
+        frontend: "(h, key) => { if (h != null) h.removeItem(key); }"
+    }
+    func __bx_Storage_clear(h: any) = {
+        frontend: "(h) => { if (h != null) h.clear(); }"
+    }
+    func __bx_Storage_namedGet(h: any, key: string): any = {
+        frontend: "(h, k) => (h == null ? undefined : h[k])"
+    }
+    func __bx_Storage_namedSet(h: any, key: string, value: string) = {
+        frontend: "(h, k, v) => { if (h != null) h[k] = v; }"
+    }
+}
+
+/// inherits EventTarget
+/// Window - generated WebIDL binding. From html spec.
+type Window {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_Window_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_Window_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_Window_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_Window_when_(this.handle, type_, options)
+    }
+
+    /// IDL attribute window: WindowProxy
+    func window(): any {
+        return __bx_Window_get_window(this.handle)
+    }
+
+    /// IDL attribute self: WindowProxy
+    func self(): any {
+        return __bx_Window_get_self(this.handle)
+    }
+
+    /// IDL attribute document: Document
+    func document(): Document {
+        return new Document(__bx_Window_get_document(this.handle))
+    }
+
+    /// IDL attribute name: DOMString
+    func name(): string {
+        return __bx_Window_get_name(this.handle)
+    }
+
+    func setName(v: string) {
+        __bx_Window_set_name(this.handle, v)
+    }
+
+    /// IDL attribute location: Location
+    func location(): Location {
+        return new Location(__bx_Window_get_location(this.handle))
+    }
+
+    /// IDL attribute history: History
+    func history(): History {
+        return new History(__bx_Window_get_history(this.handle))
+    }
+
+    /// IDL attribute navigation: Navigation
+    func navigation(): any {
+        return __bx_Window_get_navigation(this.handle)
+    }
+
+    /// IDL attribute customElements: CustomElementRegistry
+    func customElements(): any {
+        return __bx_Window_get_customElements(this.handle)
+    }
+
+    /// IDL attribute locationbar: BarProp
+    func locationbar(): any {
+        return __bx_Window_get_locationbar(this.handle)
+    }
+
+    /// IDL attribute menubar: BarProp
+    func menubar(): any {
+        return __bx_Window_get_menubar(this.handle)
+    }
+
+    /// IDL attribute personalbar: BarProp
+    func personalbar(): any {
+        return __bx_Window_get_personalbar(this.handle)
+    }
+
+    /// IDL attribute scrollbars: BarProp
+    func scrollbars(): any {
+        return __bx_Window_get_scrollbars(this.handle)
+    }
+
+    /// IDL attribute statusbar: BarProp
+    func statusbar(): any {
+        return __bx_Window_get_statusbar(this.handle)
+    }
+
+    /// IDL attribute toolbar: BarProp
+    func toolbar(): any {
+        return __bx_Window_get_toolbar(this.handle)
+    }
+
+    /// IDL attribute status: DOMString
+    func status(): string {
+        return __bx_Window_get_status(this.handle)
+    }
+
+    func setStatus(v: string) {
+        __bx_Window_set_status(this.handle, v)
+    }
+
+    /// IDL operation close
+    func close() {
+        __bx_Window_close(this.handle)
+    }
+
+    /// IDL attribute closed: boolean
+    func closed(): bool {
+        return __bx_Window_get_closed(this.handle)
+    }
+
+    /// IDL operation stop
+    func stop() {
+        __bx_Window_stop(this.handle)
+    }
+
+    /// IDL operation focus
+    func focus() {
+        __bx_Window_focus(this.handle)
+    }
+
+    /// IDL operation blur
+    func blur() {
+        __bx_Window_blur(this.handle)
+    }
+
+    /// IDL attribute frames: WindowProxy
+    func frames(): any {
+        return __bx_Window_get_frames(this.handle)
+    }
+
+    /// IDL attribute length: unsigned long
+    func length(): int {
+        return __bx_Window_get_length(this.handle)
+    }
+
+    /// IDL attribute top: WindowProxy
+    func top(): any {
+        return __bx_Window_get_top(this.handle)
+    }
+
+    /// IDL attribute opener: any
+    func opener(): any {
+        return __bx_Window_get_opener(this.handle)
+    }
+
+    func setOpener(v: any) {
+        __bx_Window_set_opener(this.handle, v)
+    }
+
+    /// IDL attribute parent: WindowProxy
+    func parent(): any {
+        return __bx_Window_get_parent(this.handle)
+    }
+
+    /// IDL attribute frameElement: Element
+    func frameElement(): option<Element> {
+        return new Element(__bx_Window_get_frameElement(this.handle))
+    }
+
+    /// IDL operation open
+    func open(url: string, target: string, features: string): any {
+        return __bx_Window_open(this.handle, url, target, features)
+    }
+
+    /// IDL attribute navigator: Navigator
+    func navigator(): Navigator {
+        return new Navigator(__bx_Window_get_navigator(this.handle))
+    }
+
+    /// IDL attribute clientInformation: Navigator
+    func clientInformation(): Navigator {
+        return new Navigator(__bx_Window_get_clientInformation(this.handle))
+    }
+
+    /// IDL attribute originAgentCluster: boolean
+    func originAgentCluster(): bool {
+        return __bx_Window_get_originAgentCluster(this.handle)
+    }
+
+    /// IDL operation alert
+    func alert() {
+        __bx_Window_alert(this.handle)
+    }
+
+    /// IDL operation alert
+    func alert(message: string) {
+        __bx_Window_alert(this.handle, message)
+    }
+
+    /// IDL operation confirm
+    func confirm(message: string): bool {
+        return __bx_Window_confirm(this.handle, message)
+    }
+
+    /// IDL operation prompt
+    func prompt(message: string, default_: string): option<string> {
+        return __bx_Window_prompt(this.handle, message, default_)
+    }
+
+    /// IDL operation print
+    func print() {
+        __bx_Window_print(this.handle)
+    }
+
+    /// IDL operation postMessage
+    func postMessage(message: any, targetOrigin: string, transfer: []any) {
+        __bx_Window_postMessage(this.handle, message, targetOrigin, transfer)
+    }
+
+    /// IDL operation postMessage
+    func postMessage(message: any, options: WindowPostMessageOptions) {
+        __bx_Window_postMessage(this.handle, message, options)
+    }
+
+    /// IDL operation captureEvents
+    func captureEvents() {
+        __bx_Window_captureEvents(this.handle)
+    }
+
+    /// IDL operation releaseEvents
+    func releaseEvents() {
+        __bx_Window_releaseEvents(this.handle)
+    }
+
+    /// IDL attribute external: External
+    func external(): any {
+        return __bx_Window_get_external(this.handle)
+    }
+
+    /// IDL operation queryLocalFonts
+    func queryLocalFonts(options: QueryOptions): []any {
+        return __bx_Window_queryLocalFonts(this.handle, options)
+    }
+
+    /// IDL attribute onappinstalled: EventHandler
+    func onappinstalled(): option<func(event: Event): any> {
+        return __bx_Window_get_onappinstalled(this.handle)
+    }
+
+    func setOnappinstalled(v: option<func(event: Event): any>) {
+        __bx_Window_set_onappinstalled(this.handle, v)
+    }
+
+    /// IDL attribute onbeforeinstallprompt: EventHandler
+    func onbeforeinstallprompt(): option<func(event: Event): any> {
+        return __bx_Window_get_onbeforeinstallprompt(this.handle)
+    }
+
+    func setOnbeforeinstallprompt(v: option<func(event: Event): any>) {
+        __bx_Window_set_onbeforeinstallprompt(this.handle, v)
+    }
+
+    /// IDL attribute ondeviceorientation: EventHandler
+    func ondeviceorientation(): option<func(event: Event): any> {
+        return __bx_Window_get_ondeviceorientation(this.handle)
+    }
+
+    func setOndeviceorientation(v: option<func(event: Event): any>) {
+        __bx_Window_set_ondeviceorientation(this.handle, v)
+    }
+
+    /// IDL attribute ondeviceorientationabsolute: EventHandler
+    func ondeviceorientationabsolute(): option<func(event: Event): any> {
+        return __bx_Window_get_ondeviceorientationabsolute(this.handle)
+    }
+
+    func setOndeviceorientationabsolute(v: option<func(event: Event): any>) {
+        __bx_Window_set_ondeviceorientationabsolute(this.handle, v)
+    }
+
+    /// IDL attribute ondevicemotion: EventHandler
+    func ondevicemotion(): option<func(event: Event): any> {
+        return __bx_Window_get_ondevicemotion(this.handle)
+    }
+
+    func setOndevicemotion(v: option<func(event: Event): any>) {
+        __bx_Window_set_ondevicemotion(this.handle, v)
+    }
+
+    /// IDL attribute portalHost: PortalHost
+    func portalHost(): any {
+        return __bx_Window_get_portalHost(this.handle)
+    }
+
+    /// IDL operation requestIdleCallback
+    func requestIdleCallback(callback: func(deadline: any), options: IdleRequestOptions): int {
+        return __bx_Window_requestIdleCallback(this.handle, callback, options)
+    }
+
+    /// IDL operation cancelIdleCallback
+    func cancelIdleCallback(handle: int) {
+        __bx_Window_cancelIdleCallback(this.handle, handle)
+    }
+
+    /// IDL operation getSelection
+    func getSelection(): any {
+        return __bx_Window_getSelection(this.handle)
+    }
+
+    /// IDL attribute speechSynthesis: SpeechSynthesis
+    func speechSynthesis(): any {
+        return __bx_Window_get_speechSynthesis(this.handle)
+    }
+
+    /// IDL attribute launchQueue: LaunchQueue
+    func launchQueue(): any {
+        return __bx_Window_get_launchQueue(this.handle)
+    }
+
+    /// IDL operation getScreenDetails
+    func getScreenDetails(): any {
+        return __bx_Window_getScreenDetails(this.handle)
+    }
+
+    /// IDL attribute credentialless: boolean
+    func credentialless(): bool {
+        return __bx_Window_get_credentialless(this.handle)
+    }
+
+    /// IDL attribute orientation: short
+    func orientation(): int {
+        return __bx_Window_get_orientation(this.handle)
+    }
+
+    /// IDL attribute onorientationchange: EventHandler
+    func onorientationchange(): option<func(event: Event): any> {
+        return __bx_Window_get_onorientationchange(this.handle)
+    }
+
+    func setOnorientationchange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onorientationchange(this.handle, v)
+    }
+
+    /// IDL attribute cookieStore: CookieStore
+    func cookieStore(): any {
+        return __bx_Window_get_cookieStore(this.handle)
+    }
+
+    /// IDL attribute crashReport: CrashReportContext
+    func crashReport(): any {
+        return __bx_Window_get_crashReport(this.handle)
+    }
+
+    /// IDL operation navigate
+    func navigate(dir: SpatialNavigationDirection) {
+        __bx_Window_navigate(this.handle, dir)
+    }
+
+    /// IDL operation requestResize
+    func requestResize() {
+        __bx_Window_requestResize(this.handle)
+    }
+
+    /// IDL attribute viewport: Viewport
+    func viewport(): any {
+        return __bx_Window_get_viewport(this.handle)
+    }
+
+    /// IDL operation matchMedia
+    func matchMedia(query: string): any {
+        return __bx_Window_matchMedia(this.handle, query)
+    }
+
+    /// IDL attribute screen: Screen
+    func screen(): any {
+        return __bx_Window_get_screen(this.handle)
+    }
+
+    /// IDL attribute visualViewport: VisualViewport
+    func visualViewport(): any {
+        return __bx_Window_get_visualViewport(this.handle)
+    }
+
+    /// IDL operation moveTo
+    func moveTo(x: int, y: int) {
+        __bx_Window_moveTo(this.handle, x, y)
+    }
+
+    /// IDL operation moveBy
+    func moveBy(x: int, y: int) {
+        __bx_Window_moveBy(this.handle, x, y)
+    }
+
+    /// IDL operation resizeTo
+    func resizeTo(width: int, height: int) {
+        __bx_Window_resizeTo(this.handle, width, height)
+    }
+
+    /// IDL operation resizeBy
+    func resizeBy(x: int, y: int) {
+        __bx_Window_resizeBy(this.handle, x, y)
+    }
+
+    /// IDL attribute innerWidth: long
+    func innerWidth(): int {
+        return __bx_Window_get_innerWidth(this.handle)
+    }
+
+    /// IDL attribute innerHeight: long
+    func innerHeight(): int {
+        return __bx_Window_get_innerHeight(this.handle)
+    }
+
+    /// IDL attribute scrollX: double
+    func scrollX(): float {
+        return __bx_Window_get_scrollX(this.handle)
+    }
+
+    /// IDL attribute pageXOffset: double
+    func pageXOffset(): float {
+        return __bx_Window_get_pageXOffset(this.handle)
+    }
+
+    /// IDL attribute scrollY: double
+    func scrollY(): float {
+        return __bx_Window_get_scrollY(this.handle)
+    }
+
+    /// IDL attribute pageYOffset: double
+    func pageYOffset(): float {
+        return __bx_Window_get_pageYOffset(this.handle)
+    }
+
+    /// IDL operation scroll
+    func scroll(options: ScrollToOptions) {
+        __bx_Window_scroll(this.handle, options)
+    }
+
+    /// IDL operation scroll
+    func scroll(x: float, y: float) {
+        __bx_Window_scroll(this.handle, x, y)
+    }
+
+    /// IDL operation scrollTo
+    func scrollTo(options: ScrollToOptions) {
+        __bx_Window_scrollTo(this.handle, options)
+    }
+
+    /// IDL operation scrollTo
+    func scrollTo(x: float, y: float) {
+        __bx_Window_scrollTo(this.handle, x, y)
+    }
+
+    /// IDL operation scrollBy
+    func scrollBy(options: ScrollToOptions) {
+        __bx_Window_scrollBy(this.handle, options)
+    }
+
+    /// IDL operation scrollBy
+    func scrollBy(x: float, y: float) {
+        __bx_Window_scrollBy(this.handle, x, y)
+    }
+
+    /// IDL attribute screenX: long
+    func screenX(): int {
+        return __bx_Window_get_screenX(this.handle)
+    }
+
+    /// IDL attribute screenLeft: long
+    func screenLeft(): int {
+        return __bx_Window_get_screenLeft(this.handle)
+    }
+
+    /// IDL attribute screenY: long
+    func screenY(): int {
+        return __bx_Window_get_screenY(this.handle)
+    }
+
+    /// IDL attribute screenTop: long
+    func screenTop(): int {
+        return __bx_Window_get_screenTop(this.handle)
+    }
+
+    /// IDL attribute outerWidth: long
+    func outerWidth(): int {
+        return __bx_Window_get_outerWidth(this.handle)
+    }
+
+    /// IDL attribute outerHeight: long
+    func outerHeight(): int {
+        return __bx_Window_get_outerHeight(this.handle)
+    }
+
+    /// IDL attribute devicePixelRatio: double
+    func devicePixelRatio(): float {
+        return __bx_Window_get_devicePixelRatio(this.handle)
+    }
+
+    /// IDL operation getComputedStyle
+    func getComputedStyle(elt: Element, pseudoElt: option<string>): any {
+        return __bx_Window_getComputedStyle(this.handle, elt, pseudoElt)
+    }
+
+    /// IDL operation getDigitalGoodsService
+    func getDigitalGoodsService(serviceProvider: string): any {
+        return __bx_Window_getDigitalGoodsService(this.handle, serviceProvider)
+    }
+
+    /// IDL attribute documentPictureInPicture: DocumentPictureInPicture
+    func documentPictureInPicture(): any {
+        return __bx_Window_get_documentPictureInPicture(this.handle)
+    }
+
+    /// IDL attribute event: [object Object],[object Object]
+    func event(): any {
+        return __bx_Window_get_event(this.handle)
+    }
+
+    /// IDL attribute fence: Fence
+    func fence(): any {
+        return __bx_Window_get_fence(this.handle)
+    }
+
+    /// IDL operation fetchLater
+    func fetchLater(input: any, init: DeferredRequestInit): any {
+        return __bx_Window_fetchLater(this.handle, input, init)
+    }
+
+    /// IDL operation showOpenFilePicker
+    func showOpenFilePicker(options: OpenFilePickerOptions): []any {
+        return __bx_Window_showOpenFilePicker(this.handle, options)
+    }
+
+    /// IDL operation showSaveFilePicker
+    func showSaveFilePicker(options: SaveFilePickerOptions): any {
+        return __bx_Window_showSaveFilePicker(this.handle, options)
+    }
+
+    /// IDL operation showDirectoryPicker
+    func showDirectoryPicker(options: DirectoryPickerOptions): any {
+        return __bx_Window_showDirectoryPicker(this.handle, options)
+    }
+
+    /// IDL attribute onabort: EventHandler
+    func onabort(): option<func(event: Event): any> {
+        return __bx_Window_get_onabort(this.handle)
+    }
+
+    func setOnabort(v: option<func(event: Event): any>) {
+        __bx_Window_set_onabort(this.handle, v)
+    }
+
+    /// IDL attribute onauxclick: EventHandler
+    func onauxclick(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onauxclick(this.handle)
+    }
+
+    func setOnauxclick(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onauxclick(this.handle, v)
+    }
+
+    /// IDL attribute onbeforeinput: EventHandler
+    func onbeforeinput(): option<func(event: InputEvent): any> {
+        return __bx_Window_get_onbeforeinput(this.handle)
+    }
+
+    func setOnbeforeinput(v: option<func(event: InputEvent): any>) {
+        __bx_Window_set_onbeforeinput(this.handle, v)
+    }
+
+    /// IDL attribute onbeforematch: EventHandler
+    func onbeforematch(): option<func(event: Event): any> {
+        return __bx_Window_get_onbeforematch(this.handle)
+    }
+
+    func setOnbeforematch(v: option<func(event: Event): any>) {
+        __bx_Window_set_onbeforematch(this.handle, v)
+    }
+
+    /// IDL attribute onbeforetoggle: EventHandler
+    func onbeforetoggle(): option<func(event: Event): any> {
+        return __bx_Window_get_onbeforetoggle(this.handle)
+    }
+
+    func setOnbeforetoggle(v: option<func(event: Event): any>) {
+        __bx_Window_set_onbeforetoggle(this.handle, v)
+    }
+
+    /// IDL attribute onblur: EventHandler
+    func onblur(): option<func(event: FocusEvent): any> {
+        return __bx_Window_get_onblur(this.handle)
+    }
+
+    func setOnblur(v: option<func(event: FocusEvent): any>) {
+        __bx_Window_set_onblur(this.handle, v)
+    }
+
+    /// IDL attribute oncancel: EventHandler
+    func oncancel(): option<func(event: Event): any> {
+        return __bx_Window_get_oncancel(this.handle)
+    }
+
+    func setOncancel(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncancel(this.handle, v)
+    }
+
+    /// IDL attribute oncanplay: EventHandler
+    func oncanplay(): option<func(event: Event): any> {
+        return __bx_Window_get_oncanplay(this.handle)
+    }
+
+    func setOncanplay(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncanplay(this.handle, v)
+    }
+
+    /// IDL attribute oncanplaythrough: EventHandler
+    func oncanplaythrough(): option<func(event: Event): any> {
+        return __bx_Window_get_oncanplaythrough(this.handle)
+    }
+
+    func setOncanplaythrough(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncanplaythrough(this.handle, v)
+    }
+
+    /// IDL attribute onchange: EventHandler
+    func onchange(): option<func(event: Event): any> {
+        return __bx_Window_get_onchange(this.handle)
+    }
+
+    func setOnchange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onchange(this.handle, v)
+    }
+
+    /// IDL attribute onclick: EventHandler
+    func onclick(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onclick(this.handle)
+    }
+
+    func setOnclick(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onclick(this.handle, v)
+    }
+
+    /// IDL attribute onclose: EventHandler
+    func onclose(): option<func(event: Event): any> {
+        return __bx_Window_get_onclose(this.handle)
+    }
+
+    func setOnclose(v: option<func(event: Event): any>) {
+        __bx_Window_set_onclose(this.handle, v)
+    }
+
+    /// IDL attribute oncommand: EventHandler
+    func oncommand(): option<func(event: Event): any> {
+        return __bx_Window_get_oncommand(this.handle)
+    }
+
+    func setOncommand(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncommand(this.handle, v)
+    }
+
+    /// IDL attribute oncontextlost: EventHandler
+    func oncontextlost(): option<func(event: Event): any> {
+        return __bx_Window_get_oncontextlost(this.handle)
+    }
+
+    func setOncontextlost(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncontextlost(this.handle, v)
+    }
+
+    /// IDL attribute oncontextmenu: EventHandler
+    func oncontextmenu(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_oncontextmenu(this.handle)
+    }
+
+    func setOncontextmenu(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_oncontextmenu(this.handle, v)
+    }
+
+    /// IDL attribute oncontextrestored: EventHandler
+    func oncontextrestored(): option<func(event: Event): any> {
+        return __bx_Window_get_oncontextrestored(this.handle)
+    }
+
+    func setOncontextrestored(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncontextrestored(this.handle, v)
+    }
+
+    /// IDL attribute oncopy: EventHandler
+    func oncopy(): option<func(event: Event): any> {
+        return __bx_Window_get_oncopy(this.handle)
+    }
+
+    func setOncopy(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncopy(this.handle, v)
+    }
+
+    /// IDL attribute oncuechange: EventHandler
+    func oncuechange(): option<func(event: Event): any> {
+        return __bx_Window_get_oncuechange(this.handle)
+    }
+
+    func setOncuechange(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncuechange(this.handle, v)
+    }
+
+    /// IDL attribute oncut: EventHandler
+    func oncut(): option<func(event: Event): any> {
+        return __bx_Window_get_oncut(this.handle)
+    }
+
+    func setOncut(v: option<func(event: Event): any>) {
+        __bx_Window_set_oncut(this.handle, v)
+    }
+
+    /// IDL attribute ondblclick: EventHandler
+    func ondblclick(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_ondblclick(this.handle)
+    }
+
+    func setOndblclick(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_ondblclick(this.handle, v)
+    }
+
+    /// IDL attribute ondrag: EventHandler
+    func ondrag(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondrag(this.handle)
+    }
+
+    func setOndrag(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondrag(this.handle, v)
+    }
+
+    /// IDL attribute ondragend: EventHandler
+    func ondragend(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondragend(this.handle)
+    }
+
+    func setOndragend(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondragend(this.handle, v)
+    }
+
+    /// IDL attribute ondragenter: EventHandler
+    func ondragenter(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondragenter(this.handle)
+    }
+
+    func setOndragenter(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondragenter(this.handle, v)
+    }
+
+    /// IDL attribute ondragleave: EventHandler
+    func ondragleave(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondragleave(this.handle)
+    }
+
+    func setOndragleave(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondragleave(this.handle, v)
+    }
+
+    /// IDL attribute ondragover: EventHandler
+    func ondragover(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondragover(this.handle)
+    }
+
+    func setOndragover(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondragover(this.handle, v)
+    }
+
+    /// IDL attribute ondragstart: EventHandler
+    func ondragstart(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondragstart(this.handle)
+    }
+
+    func setOndragstart(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondragstart(this.handle, v)
+    }
+
+    /// IDL attribute ondrop: EventHandler
+    func ondrop(): option<func(event: DragEvent): any> {
+        return __bx_Window_get_ondrop(this.handle)
+    }
+
+    func setOndrop(v: option<func(event: DragEvent): any>) {
+        __bx_Window_set_ondrop(this.handle, v)
+    }
+
+    /// IDL attribute ondurationchange: EventHandler
+    func ondurationchange(): option<func(event: Event): any> {
+        return __bx_Window_get_ondurationchange(this.handle)
+    }
+
+    func setOndurationchange(v: option<func(event: Event): any>) {
+        __bx_Window_set_ondurationchange(this.handle, v)
+    }
+
+    /// IDL attribute onemptied: EventHandler
+    func onemptied(): option<func(event: Event): any> {
+        return __bx_Window_get_onemptied(this.handle)
+    }
+
+    func setOnemptied(v: option<func(event: Event): any>) {
+        __bx_Window_set_onemptied(this.handle, v)
+    }
+
+    /// IDL attribute onended: EventHandler
+    func onended(): option<func(event: Event): any> {
+        return __bx_Window_get_onended(this.handle)
+    }
+
+    func setOnended(v: option<func(event: Event): any>) {
+        __bx_Window_set_onended(this.handle, v)
+    }
+
+    /// IDL attribute onerror: OnErrorEventHandler
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_Window_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_Window_set_onerror(this.handle, v)
+    }
+
+    /// IDL attribute onfocus: EventHandler
+    func onfocus(): option<func(event: FocusEvent): any> {
+        return __bx_Window_get_onfocus(this.handle)
+    }
+
+    func setOnfocus(v: option<func(event: FocusEvent): any>) {
+        __bx_Window_set_onfocus(this.handle, v)
+    }
+
+    /// IDL attribute onformdata: EventHandler
+    func onformdata(): option<func(event: Event): any> {
+        return __bx_Window_get_onformdata(this.handle)
+    }
+
+    func setOnformdata(v: option<func(event: Event): any>) {
+        __bx_Window_set_onformdata(this.handle, v)
+    }
+
+    /// IDL attribute oninput: EventHandler
+    func oninput(): option<func(event: InputEvent): any> {
+        return __bx_Window_get_oninput(this.handle)
+    }
+
+    func setOninput(v: option<func(event: InputEvent): any>) {
+        __bx_Window_set_oninput(this.handle, v)
+    }
+
+    /// IDL attribute oninvalid: EventHandler
+    func oninvalid(): option<func(event: Event): any> {
+        return __bx_Window_get_oninvalid(this.handle)
+    }
+
+    func setOninvalid(v: option<func(event: Event): any>) {
+        __bx_Window_set_oninvalid(this.handle, v)
+    }
+
+    /// IDL attribute onkeydown: EventHandler
+    func onkeydown(): option<func(event: KeyboardEvent): any> {
+        return __bx_Window_get_onkeydown(this.handle)
+    }
+
+    func setOnkeydown(v: option<func(event: KeyboardEvent): any>) {
+        __bx_Window_set_onkeydown(this.handle, v)
+    }
+
+    /// IDL attribute onkeypress: EventHandler
+    func onkeypress(): option<func(event: KeyboardEvent): any> {
+        return __bx_Window_get_onkeypress(this.handle)
+    }
+
+    func setOnkeypress(v: option<func(event: KeyboardEvent): any>) {
+        __bx_Window_set_onkeypress(this.handle, v)
+    }
+
+    /// IDL attribute onkeyup: EventHandler
+    func onkeyup(): option<func(event: KeyboardEvent): any> {
+        return __bx_Window_get_onkeyup(this.handle)
+    }
+
+    func setOnkeyup(v: option<func(event: KeyboardEvent): any>) {
+        __bx_Window_set_onkeyup(this.handle, v)
+    }
+
+    /// IDL attribute onload: EventHandler
+    func onload(): option<func(event: Event): any> {
+        return __bx_Window_get_onload(this.handle)
+    }
+
+    func setOnload(v: option<func(event: Event): any>) {
+        __bx_Window_set_onload(this.handle, v)
+    }
+
+    /// IDL attribute onloadeddata: EventHandler
+    func onloadeddata(): option<func(event: Event): any> {
+        return __bx_Window_get_onloadeddata(this.handle)
+    }
+
+    func setOnloadeddata(v: option<func(event: Event): any>) {
+        __bx_Window_set_onloadeddata(this.handle, v)
+    }
+
+    /// IDL attribute onloadedmetadata: EventHandler
+    func onloadedmetadata(): option<func(event: Event): any> {
+        return __bx_Window_get_onloadedmetadata(this.handle)
+    }
+
+    func setOnloadedmetadata(v: option<func(event: Event): any>) {
+        __bx_Window_set_onloadedmetadata(this.handle, v)
+    }
+
+    /// IDL attribute onloadstart: EventHandler
+    func onloadstart(): option<func(event: Event): any> {
+        return __bx_Window_get_onloadstart(this.handle)
+    }
+
+    func setOnloadstart(v: option<func(event: Event): any>) {
+        __bx_Window_set_onloadstart(this.handle, v)
+    }
+
+    /// IDL attribute onmousedown: EventHandler
+    func onmousedown(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmousedown(this.handle)
+    }
+
+    func setOnmousedown(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmousedown(this.handle, v)
+    }
+
+    /// IDL attribute onmouseenter: EventHandler
+    func onmouseenter(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmouseenter(this.handle)
+    }
+
+    func setOnmouseenter(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmouseenter(this.handle, v)
+    }
+
+    /// IDL attribute onmouseleave: EventHandler
+    func onmouseleave(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmouseleave(this.handle)
+    }
+
+    func setOnmouseleave(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmouseleave(this.handle, v)
+    }
+
+    /// IDL attribute onmousemove: EventHandler
+    func onmousemove(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmousemove(this.handle)
+    }
+
+    func setOnmousemove(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmousemove(this.handle, v)
+    }
+
+    /// IDL attribute onmouseout: EventHandler
+    func onmouseout(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmouseout(this.handle)
+    }
+
+    func setOnmouseout(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmouseout(this.handle, v)
+    }
+
+    /// IDL attribute onmouseover: EventHandler
+    func onmouseover(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmouseover(this.handle)
+    }
+
+    func setOnmouseover(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmouseover(this.handle, v)
+    }
+
+    /// IDL attribute onmouseup: EventHandler
+    func onmouseup(): option<func(event: MouseEvent): any> {
+        return __bx_Window_get_onmouseup(this.handle)
+    }
+
+    func setOnmouseup(v: option<func(event: MouseEvent): any>) {
+        __bx_Window_set_onmouseup(this.handle, v)
+    }
+
+    /// IDL attribute onpaste: EventHandler
+    func onpaste(): option<func(event: Event): any> {
+        return __bx_Window_get_onpaste(this.handle)
+    }
+
+    func setOnpaste(v: option<func(event: Event): any>) {
+        __bx_Window_set_onpaste(this.handle, v)
+    }
+
+    /// IDL attribute onpause: EventHandler
+    func onpause(): option<func(event: Event): any> {
+        return __bx_Window_get_onpause(this.handle)
+    }
+
+    func setOnpause(v: option<func(event: Event): any>) {
+        __bx_Window_set_onpause(this.handle, v)
+    }
+
+    /// IDL attribute onplay: EventHandler
+    func onplay(): option<func(event: Event): any> {
+        return __bx_Window_get_onplay(this.handle)
+    }
+
+    func setOnplay(v: option<func(event: Event): any>) {
+        __bx_Window_set_onplay(this.handle, v)
+    }
+
+    /// IDL attribute onplaying: EventHandler
+    func onplaying(): option<func(event: Event): any> {
+        return __bx_Window_get_onplaying(this.handle)
+    }
+
+    func setOnplaying(v: option<func(event: Event): any>) {
+        __bx_Window_set_onplaying(this.handle, v)
+    }
+
+    /// IDL attribute onprogress: EventHandler
+    func onprogress(): option<func(event: Event): any> {
+        return __bx_Window_get_onprogress(this.handle)
+    }
+
+    func setOnprogress(v: option<func(event: Event): any>) {
+        __bx_Window_set_onprogress(this.handle, v)
+    }
+
+    /// IDL attribute onratechange: EventHandler
+    func onratechange(): option<func(event: Event): any> {
+        return __bx_Window_get_onratechange(this.handle)
+    }
+
+    func setOnratechange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onratechange(this.handle, v)
+    }
+
+    /// IDL attribute onreset: EventHandler
+    func onreset(): option<func(event: Event): any> {
+        return __bx_Window_get_onreset(this.handle)
+    }
+
+    func setOnreset(v: option<func(event: Event): any>) {
+        __bx_Window_set_onreset(this.handle, v)
+    }
+
+    /// IDL attribute onresize: EventHandler
+    func onresize(): option<func(event: UIEvent): any> {
+        return __bx_Window_get_onresize(this.handle)
+    }
+
+    func setOnresize(v: option<func(event: UIEvent): any>) {
+        __bx_Window_set_onresize(this.handle, v)
+    }
+
+    /// IDL attribute onscroll: EventHandler
+    func onscroll(): option<func(event: Event): any> {
+        return __bx_Window_get_onscroll(this.handle)
+    }
+
+    func setOnscroll(v: option<func(event: Event): any>) {
+        __bx_Window_set_onscroll(this.handle, v)
+    }
+
+    /// IDL attribute onscrollend: EventHandler
+    func onscrollend(): option<func(event: Event): any> {
+        return __bx_Window_get_onscrollend(this.handle)
+    }
+
+    func setOnscrollend(v: option<func(event: Event): any>) {
+        __bx_Window_set_onscrollend(this.handle, v)
+    }
+
+    /// IDL attribute onsecuritypolicyviolation: EventHandler
+    func onsecuritypolicyviolation(): option<func(event: Event): any> {
+        return __bx_Window_get_onsecuritypolicyviolation(this.handle)
+    }
+
+    func setOnsecuritypolicyviolation(v: option<func(event: Event): any>) {
+        __bx_Window_set_onsecuritypolicyviolation(this.handle, v)
+    }
+
+    /// IDL attribute onseeked: EventHandler
+    func onseeked(): option<func(event: Event): any> {
+        return __bx_Window_get_onseeked(this.handle)
+    }
+
+    func setOnseeked(v: option<func(event: Event): any>) {
+        __bx_Window_set_onseeked(this.handle, v)
+    }
+
+    /// IDL attribute onseeking: EventHandler
+    func onseeking(): option<func(event: Event): any> {
+        return __bx_Window_get_onseeking(this.handle)
+    }
+
+    func setOnseeking(v: option<func(event: Event): any>) {
+        __bx_Window_set_onseeking(this.handle, v)
+    }
+
+    /// IDL attribute onselect: EventHandler
+    func onselect(): option<func(event: Event): any> {
+        return __bx_Window_get_onselect(this.handle)
+    }
+
+    func setOnselect(v: option<func(event: Event): any>) {
+        __bx_Window_set_onselect(this.handle, v)
+    }
+
+    /// IDL attribute onslotchange: EventHandler
+    func onslotchange(): option<func(event: Event): any> {
+        return __bx_Window_get_onslotchange(this.handle)
+    }
+
+    func setOnslotchange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onslotchange(this.handle, v)
+    }
+
+    /// IDL attribute onstalled: EventHandler
+    func onstalled(): option<func(event: Event): any> {
+        return __bx_Window_get_onstalled(this.handle)
+    }
+
+    func setOnstalled(v: option<func(event: Event): any>) {
+        __bx_Window_set_onstalled(this.handle, v)
+    }
+
+    /// IDL attribute onsubmit: EventHandler
+    func onsubmit(): option<func(event: SubmitEvent): any> {
+        return __bx_Window_get_onsubmit(this.handle)
+    }
+
+    func setOnsubmit(v: option<func(event: SubmitEvent): any>) {
+        __bx_Window_set_onsubmit(this.handle, v)
+    }
+
+    /// IDL attribute onsuspend: EventHandler
+    func onsuspend(): option<func(event: Event): any> {
+        return __bx_Window_get_onsuspend(this.handle)
+    }
+
+    func setOnsuspend(v: option<func(event: Event): any>) {
+        __bx_Window_set_onsuspend(this.handle, v)
+    }
+
+    /// IDL attribute ontimeupdate: EventHandler
+    func ontimeupdate(): option<func(event: Event): any> {
+        return __bx_Window_get_ontimeupdate(this.handle)
+    }
+
+    func setOntimeupdate(v: option<func(event: Event): any>) {
+        __bx_Window_set_ontimeupdate(this.handle, v)
+    }
+
+    /// IDL attribute ontoggle: EventHandler
+    func ontoggle(): option<func(event: Event): any> {
+        return __bx_Window_get_ontoggle(this.handle)
+    }
+
+    func setOntoggle(v: option<func(event: Event): any>) {
+        __bx_Window_set_ontoggle(this.handle, v)
+    }
+
+    /// IDL attribute onvolumechange: EventHandler
+    func onvolumechange(): option<func(event: Event): any> {
+        return __bx_Window_get_onvolumechange(this.handle)
+    }
+
+    func setOnvolumechange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onvolumechange(this.handle, v)
+    }
+
+    /// IDL attribute onwaiting: EventHandler
+    func onwaiting(): option<func(event: Event): any> {
+        return __bx_Window_get_onwaiting(this.handle)
+    }
+
+    func setOnwaiting(v: option<func(event: Event): any>) {
+        __bx_Window_set_onwaiting(this.handle, v)
+    }
+
+    /// IDL attribute onwebkitanimationend: EventHandler
+    func onwebkitanimationend(): option<func(event: Event): any> {
+        return __bx_Window_get_onwebkitanimationend(this.handle)
+    }
+
+    func setOnwebkitanimationend(v: option<func(event: Event): any>) {
+        __bx_Window_set_onwebkitanimationend(this.handle, v)
+    }
+
+    /// IDL attribute onwebkitanimationiteration: EventHandler
+    func onwebkitanimationiteration(): option<func(event: Event): any> {
+        return __bx_Window_get_onwebkitanimationiteration(this.handle)
+    }
+
+    func setOnwebkitanimationiteration(v: option<func(event: Event): any>) {
+        __bx_Window_set_onwebkitanimationiteration(this.handle, v)
+    }
+
+    /// IDL attribute onwebkitanimationstart: EventHandler
+    func onwebkitanimationstart(): option<func(event: Event): any> {
+        return __bx_Window_get_onwebkitanimationstart(this.handle)
+    }
+
+    func setOnwebkitanimationstart(v: option<func(event: Event): any>) {
+        __bx_Window_set_onwebkitanimationstart(this.handle, v)
+    }
+
+    /// IDL attribute onwebkittransitionend: EventHandler
+    func onwebkittransitionend(): option<func(event: Event): any> {
+        return __bx_Window_get_onwebkittransitionend(this.handle)
+    }
+
+    func setOnwebkittransitionend(v: option<func(event: Event): any>) {
+        __bx_Window_set_onwebkittransitionend(this.handle, v)
+    }
+
+    /// IDL attribute onwheel: EventHandler
+    func onwheel(): option<func(event: WheelEvent): any> {
+        return __bx_Window_get_onwheel(this.handle)
+    }
+
+    func setOnwheel(v: option<func(event: WheelEvent): any>) {
+        __bx_Window_set_onwheel(this.handle, v)
+    }
+
+    /// IDL attribute onpointerover: EventHandler
+    func onpointerover(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointerover(this.handle)
+    }
+
+    func setOnpointerover(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointerover(this.handle, v)
+    }
+
+    /// IDL attribute onpointerenter: EventHandler
+    func onpointerenter(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointerenter(this.handle)
+    }
+
+    func setOnpointerenter(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointerenter(this.handle, v)
+    }
+
+    /// IDL attribute onpointerdown: EventHandler
+    func onpointerdown(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointerdown(this.handle)
+    }
+
+    func setOnpointerdown(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointerdown(this.handle, v)
+    }
+
+    /// IDL attribute onpointermove: EventHandler
+    func onpointermove(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointermove(this.handle)
+    }
+
+    func setOnpointermove(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointermove(this.handle, v)
+    }
+
+    /// IDL attribute onpointerrawupdate: EventHandler
+    func onpointerrawupdate(): option<func(event: Event): any> {
+        return __bx_Window_get_onpointerrawupdate(this.handle)
+    }
+
+    func setOnpointerrawupdate(v: option<func(event: Event): any>) {
+        __bx_Window_set_onpointerrawupdate(this.handle, v)
+    }
+
+    /// IDL attribute onpointerup: EventHandler
+    func onpointerup(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointerup(this.handle)
+    }
+
+    func setOnpointerup(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointerup(this.handle, v)
+    }
+
+    /// IDL attribute onpointercancel: EventHandler
+    func onpointercancel(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointercancel(this.handle)
+    }
+
+    func setOnpointercancel(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointercancel(this.handle, v)
+    }
+
+    /// IDL attribute onpointerout: EventHandler
+    func onpointerout(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointerout(this.handle)
+    }
+
+    func setOnpointerout(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointerout(this.handle, v)
+    }
+
+    /// IDL attribute onpointerleave: EventHandler
+    func onpointerleave(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onpointerleave(this.handle)
+    }
+
+    func setOnpointerleave(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onpointerleave(this.handle, v)
+    }
+
+    /// IDL attribute ongotpointercapture: EventHandler
+    func ongotpointercapture(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_ongotpointercapture(this.handle)
+    }
+
+    func setOngotpointercapture(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_ongotpointercapture(this.handle, v)
+    }
+
+    /// IDL attribute onlostpointercapture: EventHandler
+    func onlostpointercapture(): option<func(event: PointerEvent): any> {
+        return __bx_Window_get_onlostpointercapture(this.handle)
+    }
+
+    func setOnlostpointercapture(v: option<func(event: PointerEvent): any>) {
+        __bx_Window_set_onlostpointercapture(this.handle, v)
+    }
+
+    /// IDL attribute onselectstart: EventHandler
+    func onselectstart(): option<func(event: Event): any> {
+        return __bx_Window_get_onselectstart(this.handle)
+    }
+
+    func setOnselectstart(v: option<func(event: Event): any>) {
+        __bx_Window_set_onselectstart(this.handle, v)
+    }
+
+    /// IDL attribute onselectionchange: EventHandler
+    func onselectionchange(): option<func(event: Event): any> {
+        return __bx_Window_get_onselectionchange(this.handle)
+    }
+
+    func setOnselectionchange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onselectionchange(this.handle, v)
+    }
+
+    /// IDL attribute ontouchstart: EventHandler
+    func ontouchstart(): option<func(event: TouchEvent): any> {
+        return __bx_Window_get_ontouchstart(this.handle)
+    }
+
+    func setOntouchstart(v: option<func(event: TouchEvent): any>) {
+        __bx_Window_set_ontouchstart(this.handle, v)
+    }
+
+    /// IDL attribute ontouchend: EventHandler
+    func ontouchend(): option<func(event: TouchEvent): any> {
+        return __bx_Window_get_ontouchend(this.handle)
+    }
+
+    func setOntouchend(v: option<func(event: TouchEvent): any>) {
+        __bx_Window_set_ontouchend(this.handle, v)
+    }
+
+    /// IDL attribute ontouchmove: EventHandler
+    func ontouchmove(): option<func(event: TouchEvent): any> {
+        return __bx_Window_get_ontouchmove(this.handle)
+    }
+
+    func setOntouchmove(v: option<func(event: TouchEvent): any>) {
+        __bx_Window_set_ontouchmove(this.handle, v)
+    }
+
+    /// IDL attribute ontouchcancel: EventHandler
+    func ontouchcancel(): option<func(event: TouchEvent): any> {
+        return __bx_Window_get_ontouchcancel(this.handle)
+    }
+
+    func setOntouchcancel(v: option<func(event: TouchEvent): any>) {
+        __bx_Window_set_ontouchcancel(this.handle, v)
+    }
+
+    /// IDL attribute onbeforexrselect: EventHandler
+    func onbeforexrselect(): option<func(event: Event): any> {
+        return __bx_Window_get_onbeforexrselect(this.handle)
+    }
+
+    func setOnbeforexrselect(v: option<func(event: Event): any>) {
+        __bx_Window_set_onbeforexrselect(this.handle, v)
+    }
+
+    /// IDL attribute onanimationstart: EventHandler
+    func onanimationstart(): option<func(event: Event): any> {
+        return __bx_Window_get_onanimationstart(this.handle)
+    }
+
+    func setOnanimationstart(v: option<func(event: Event): any>) {
+        __bx_Window_set_onanimationstart(this.handle, v)
+    }
+
+    /// IDL attribute onanimationiteration: EventHandler
+    func onanimationiteration(): option<func(event: Event): any> {
+        return __bx_Window_get_onanimationiteration(this.handle)
+    }
+
+    func setOnanimationiteration(v: option<func(event: Event): any>) {
+        __bx_Window_set_onanimationiteration(this.handle, v)
+    }
+
+    /// IDL attribute onanimationend: EventHandler
+    func onanimationend(): option<func(event: Event): any> {
+        return __bx_Window_get_onanimationend(this.handle)
+    }
+
+    func setOnanimationend(v: option<func(event: Event): any>) {
+        __bx_Window_set_onanimationend(this.handle, v)
+    }
+
+    /// IDL attribute onanimationcancel: EventHandler
+    func onanimationcancel(): option<func(event: Event): any> {
+        return __bx_Window_get_onanimationcancel(this.handle)
+    }
+
+    func setOnanimationcancel(v: option<func(event: Event): any>) {
+        __bx_Window_set_onanimationcancel(this.handle, v)
+    }
+
+    /// IDL attribute onsnapchanged: EventHandler
+    func onsnapchanged(): option<func(event: Event): any> {
+        return __bx_Window_get_onsnapchanged(this.handle)
+    }
+
+    func setOnsnapchanged(v: option<func(event: Event): any>) {
+        __bx_Window_set_onsnapchanged(this.handle, v)
+    }
+
+    /// IDL attribute onsnapchanging: EventHandler
+    func onsnapchanging(): option<func(event: Event): any> {
+        return __bx_Window_get_onsnapchanging(this.handle)
+    }
+
+    func setOnsnapchanging(v: option<func(event: Event): any>) {
+        __bx_Window_set_onsnapchanging(this.handle, v)
+    }
+
+    /// IDL attribute ontransitionrun: EventHandler
+    func ontransitionrun(): option<func(event: Event): any> {
+        return __bx_Window_get_ontransitionrun(this.handle)
+    }
+
+    func setOntransitionrun(v: option<func(event: Event): any>) {
+        __bx_Window_set_ontransitionrun(this.handle, v)
+    }
+
+    /// IDL attribute ontransitionstart: EventHandler
+    func ontransitionstart(): option<func(event: Event): any> {
+        return __bx_Window_get_ontransitionstart(this.handle)
+    }
+
+    func setOntransitionstart(v: option<func(event: Event): any>) {
+        __bx_Window_set_ontransitionstart(this.handle, v)
+    }
+
+    /// IDL attribute ontransitionend: EventHandler
+    func ontransitionend(): option<func(event: Event): any> {
+        return __bx_Window_get_ontransitionend(this.handle)
+    }
+
+    func setOntransitionend(v: option<func(event: Event): any>) {
+        __bx_Window_set_ontransitionend(this.handle, v)
+    }
+
+    /// IDL attribute ontransitioncancel: EventHandler
+    func ontransitioncancel(): option<func(event: Event): any> {
+        return __bx_Window_get_ontransitioncancel(this.handle)
+    }
+
+    func setOntransitioncancel(v: option<func(event: Event): any>) {
+        __bx_Window_set_ontransitioncancel(this.handle, v)
+    }
+
+    /// IDL attribute onfencedtreeclick: EventHandler
+    func onfencedtreeclick(): option<func(event: Event): any> {
+        return __bx_Window_get_onfencedtreeclick(this.handle)
+    }
+
+    func setOnfencedtreeclick(v: option<func(event: Event): any>) {
+        __bx_Window_set_onfencedtreeclick(this.handle, v)
+    }
+
+    /// IDL attribute onafterprint: EventHandler
+    func onafterprint(): option<func(event: Event): any> {
+        return __bx_Window_get_onafterprint(this.handle)
+    }
+
+    func setOnafterprint(v: option<func(event: Event): any>) {
+        __bx_Window_set_onafterprint(this.handle, v)
+    }
+
+    /// IDL attribute onbeforeprint: EventHandler
+    func onbeforeprint(): option<func(event: Event): any> {
+        return __bx_Window_get_onbeforeprint(this.handle)
+    }
+
+    func setOnbeforeprint(v: option<func(event: Event): any>) {
+        __bx_Window_set_onbeforeprint(this.handle, v)
+    }
+
+    /// IDL attribute onbeforeunload: OnBeforeUnloadEventHandler
+    func onbeforeunload(): option<func(event: BeforeUnloadEvent): any> {
+        return __bx_Window_get_onbeforeunload(this.handle)
+    }
+
+    func setOnbeforeunload(v: option<func(event: BeforeUnloadEvent): any>) {
+        __bx_Window_set_onbeforeunload(this.handle, v)
+    }
+
+    /// IDL attribute onhashchange: EventHandler
+    func onhashchange(): option<func(event: HashChangeEvent): any> {
+        return __bx_Window_get_onhashchange(this.handle)
+    }
+
+    func setOnhashchange(v: option<func(event: HashChangeEvent): any>) {
+        __bx_Window_set_onhashchange(this.handle, v)
+    }
+
+    /// IDL attribute onlanguagechange: EventHandler
+    func onlanguagechange(): option<func(event: Event): any> {
+        return __bx_Window_get_onlanguagechange(this.handle)
+    }
+
+    func setOnlanguagechange(v: option<func(event: Event): any>) {
+        __bx_Window_set_onlanguagechange(this.handle, v)
+    }
+
+    /// IDL attribute onmessage: EventHandler
+    func onmessage(): option<func(event: MessageEvent): any> {
+        return __bx_Window_get_onmessage(this.handle)
+    }
+
+    func setOnmessage(v: option<func(event: MessageEvent): any>) {
+        __bx_Window_set_onmessage(this.handle, v)
+    }
+
+    /// IDL attribute onmessageerror: EventHandler
+    func onmessageerror(): option<func(event: MessageEvent): any> {
+        return __bx_Window_get_onmessageerror(this.handle)
+    }
+
+    func setOnmessageerror(v: option<func(event: MessageEvent): any>) {
+        __bx_Window_set_onmessageerror(this.handle, v)
+    }
+
+    /// IDL attribute onoffline: EventHandler
+    func onoffline(): option<func(event: Event): any> {
+        return __bx_Window_get_onoffline(this.handle)
+    }
+
+    func setOnoffline(v: option<func(event: Event): any>) {
+        __bx_Window_set_onoffline(this.handle, v)
+    }
+
+    /// IDL attribute ononline: EventHandler
+    func ononline(): option<func(event: Event): any> {
+        return __bx_Window_get_ononline(this.handle)
+    }
+
+    func setOnonline(v: option<func(event: Event): any>) {
+        __bx_Window_set_ononline(this.handle, v)
+    }
+
+    /// IDL attribute onpagehide: EventHandler
+    func onpagehide(): option<func(event: PageTransitionEvent): any> {
+        return __bx_Window_get_onpagehide(this.handle)
+    }
+
+    func setOnpagehide(v: option<func(event: PageTransitionEvent): any>) {
+        __bx_Window_set_onpagehide(this.handle, v)
+    }
+
+    /// IDL attribute onpagereveal: EventHandler
+    func onpagereveal(): option<func(event: Event): any> {
+        return __bx_Window_get_onpagereveal(this.handle)
+    }
+
+    func setOnpagereveal(v: option<func(event: Event): any>) {
+        __bx_Window_set_onpagereveal(this.handle, v)
+    }
+
+    /// IDL attribute onpageshow: EventHandler
+    func onpageshow(): option<func(event: PageTransitionEvent): any> {
+        return __bx_Window_get_onpageshow(this.handle)
+    }
+
+    func setOnpageshow(v: option<func(event: PageTransitionEvent): any>) {
+        __bx_Window_set_onpageshow(this.handle, v)
+    }
+
+    /// IDL attribute onpageswap: EventHandler
+    func onpageswap(): option<func(event: Event): any> {
+        return __bx_Window_get_onpageswap(this.handle)
+    }
+
+    func setOnpageswap(v: option<func(event: Event): any>) {
+        __bx_Window_set_onpageswap(this.handle, v)
+    }
+
+    /// IDL attribute onpopstate: EventHandler
+    func onpopstate(): option<func(event: PopStateEvent): any> {
+        return __bx_Window_get_onpopstate(this.handle)
+    }
+
+    func setOnpopstate(v: option<func(event: PopStateEvent): any>) {
+        __bx_Window_set_onpopstate(this.handle, v)
+    }
+
+    /// IDL attribute onrejectionhandled: EventHandler
+    func onrejectionhandled(): option<func(event: PromiseRejectionEvent): any> {
+        return __bx_Window_get_onrejectionhandled(this.handle)
+    }
+
+    func setOnrejectionhandled(v: option<func(event: PromiseRejectionEvent): any>) {
+        __bx_Window_set_onrejectionhandled(this.handle, v)
+    }
+
+    /// IDL attribute onstorage: EventHandler
+    func onstorage(): option<func(event: StorageEvent): any> {
+        return __bx_Window_get_onstorage(this.handle)
+    }
+
+    func setOnstorage(v: option<func(event: StorageEvent): any>) {
+        __bx_Window_set_onstorage(this.handle, v)
+    }
+
+    /// IDL attribute onunhandledrejection: EventHandler
+    func onunhandledrejection(): option<func(event: PromiseRejectionEvent): any> {
+        return __bx_Window_get_onunhandledrejection(this.handle)
+    }
+
+    func setOnunhandledrejection(v: option<func(event: PromiseRejectionEvent): any>) {
+        __bx_Window_set_onunhandledrejection(this.handle, v)
+    }
+
+    /// IDL attribute onunload: EventHandler
+    func onunload(): option<func(event: Event): any> {
+        return __bx_Window_get_onunload(this.handle)
+    }
+
+    func setOnunload(v: option<func(event: Event): any>) {
+        __bx_Window_set_onunload(this.handle, v)
+    }
+
+    /// IDL attribute onportalactivate: EventHandler
+    func onportalactivate(): option<func(event: Event): any> {
+        return __bx_Window_get_onportalactivate(this.handle)
+    }
+
+    func setOnportalactivate(v: option<func(event: Event): any>) {
+        __bx_Window_set_onportalactivate(this.handle, v)
+    }
+
+    /// IDL attribute ongamepadconnected: EventHandler
+    func ongamepadconnected(): option<func(event: Event): any> {
+        return __bx_Window_get_ongamepadconnected(this.handle)
+    }
+
+    func setOngamepadconnected(v: option<func(event: Event): any>) {
+        __bx_Window_set_ongamepadconnected(this.handle, v)
+    }
+
+    /// IDL attribute ongamepaddisconnected: EventHandler
+    func ongamepaddisconnected(): option<func(event: Event): any> {
+        return __bx_Window_get_ongamepaddisconnected(this.handle)
+    }
+
+    func setOngamepaddisconnected(v: option<func(event: Event): any>) {
+        __bx_Window_set_ongamepaddisconnected(this.handle, v)
+    }
+
+    /// IDL attribute origin: USVString
+    func origin(): string {
+        return __bx_Window_get_origin(this.handle)
+    }
+
+    /// IDL attribute isSecureContext: boolean
+    func isSecureContext(): bool {
+        return __bx_Window_get_isSecureContext(this.handle)
+    }
+
+    /// IDL attribute crossOriginIsolated: boolean
+    func crossOriginIsolated(): bool {
+        return __bx_Window_get_crossOriginIsolated(this.handle)
+    }
+
+    /// IDL operation reportError
+    func reportError(e: any) {
+        __bx_Window_reportError(this.handle, e)
+    }
+
+    /// IDL operation btoa
+    func btoa(data: string): string {
+        return __bx_Window_btoa(this.handle, data)
+    }
+
+    /// IDL operation atob
+    func atob(data: string): string {
+        return __bx_Window_atob(this.handle, data)
+    }
+
+    /// IDL operation setTimeout
+    func setTimeout(handler: any, timeout: int, arguments_: any): int {
+        return __bx_Window_setTimeout(this.handle, handler, timeout, arguments_)
+    }
+
+    /// IDL operation clearTimeout
+    func clearTimeout(id: int) {
+        __bx_Window_clearTimeout(this.handle, id)
+    }
+
+    /// IDL operation setInterval
+    func setInterval(handler: any, timeout: int, arguments_: any): int {
+        return __bx_Window_setInterval(this.handle, handler, timeout, arguments_)
+    }
+
+    /// IDL operation clearInterval
+    func clearInterval(id: int) {
+        __bx_Window_clearInterval(this.handle, id)
+    }
+
+    /// IDL operation queueMicrotask
+    func queueMicrotask(callback: func()) {
+        __bx_Window_queueMicrotask(this.handle, callback)
+    }
+
+    /// IDL operation createImageBitmap
+    func createImageBitmap(image: any, options: ImageBitmapOptions): any {
+        return __bx_Window_createImageBitmap(this.handle, image, options)
+    }
+
+    /// IDL operation createImageBitmap
+    func createImageBitmap(image: any, sx: int, sy: int, sw: int, sh: int, options: ImageBitmapOptions): any {
+        return __bx_Window_createImageBitmap(this.handle, image, sx, sy, sw, sh, options)
+    }
+
+    /// IDL operation structuredClone
+    func structuredClone(value: any, options: StructuredSerializeOptions): any {
+        return __bx_Window_structuredClone(this.handle, value, options)
+    }
+
+    /// IDL attribute indexedDB: IDBFactory
+    func indexedDB(): any {
+        return __bx_Window_get_indexedDB(this.handle)
+    }
+
+    /// IDL attribute scheduler: Scheduler
+    func scheduler(): any {
+        return __bx_Window_get_scheduler(this.handle)
+    }
+
+    /// IDL attribute caches: CacheStorage
+    func caches(): any {
+        return __bx_Window_get_caches(this.handle)
+    }
+
+    /// IDL attribute trustedTypes: TrustedTypePolicyFactory
+    func trustedTypes(): any {
+        return __bx_Window_get_trustedTypes(this.handle)
+    }
+
+    /// IDL attribute crypto: Crypto
+    func crypto(): any {
+        return __bx_Window_get_crypto(this.handle)
+    }
+
+    /// IDL operation fetch
+    func fetch(input: any, init: RequestInit): Response {
+        return new Response(__bx_Window_fetch(this.handle, input, init))
+    }
+
+    /// IDL attribute performance: Performance
+    func performance(): any {
+        return __bx_Window_get_performance(this.handle)
+    }
+
+    /// IDL operation requestAnimationFrame
+    func requestAnimationFrame(callback: func(time: float)): int {
+        return __bx_Window_requestAnimationFrame(this.handle, callback)
+    }
+
+    /// IDL operation cancelAnimationFrame
+    func cancelAnimationFrame(handle: int) {
+        __bx_Window_cancelAnimationFrame(this.handle, handle)
+    }
+
+    /// IDL attribute sessionStorage: Storage
+    func sessionStorage(): Storage {
+        return new Storage(__bx_Window_get_sessionStorage(this.handle))
+    }
+
+    /// IDL attribute localStorage: Storage
+    func localStorage(): Storage {
+        return new Storage(__bx_Window_get_localStorage(this.handle))
+    }
+
+    /// IDL attribute pushManager: PushManager
+    func pushManager(): any {
+        return __bx_Window_get_pushManager(this.handle)
+    }
+
+    /// IDL named getter - returns the value associated with `key` or none.
+    func get(key: string): option<any> {
+        return __bx_Window_namedGet(this.handle, key)
+    }
+}
+
+extern {
+    func __bx_Window_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_Window_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_Window_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_Window_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_Window_get_window(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.window)"
+    }
+    func __bx_Window_get_self(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.self)"
+    }
+    func __bx_Window_get_document(h: any): Document = {
+        frontend: "(h) => (h == null ? undefined : h.document)"
+    }
+    func __bx_Window_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+    func __bx_Window_set_name(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.name = v; }"
+    }
+    func __bx_Window_get_location(h: any): Location = {
+        frontend: "(h) => (h == null ? undefined : h.location)"
+    }
+    func __bx_Window_get_history(h: any): History = {
+        frontend: "(h) => (h == null ? undefined : h.history)"
+    }
+    func __bx_Window_get_navigation(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.navigation)"
+    }
+    func __bx_Window_get_customElements(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.customElements)"
+    }
+    func __bx_Window_get_locationbar(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.locationbar)"
+    }
+    func __bx_Window_get_menubar(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.menubar)"
+    }
+    func __bx_Window_get_personalbar(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.personalbar)"
+    }
+    func __bx_Window_get_scrollbars(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.scrollbars)"
+    }
+    func __bx_Window_get_statusbar(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.statusbar)"
+    }
+    func __bx_Window_get_toolbar(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.toolbar)"
+    }
+    func __bx_Window_get_status(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.status)"
+    }
+    func __bx_Window_set_status(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.status = v; }"
+    }
+    func __bx_Window_close(h: any) = {
+        frontend: "(h) => { if (h != null) h.close(); }"
+    }
+    func __bx_Window_get_closed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.closed)"
+    }
+    func __bx_Window_stop(h: any) = {
+        frontend: "(h) => { if (h != null) h.stop(); }"
+    }
+    func __bx_Window_focus(h: any) = {
+        frontend: "(h) => { if (h != null) h.focus(); }"
+    }
+    func __bx_Window_blur(h: any) = {
+        frontend: "(h) => { if (h != null) h.blur(); }"
+    }
+    func __bx_Window_get_frames(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.frames)"
+    }
+    func __bx_Window_get_length(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.length)"
+    }
+    func __bx_Window_get_top(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.top)"
+    }
+    func __bx_Window_get_opener(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.opener)"
+    }
+    func __bx_Window_set_opener(h: any, v: any) = {
+        frontend: "(h, v) => { if (h != null) h.opener = v; }"
+    }
+    func __bx_Window_get_parent(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.parent)"
+    }
+    func __bx_Window_get_frameElement(h: any): option<Element> = {
+        frontend: "(h) => (h == null ? undefined : h.frameElement)"
+    }
+    func __bx_Window_open(h: any, url: string, target: string, features: string): any = {
+        frontend: "(h, url, target, features) => (h == null ? undefined : h.open(url, target, features))"
+    }
+    func __bx_Window_get_navigator(h: any): Navigator = {
+        frontend: "(h) => (h == null ? undefined : h.navigator)"
+    }
+    func __bx_Window_get_clientInformation(h: any): Navigator = {
+        frontend: "(h) => (h == null ? undefined : h.clientInformation)"
+    }
+    func __bx_Window_get_originAgentCluster(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.originAgentCluster)"
+    }
+    func __bx_Window_alert(h: any) = {
+        frontend: "(h) => { if (h != null) h.alert(); }"
+    }
+    func __bx_Window_alert(h: any, message: string) = {
+        frontend: "(h, message) => { if (h != null) h.alert(message); }"
+    }
+    func __bx_Window_confirm(h: any, message: string): bool = {
+        frontend: "(h, message) => (h == null ? undefined : h.confirm(message))"
+    }
+    func __bx_Window_prompt(h: any, message: string, default_: string): option<string> = {
+        frontend: "(h, message, default_) => (h == null ? undefined : h.prompt(message, default_))"
+    }
+    func __bx_Window_print(h: any) = {
+        frontend: "(h) => { if (h != null) h.print(); }"
+    }
+    func __bx_Window_postMessage(h: any, message: any, targetOrigin: string, transfer: []any) = {
+        frontend: "(h, message, targetOrigin, transfer) => { if (h != null) h.postMessage(message, targetOrigin, transfer); }"
+    }
+    func __bx_Window_postMessage(h: any, message: any, options: WindowPostMessageOptions) = {
+        frontend: "(h, message, options) => { if (h != null) h.postMessage(message, options); }"
+    }
+    func __bx_Window_captureEvents(h: any) = {
+        frontend: "(h) => { if (h != null) h.captureEvents(); }"
+    }
+    func __bx_Window_releaseEvents(h: any) = {
+        frontend: "(h) => { if (h != null) h.releaseEvents(); }"
+    }
+    func __bx_Window_get_external(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.external)"
+    }
+    async func __bx_Window_queryLocalFonts(h: any, options: QueryOptions): []any = {
+        frontend: "(h, options) => (h == null ? undefined : h.queryLocalFonts(options))"
+    }
+    func __bx_Window_get_onappinstalled(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onappinstalled)"
+    }
+    func __bx_Window_set_onappinstalled(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onappinstalled = v; }"
+    }
+    func __bx_Window_get_onbeforeinstallprompt(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforeinstallprompt)"
+    }
+    func __bx_Window_set_onbeforeinstallprompt(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforeinstallprompt = v; }"
+    }
+    func __bx_Window_get_ondeviceorientation(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondeviceorientation)"
+    }
+    func __bx_Window_set_ondeviceorientation(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondeviceorientation = v; }"
+    }
+    func __bx_Window_get_ondeviceorientationabsolute(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondeviceorientationabsolute)"
+    }
+    func __bx_Window_set_ondeviceorientationabsolute(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondeviceorientationabsolute = v; }"
+    }
+    func __bx_Window_get_ondevicemotion(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondevicemotion)"
+    }
+    func __bx_Window_set_ondevicemotion(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondevicemotion = v; }"
+    }
+    func __bx_Window_get_portalHost(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.portalHost)"
+    }
+    func __bx_Window_requestIdleCallback(h: any, callback: func(deadline: any), options: IdleRequestOptions): int = {
+        frontend: "(h, callback, options) => (h == null ? undefined : h.requestIdleCallback(callback, options))"
+    }
+    func __bx_Window_cancelIdleCallback(h: any, handle: int) = {
+        frontend: "(h, handle) => { if (h != null) h.cancelIdleCallback(handle); }"
+    }
+    func __bx_Window_getSelection(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.getSelection())"
+    }
+    func __bx_Window_get_speechSynthesis(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.speechSynthesis)"
+    }
+    func __bx_Window_get_launchQueue(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.launchQueue)"
+    }
+    async func __bx_Window_getScreenDetails(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.getScreenDetails())"
+    }
+    func __bx_Window_get_credentialless(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.credentialless)"
+    }
+    func __bx_Window_get_orientation(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.orientation)"
+    }
+    func __bx_Window_get_onorientationchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onorientationchange)"
+    }
+    func __bx_Window_set_onorientationchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onorientationchange = v; }"
+    }
+    func __bx_Window_get_cookieStore(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.cookieStore)"
+    }
+    func __bx_Window_get_crashReport(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.crashReport)"
+    }
+    func __bx_Window_navigate(h: any, dir: SpatialNavigationDirection) = {
+        frontend: "(h, dir) => { if (h != null) h.navigate(dir); }"
+    }
+    func __bx_Window_requestResize(h: any) = {
+        frontend: "(h) => { if (h != null) h.requestResize(); }"
+    }
+    func __bx_Window_get_viewport(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.viewport)"
+    }
+    func __bx_Window_matchMedia(h: any, query: string): any = {
+        frontend: "(h, query) => (h == null ? undefined : h.matchMedia(query))"
+    }
+    func __bx_Window_get_screen(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.screen)"
+    }
+    func __bx_Window_get_visualViewport(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.visualViewport)"
+    }
+    func __bx_Window_moveTo(h: any, x: int, y: int) = {
+        frontend: "(h, x, y) => { if (h != null) h.moveTo(x, y); }"
+    }
+    func __bx_Window_moveBy(h: any, x: int, y: int) = {
+        frontend: "(h, x, y) => { if (h != null) h.moveBy(x, y); }"
+    }
+    func __bx_Window_resizeTo(h: any, width: int, height: int) = {
+        frontend: "(h, width, height) => { if (h != null) h.resizeTo(width, height); }"
+    }
+    func __bx_Window_resizeBy(h: any, x: int, y: int) = {
+        frontend: "(h, x, y) => { if (h != null) h.resizeBy(x, y); }"
+    }
+    func __bx_Window_get_innerWidth(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.innerWidth)"
+    }
+    func __bx_Window_get_innerHeight(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.innerHeight)"
+    }
+    func __bx_Window_get_scrollX(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.scrollX)"
+    }
+    func __bx_Window_get_pageXOffset(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.pageXOffset)"
+    }
+    func __bx_Window_get_scrollY(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.scrollY)"
+    }
+    func __bx_Window_get_pageYOffset(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.pageYOffset)"
+    }
+    async func __bx_Window_scroll(h: any, options: ScrollToOptions) = {
+        frontend: "(h, options) => { if (h != null) h.scroll(options); }"
+    }
+    async func __bx_Window_scroll(h: any, x: float, y: float) = {
+        frontend: "(h, x, y) => { if (h != null) h.scroll(x, y); }"
+    }
+    async func __bx_Window_scrollTo(h: any, options: ScrollToOptions) = {
+        frontend: "(h, options) => { if (h != null) h.scrollTo(options); }"
+    }
+    async func __bx_Window_scrollTo(h: any, x: float, y: float) = {
+        frontend: "(h, x, y) => { if (h != null) h.scrollTo(x, y); }"
+    }
+    async func __bx_Window_scrollBy(h: any, options: ScrollToOptions) = {
+        frontend: "(h, options) => { if (h != null) h.scrollBy(options); }"
+    }
+    async func __bx_Window_scrollBy(h: any, x: float, y: float) = {
+        frontend: "(h, x, y) => { if (h != null) h.scrollBy(x, y); }"
+    }
+    func __bx_Window_get_screenX(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.screenX)"
+    }
+    func __bx_Window_get_screenLeft(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.screenLeft)"
+    }
+    func __bx_Window_get_screenY(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.screenY)"
+    }
+    func __bx_Window_get_screenTop(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.screenTop)"
+    }
+    func __bx_Window_get_outerWidth(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.outerWidth)"
+    }
+    func __bx_Window_get_outerHeight(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.outerHeight)"
+    }
+    func __bx_Window_get_devicePixelRatio(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.devicePixelRatio)"
+    }
+    func __bx_Window_getComputedStyle(h: any, elt: Element, pseudoElt: option<string>): any = {
+        frontend: "(h, elt, pseudoElt) => (h == null ? undefined : h.getComputedStyle(elt.handle, pseudoElt))"
+    }
+    async func __bx_Window_getDigitalGoodsService(h: any, serviceProvider: string): any = {
+        frontend: "(h, serviceProvider) => (h == null ? undefined : h.getDigitalGoodsService(serviceProvider))"
+    }
+    func __bx_Window_get_documentPictureInPicture(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.documentPictureInPicture)"
+    }
+    func __bx_Window_get_event(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.event)"
+    }
+    func __bx_Window_get_fence(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.fence)"
+    }
+    func __bx_Window_fetchLater(h: any, input: any, init: DeferredRequestInit): any = {
+        frontend: "(h, input, init) => (h == null ? undefined : h.fetchLater(input, init))"
+    }
+    async func __bx_Window_showOpenFilePicker(h: any, options: OpenFilePickerOptions): []any = {
+        frontend: "(h, options) => (h == null ? undefined : h.showOpenFilePicker(options))"
+    }
+    async func __bx_Window_showSaveFilePicker(h: any, options: SaveFilePickerOptions): any = {
+        frontend: "(h, options) => (h == null ? undefined : h.showSaveFilePicker(options))"
+    }
+    async func __bx_Window_showDirectoryPicker(h: any, options: DirectoryPickerOptions): any = {
+        frontend: "(h, options) => (h == null ? undefined : h.showDirectoryPicker(options))"
+    }
+    func __bx_Window_get_onabort(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onabort)"
+    }
+    func __bx_Window_set_onabort(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onabort = v; }"
+    }
+    func __bx_Window_get_onauxclick(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onauxclick)"
+    }
+    func __bx_Window_set_onauxclick(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onauxclick = v; }"
+    }
+    func __bx_Window_get_onbeforeinput(h: any): option<func(event: InputEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforeinput)"
+    }
+    func __bx_Window_set_onbeforeinput(h: any, v: option<func(event: InputEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforeinput = v; }"
+    }
+    func __bx_Window_get_onbeforematch(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforematch)"
+    }
+    func __bx_Window_set_onbeforematch(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforematch = v; }"
+    }
+    func __bx_Window_get_onbeforetoggle(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforetoggle)"
+    }
+    func __bx_Window_set_onbeforetoggle(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforetoggle = v; }"
+    }
+    func __bx_Window_get_onblur(h: any): option<func(event: FocusEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onblur)"
+    }
+    func __bx_Window_set_onblur(h: any, v: option<func(event: FocusEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onblur = v; }"
+    }
+    func __bx_Window_get_oncancel(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncancel)"
+    }
+    func __bx_Window_set_oncancel(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncancel = v; }"
+    }
+    func __bx_Window_get_oncanplay(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncanplay)"
+    }
+    func __bx_Window_set_oncanplay(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncanplay = v; }"
+    }
+    func __bx_Window_get_oncanplaythrough(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncanplaythrough)"
+    }
+    func __bx_Window_set_oncanplaythrough(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncanplaythrough = v; }"
+    }
+    func __bx_Window_get_onchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onchange)"
+    }
+    func __bx_Window_set_onchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onchange = v; }"
+    }
+    func __bx_Window_get_onclick(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onclick)"
+    }
+    func __bx_Window_set_onclick(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onclick = v; }"
+    }
+    func __bx_Window_get_onclose(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onclose)"
+    }
+    func __bx_Window_set_onclose(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onclose = v; }"
+    }
+    func __bx_Window_get_oncommand(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncommand)"
+    }
+    func __bx_Window_set_oncommand(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncommand = v; }"
+    }
+    func __bx_Window_get_oncontextlost(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncontextlost)"
+    }
+    func __bx_Window_set_oncontextlost(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncontextlost = v; }"
+    }
+    func __bx_Window_get_oncontextmenu(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncontextmenu)"
+    }
+    func __bx_Window_set_oncontextmenu(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncontextmenu = v; }"
+    }
+    func __bx_Window_get_oncontextrestored(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncontextrestored)"
+    }
+    func __bx_Window_set_oncontextrestored(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncontextrestored = v; }"
+    }
+    func __bx_Window_get_oncopy(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncopy)"
+    }
+    func __bx_Window_set_oncopy(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncopy = v; }"
+    }
+    func __bx_Window_get_oncuechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncuechange)"
+    }
+    func __bx_Window_set_oncuechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncuechange = v; }"
+    }
+    func __bx_Window_get_oncut(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncut)"
+    }
+    func __bx_Window_set_oncut(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncut = v; }"
+    }
+    func __bx_Window_get_ondblclick(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondblclick)"
+    }
+    func __bx_Window_set_ondblclick(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondblclick = v; }"
+    }
+    func __bx_Window_get_ondrag(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondrag)"
+    }
+    func __bx_Window_set_ondrag(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondrag = v; }"
+    }
+    func __bx_Window_get_ondragend(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondragend)"
+    }
+    func __bx_Window_set_ondragend(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondragend = v; }"
+    }
+    func __bx_Window_get_ondragenter(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondragenter)"
+    }
+    func __bx_Window_set_ondragenter(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondragenter = v; }"
+    }
+    func __bx_Window_get_ondragleave(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondragleave)"
+    }
+    func __bx_Window_set_ondragleave(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondragleave = v; }"
+    }
+    func __bx_Window_get_ondragover(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondragover)"
+    }
+    func __bx_Window_set_ondragover(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondragover = v; }"
+    }
+    func __bx_Window_get_ondragstart(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondragstart)"
+    }
+    func __bx_Window_set_ondragstart(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondragstart = v; }"
+    }
+    func __bx_Window_get_ondrop(h: any): option<func(event: DragEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondrop)"
+    }
+    func __bx_Window_set_ondrop(h: any, v: option<func(event: DragEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondrop = v; }"
+    }
+    func __bx_Window_get_ondurationchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondurationchange)"
+    }
+    func __bx_Window_set_ondurationchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondurationchange = v; }"
+    }
+    func __bx_Window_get_onemptied(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onemptied)"
+    }
+    func __bx_Window_set_onemptied(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onemptied = v; }"
+    }
+    func __bx_Window_get_onended(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onended)"
+    }
+    func __bx_Window_set_onended(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onended = v; }"
+    }
+    func __bx_Window_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_Window_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+    func __bx_Window_get_onfocus(h: any): option<func(event: FocusEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onfocus)"
+    }
+    func __bx_Window_set_onfocus(h: any, v: option<func(event: FocusEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onfocus = v; }"
+    }
+    func __bx_Window_get_onformdata(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onformdata)"
+    }
+    func __bx_Window_set_onformdata(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onformdata = v; }"
+    }
+    func __bx_Window_get_oninput(h: any): option<func(event: InputEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oninput)"
+    }
+    func __bx_Window_set_oninput(h: any, v: option<func(event: InputEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oninput = v; }"
+    }
+    func __bx_Window_get_oninvalid(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oninvalid)"
+    }
+    func __bx_Window_set_oninvalid(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oninvalid = v; }"
+    }
+    func __bx_Window_get_onkeydown(h: any): option<func(event: KeyboardEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onkeydown)"
+    }
+    func __bx_Window_set_onkeydown(h: any, v: option<func(event: KeyboardEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onkeydown = v; }"
+    }
+    func __bx_Window_get_onkeypress(h: any): option<func(event: KeyboardEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onkeypress)"
+    }
+    func __bx_Window_set_onkeypress(h: any, v: option<func(event: KeyboardEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onkeypress = v; }"
+    }
+    func __bx_Window_get_onkeyup(h: any): option<func(event: KeyboardEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onkeyup)"
+    }
+    func __bx_Window_set_onkeyup(h: any, v: option<func(event: KeyboardEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onkeyup = v; }"
+    }
+    func __bx_Window_get_onload(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onload)"
+    }
+    func __bx_Window_set_onload(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onload = v; }"
+    }
+    func __bx_Window_get_onloadeddata(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onloadeddata)"
+    }
+    func __bx_Window_set_onloadeddata(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onloadeddata = v; }"
+    }
+    func __bx_Window_get_onloadedmetadata(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onloadedmetadata)"
+    }
+    func __bx_Window_set_onloadedmetadata(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onloadedmetadata = v; }"
+    }
+    func __bx_Window_get_onloadstart(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onloadstart)"
+    }
+    func __bx_Window_set_onloadstart(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onloadstart = v; }"
+    }
+    func __bx_Window_get_onmousedown(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmousedown)"
+    }
+    func __bx_Window_set_onmousedown(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmousedown = v; }"
+    }
+    func __bx_Window_get_onmouseenter(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmouseenter)"
+    }
+    func __bx_Window_set_onmouseenter(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmouseenter = v; }"
+    }
+    func __bx_Window_get_onmouseleave(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmouseleave)"
+    }
+    func __bx_Window_set_onmouseleave(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmouseleave = v; }"
+    }
+    func __bx_Window_get_onmousemove(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmousemove)"
+    }
+    func __bx_Window_set_onmousemove(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmousemove = v; }"
+    }
+    func __bx_Window_get_onmouseout(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmouseout)"
+    }
+    func __bx_Window_set_onmouseout(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmouseout = v; }"
+    }
+    func __bx_Window_get_onmouseover(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmouseover)"
+    }
+    func __bx_Window_set_onmouseover(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmouseover = v; }"
+    }
+    func __bx_Window_get_onmouseup(h: any): option<func(event: MouseEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmouseup)"
+    }
+    func __bx_Window_set_onmouseup(h: any, v: option<func(event: MouseEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmouseup = v; }"
+    }
+    func __bx_Window_get_onpaste(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpaste)"
+    }
+    func __bx_Window_set_onpaste(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpaste = v; }"
+    }
+    func __bx_Window_get_onpause(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpause)"
+    }
+    func __bx_Window_set_onpause(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpause = v; }"
+    }
+    func __bx_Window_get_onplay(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onplay)"
+    }
+    func __bx_Window_set_onplay(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onplay = v; }"
+    }
+    func __bx_Window_get_onplaying(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onplaying)"
+    }
+    func __bx_Window_set_onplaying(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onplaying = v; }"
+    }
+    func __bx_Window_get_onprogress(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onprogress)"
+    }
+    func __bx_Window_set_onprogress(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onprogress = v; }"
+    }
+    func __bx_Window_get_onratechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onratechange)"
+    }
+    func __bx_Window_set_onratechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onratechange = v; }"
+    }
+    func __bx_Window_get_onreset(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onreset)"
+    }
+    func __bx_Window_set_onreset(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onreset = v; }"
+    }
+    func __bx_Window_get_onresize(h: any): option<func(event: UIEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onresize)"
+    }
+    func __bx_Window_set_onresize(h: any, v: option<func(event: UIEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onresize = v; }"
+    }
+    func __bx_Window_get_onscroll(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onscroll)"
+    }
+    func __bx_Window_set_onscroll(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onscroll = v; }"
+    }
+    func __bx_Window_get_onscrollend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onscrollend)"
+    }
+    func __bx_Window_set_onscrollend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onscrollend = v; }"
+    }
+    func __bx_Window_get_onsecuritypolicyviolation(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsecuritypolicyviolation)"
+    }
+    func __bx_Window_set_onsecuritypolicyviolation(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsecuritypolicyviolation = v; }"
+    }
+    func __bx_Window_get_onseeked(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onseeked)"
+    }
+    func __bx_Window_set_onseeked(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onseeked = v; }"
+    }
+    func __bx_Window_get_onseeking(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onseeking)"
+    }
+    func __bx_Window_set_onseeking(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onseeking = v; }"
+    }
+    func __bx_Window_get_onselect(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onselect)"
+    }
+    func __bx_Window_set_onselect(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onselect = v; }"
+    }
+    func __bx_Window_get_onslotchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onslotchange)"
+    }
+    func __bx_Window_set_onslotchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onslotchange = v; }"
+    }
+    func __bx_Window_get_onstalled(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onstalled)"
+    }
+    func __bx_Window_set_onstalled(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onstalled = v; }"
+    }
+    func __bx_Window_get_onsubmit(h: any): option<func(event: SubmitEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsubmit)"
+    }
+    func __bx_Window_set_onsubmit(h: any, v: option<func(event: SubmitEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsubmit = v; }"
+    }
+    func __bx_Window_get_onsuspend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsuspend)"
+    }
+    func __bx_Window_set_onsuspend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsuspend = v; }"
+    }
+    func __bx_Window_get_ontimeupdate(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontimeupdate)"
+    }
+    func __bx_Window_set_ontimeupdate(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontimeupdate = v; }"
+    }
+    func __bx_Window_get_ontoggle(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontoggle)"
+    }
+    func __bx_Window_set_ontoggle(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontoggle = v; }"
+    }
+    func __bx_Window_get_onvolumechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onvolumechange)"
+    }
+    func __bx_Window_set_onvolumechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onvolumechange = v; }"
+    }
+    func __bx_Window_get_onwaiting(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onwaiting)"
+    }
+    func __bx_Window_set_onwaiting(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onwaiting = v; }"
+    }
+    func __bx_Window_get_onwebkitanimationend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onwebkitanimationend)"
+    }
+    func __bx_Window_set_onwebkitanimationend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onwebkitanimationend = v; }"
+    }
+    func __bx_Window_get_onwebkitanimationiteration(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onwebkitanimationiteration)"
+    }
+    func __bx_Window_set_onwebkitanimationiteration(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onwebkitanimationiteration = v; }"
+    }
+    func __bx_Window_get_onwebkitanimationstart(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onwebkitanimationstart)"
+    }
+    func __bx_Window_set_onwebkitanimationstart(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onwebkitanimationstart = v; }"
+    }
+    func __bx_Window_get_onwebkittransitionend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onwebkittransitionend)"
+    }
+    func __bx_Window_set_onwebkittransitionend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onwebkittransitionend = v; }"
+    }
+    func __bx_Window_get_onwheel(h: any): option<func(event: WheelEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onwheel)"
+    }
+    func __bx_Window_set_onwheel(h: any, v: option<func(event: WheelEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onwheel = v; }"
+    }
+    func __bx_Window_get_onpointerover(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerover)"
+    }
+    func __bx_Window_set_onpointerover(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerover = v; }"
+    }
+    func __bx_Window_get_onpointerenter(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerenter)"
+    }
+    func __bx_Window_set_onpointerenter(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerenter = v; }"
+    }
+    func __bx_Window_get_onpointerdown(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerdown)"
+    }
+    func __bx_Window_set_onpointerdown(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerdown = v; }"
+    }
+    func __bx_Window_get_onpointermove(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointermove)"
+    }
+    func __bx_Window_set_onpointermove(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointermove = v; }"
+    }
+    func __bx_Window_get_onpointerrawupdate(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerrawupdate)"
+    }
+    func __bx_Window_set_onpointerrawupdate(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerrawupdate = v; }"
+    }
+    func __bx_Window_get_onpointerup(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerup)"
+    }
+    func __bx_Window_set_onpointerup(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerup = v; }"
+    }
+    func __bx_Window_get_onpointercancel(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointercancel)"
+    }
+    func __bx_Window_set_onpointercancel(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointercancel = v; }"
+    }
+    func __bx_Window_get_onpointerout(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerout)"
+    }
+    func __bx_Window_set_onpointerout(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerout = v; }"
+    }
+    func __bx_Window_get_onpointerleave(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpointerleave)"
+    }
+    func __bx_Window_set_onpointerleave(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpointerleave = v; }"
+    }
+    func __bx_Window_get_ongotpointercapture(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ongotpointercapture)"
+    }
+    func __bx_Window_set_ongotpointercapture(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ongotpointercapture = v; }"
+    }
+    func __bx_Window_get_onlostpointercapture(h: any): option<func(event: PointerEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onlostpointercapture)"
+    }
+    func __bx_Window_set_onlostpointercapture(h: any, v: option<func(event: PointerEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onlostpointercapture = v; }"
+    }
+    func __bx_Window_get_onselectstart(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onselectstart)"
+    }
+    func __bx_Window_set_onselectstart(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onselectstart = v; }"
+    }
+    func __bx_Window_get_onselectionchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onselectionchange)"
+    }
+    func __bx_Window_set_onselectionchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onselectionchange = v; }"
+    }
+    func __bx_Window_get_ontouchstart(h: any): option<func(event: TouchEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontouchstart)"
+    }
+    func __bx_Window_set_ontouchstart(h: any, v: option<func(event: TouchEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontouchstart = v; }"
+    }
+    func __bx_Window_get_ontouchend(h: any): option<func(event: TouchEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontouchend)"
+    }
+    func __bx_Window_set_ontouchend(h: any, v: option<func(event: TouchEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontouchend = v; }"
+    }
+    func __bx_Window_get_ontouchmove(h: any): option<func(event: TouchEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontouchmove)"
+    }
+    func __bx_Window_set_ontouchmove(h: any, v: option<func(event: TouchEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontouchmove = v; }"
+    }
+    func __bx_Window_get_ontouchcancel(h: any): option<func(event: TouchEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontouchcancel)"
+    }
+    func __bx_Window_set_ontouchcancel(h: any, v: option<func(event: TouchEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontouchcancel = v; }"
+    }
+    func __bx_Window_get_onbeforexrselect(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforexrselect)"
+    }
+    func __bx_Window_set_onbeforexrselect(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforexrselect = v; }"
+    }
+    func __bx_Window_get_onanimationstart(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onanimationstart)"
+    }
+    func __bx_Window_set_onanimationstart(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onanimationstart = v; }"
+    }
+    func __bx_Window_get_onanimationiteration(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onanimationiteration)"
+    }
+    func __bx_Window_set_onanimationiteration(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onanimationiteration = v; }"
+    }
+    func __bx_Window_get_onanimationend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onanimationend)"
+    }
+    func __bx_Window_set_onanimationend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onanimationend = v; }"
+    }
+    func __bx_Window_get_onanimationcancel(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onanimationcancel)"
+    }
+    func __bx_Window_set_onanimationcancel(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onanimationcancel = v; }"
+    }
+    func __bx_Window_get_onsnapchanged(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsnapchanged)"
+    }
+    func __bx_Window_set_onsnapchanged(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsnapchanged = v; }"
+    }
+    func __bx_Window_get_onsnapchanging(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsnapchanging)"
+    }
+    func __bx_Window_set_onsnapchanging(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsnapchanging = v; }"
+    }
+    func __bx_Window_get_ontransitionrun(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontransitionrun)"
+    }
+    func __bx_Window_set_ontransitionrun(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontransitionrun = v; }"
+    }
+    func __bx_Window_get_ontransitionstart(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontransitionstart)"
+    }
+    func __bx_Window_set_ontransitionstart(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontransitionstart = v; }"
+    }
+    func __bx_Window_get_ontransitionend(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontransitionend)"
+    }
+    func __bx_Window_set_ontransitionend(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontransitionend = v; }"
+    }
+    func __bx_Window_get_ontransitioncancel(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontransitioncancel)"
+    }
+    func __bx_Window_set_ontransitioncancel(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontransitioncancel = v; }"
+    }
+    func __bx_Window_get_onfencedtreeclick(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onfencedtreeclick)"
+    }
+    func __bx_Window_set_onfencedtreeclick(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onfencedtreeclick = v; }"
+    }
+    func __bx_Window_get_onafterprint(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onafterprint)"
+    }
+    func __bx_Window_set_onafterprint(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onafterprint = v; }"
+    }
+    func __bx_Window_get_onbeforeprint(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforeprint)"
+    }
+    func __bx_Window_set_onbeforeprint(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforeprint = v; }"
+    }
+    func __bx_Window_get_onbeforeunload(h: any): option<func(event: BeforeUnloadEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbeforeunload)"
+    }
+    func __bx_Window_set_onbeforeunload(h: any, v: option<func(event: BeforeUnloadEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbeforeunload = v; }"
+    }
+    func __bx_Window_get_onhashchange(h: any): option<func(event: HashChangeEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onhashchange)"
+    }
+    func __bx_Window_set_onhashchange(h: any, v: option<func(event: HashChangeEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onhashchange = v; }"
+    }
+    func __bx_Window_get_onlanguagechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onlanguagechange)"
+    }
+    func __bx_Window_set_onlanguagechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onlanguagechange = v; }"
+    }
+    func __bx_Window_get_onmessage(h: any): option<func(event: MessageEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmessage)"
+    }
+    func __bx_Window_set_onmessage(h: any, v: option<func(event: MessageEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmessage = v; }"
+    }
+    func __bx_Window_get_onmessageerror(h: any): option<func(event: MessageEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmessageerror)"
+    }
+    func __bx_Window_set_onmessageerror(h: any, v: option<func(event: MessageEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmessageerror = v; }"
+    }
+    func __bx_Window_get_onoffline(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onoffline)"
+    }
+    func __bx_Window_set_onoffline(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onoffline = v; }"
+    }
+    func __bx_Window_get_ononline(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ononline)"
+    }
+    func __bx_Window_set_ononline(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ononline = v; }"
+    }
+    func __bx_Window_get_onpagehide(h: any): option<func(event: PageTransitionEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpagehide)"
+    }
+    func __bx_Window_set_onpagehide(h: any, v: option<func(event: PageTransitionEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpagehide = v; }"
+    }
+    func __bx_Window_get_onpagereveal(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpagereveal)"
+    }
+    func __bx_Window_set_onpagereveal(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpagereveal = v; }"
+    }
+    func __bx_Window_get_onpageshow(h: any): option<func(event: PageTransitionEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpageshow)"
+    }
+    func __bx_Window_set_onpageshow(h: any, v: option<func(event: PageTransitionEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpageshow = v; }"
+    }
+    func __bx_Window_get_onpageswap(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpageswap)"
+    }
+    func __bx_Window_set_onpageswap(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpageswap = v; }"
+    }
+    func __bx_Window_get_onpopstate(h: any): option<func(event: PopStateEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onpopstate)"
+    }
+    func __bx_Window_set_onpopstate(h: any, v: option<func(event: PopStateEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onpopstate = v; }"
+    }
+    func __bx_Window_get_onrejectionhandled(h: any): option<func(event: PromiseRejectionEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onrejectionhandled)"
+    }
+    func __bx_Window_set_onrejectionhandled(h: any, v: option<func(event: PromiseRejectionEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onrejectionhandled = v; }"
+    }
+    func __bx_Window_get_onstorage(h: any): option<func(event: StorageEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onstorage)"
+    }
+    func __bx_Window_set_onstorage(h: any, v: option<func(event: StorageEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onstorage = v; }"
+    }
+    func __bx_Window_get_onunhandledrejection(h: any): option<func(event: PromiseRejectionEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onunhandledrejection)"
+    }
+    func __bx_Window_set_onunhandledrejection(h: any, v: option<func(event: PromiseRejectionEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onunhandledrejection = v; }"
+    }
+    func __bx_Window_get_onunload(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onunload)"
+    }
+    func __bx_Window_set_onunload(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onunload = v; }"
+    }
+    func __bx_Window_get_onportalactivate(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onportalactivate)"
+    }
+    func __bx_Window_set_onportalactivate(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onportalactivate = v; }"
+    }
+    func __bx_Window_get_ongamepadconnected(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ongamepadconnected)"
+    }
+    func __bx_Window_set_ongamepadconnected(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ongamepadconnected = v; }"
+    }
+    func __bx_Window_get_ongamepaddisconnected(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ongamepaddisconnected)"
+    }
+    func __bx_Window_set_ongamepaddisconnected(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ongamepaddisconnected = v; }"
+    }
+    func __bx_Window_get_origin(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.origin)"
+    }
+    func __bx_Window_get_isSecureContext(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isSecureContext)"
+    }
+    func __bx_Window_get_crossOriginIsolated(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.crossOriginIsolated)"
+    }
+    func __bx_Window_reportError(h: any, e: any) = {
+        frontend: "(h, e) => { if (h != null) h.reportError(e); }"
+    }
+    func __bx_Window_btoa(h: any, data: string): string = {
+        frontend: "(h, data) => (h == null ? undefined : h.btoa(data))"
+    }
+    func __bx_Window_atob(h: any, data: string): string = {
+        frontend: "(h, data) => (h == null ? undefined : h.atob(data))"
+    }
+    func __bx_Window_setTimeout(h: any, handler: any, timeout: int, arguments_: any): int = {
+        frontend: "(h, handler, timeout, arguments_) => (h == null ? undefined : h.setTimeout(handler, timeout, arguments_))"
+    }
+    func __bx_Window_clearTimeout(h: any, id: int) = {
+        frontend: "(h, id) => { if (h != null) h.clearTimeout(id); }"
+    }
+    func __bx_Window_setInterval(h: any, handler: any, timeout: int, arguments_: any): int = {
+        frontend: "(h, handler, timeout, arguments_) => (h == null ? undefined : h.setInterval(handler, timeout, arguments_))"
+    }
+    func __bx_Window_clearInterval(h: any, id: int) = {
+        frontend: "(h, id) => { if (h != null) h.clearInterval(id); }"
+    }
+    func __bx_Window_queueMicrotask(h: any, callback: func()) = {
+        frontend: "(h, callback) => { if (h != null) h.queueMicrotask(callback); }"
+    }
+    async func __bx_Window_createImageBitmap(h: any, image: any, options: ImageBitmapOptions): any = {
+        frontend: "(h, image, options) => (h == null ? undefined : h.createImageBitmap(image, options))"
+    }
+    async func __bx_Window_createImageBitmap(h: any, image: any, sx: int, sy: int, sw: int, sh: int, options: ImageBitmapOptions): any = {
+        frontend: "(h, image, sx, sy, sw, sh, options) => (h == null ? undefined : h.createImageBitmap(image, sx, sy, sw, sh, options))"
+    }
+    func __bx_Window_structuredClone(h: any, value: any, options: StructuredSerializeOptions): any = {
+        frontend: "(h, value, options) => (h == null ? undefined : h.structuredClone(value, options))"
+    }
+    func __bx_Window_get_indexedDB(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.indexedDB)"
+    }
+    func __bx_Window_get_scheduler(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.scheduler)"
+    }
+    func __bx_Window_get_caches(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.caches)"
+    }
+    func __bx_Window_get_trustedTypes(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.trustedTypes)"
+    }
+    func __bx_Window_get_crypto(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.crypto)"
+    }
+    async func __bx_Window_fetch(h: any, input: any, init: RequestInit): Response = {
+        frontend: "(h, input, init) => (h == null ? undefined : h.fetch(input, init))"
+    }
+    func __bx_Window_get_performance(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.performance)"
+    }
+    func __bx_Window_requestAnimationFrame(h: any, callback: func(time: float)): int = {
+        frontend: "(h, callback) => (h == null ? undefined : h.requestAnimationFrame(callback))"
+    }
+    func __bx_Window_cancelAnimationFrame(h: any, handle: int) = {
+        frontend: "(h, handle) => { if (h != null) h.cancelAnimationFrame(handle); }"
+    }
+    func __bx_Window_get_sessionStorage(h: any): Storage = {
+        frontend: "(h) => (h == null ? undefined : h.sessionStorage)"
+    }
+    func __bx_Window_get_localStorage(h: any): Storage = {
+        frontend: "(h) => (h == null ? undefined : h.localStorage)"
+    }
+    func __bx_Window_get_pushManager(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.pushManager)"
+    }
+    func __bx_Window_namedGet(h: any, key: string): any = {
+        frontend: "(h, k) => (h == null ? undefined : h[k])"
+    }
+}

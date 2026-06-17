@@ -1,0 +1,21 @@
+package browserx on frontend
+
+/// clipboardRead reads the current clipboard contents as a string. Returns the empty string
+/// on permission denial or unsupported environments.
+func clipboardRead(): string {
+    return __bxClipRead()
+}
+
+/// clipboardWrite writes `text` to the system clipboard. Returns true on success.
+func clipboardWrite(text: string): bool {
+    return __bxClipWrite(text)
+}
+
+extern {
+    async func __bxClipRead(): string = {
+        frontend: "async () => { try { return await navigator.clipboard.readText(); } catch (e) { return ''; } }"
+    }
+    async func __bxClipWrite(t: string): bool = {
+        frontend: "async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } }"
+    }
+}

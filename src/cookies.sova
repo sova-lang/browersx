@@ -1,0 +1,32 @@
+package browserx on frontend
+
+/// cookieGet returns the value of the cookie named `key`, or none when absent. URL-
+/// encoded values are decoded automatically.
+func cookieGet(key: string): option<string> {
+    let v = __bxCookieGet(key)
+    if v == none {
+        return none
+    }
+    return v as string
+}
+
+/// cookieSet writes `value` under `key`. Defaults: path=/, no expiry. Pass `maxAge`
+/// in seconds; -1 deletes; 0 makes a session cookie (default).
+func cookieSet(key: string, value: string, maxAge: int) {
+    __bxCookieSet(key, value, maxAge)
+}
+
+/// cookieRemove deletes a cookie by setting its max-age to 0 in the past. The browser
+/// drops it on next request.
+func cookieRemove(key: string) {
+    __bxCookieSet(key, "", -1)
+}
+
+extern {
+    func __bxCookieGet(k: string): any = {
+        frontend: "(k) => { const c = document.cookie || ''; const target = encodeURIComponent(k) + '='; for (const part of c.split(';')) { const trimmed = part.trim(); if (trimmed.startsWith(target)) { return decodeURIComponent(trimmed.slice(target.length)); } } return undefined; }"
+    }
+    func __bxCookieSet(k: string, v: string, maxAge: int) = {
+        frontend: "(k, v, age) => { let parts = encodeURIComponent(k) + '=' + encodeURIComponent(v) + ';path=/;samesite=lax'; if (age > 0) parts += ';max-age=' + age; else if (age < 0) parts += ';max-age=0'; document.cookie = parts; }"
+    }
+}

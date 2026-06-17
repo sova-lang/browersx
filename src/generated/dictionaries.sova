@@ -1,0 +1,612 @@
+package browserx on frontend
+
+/// AddEventListenerOptions - generated WebIDL dictionary.
+/// inherits EventListenerOptions
+type AddEventListenerOptions {
+    /// IDL field capture: boolean
+    capture: bool = false
+    /// IDL field passive: boolean
+    passive: bool = false
+    /// IDL field once: boolean
+    once: bool = false
+    /// IDL field signal: AbortSignal
+    signal: option<AbortSignal> = none
+}
+
+/// AriaNotificationOptions - generated WebIDL dictionary.
+type AriaNotificationOptions {
+    /// IDL field priority: AriaNotifyPriority
+    priority: AriaNotifyPriority = AriaNotifyPriority.Normal
+}
+
+/// BoxQuadOptions - generated WebIDL dictionary.
+type BoxQuadOptions {
+    /// IDL field box: CSSBoxType
+    box: CSSBoxType = CSSBoxType.Border
+    /// IDL field relativeTo: GeometryNode
+    relativeTo: any = none
+}
+
+/// CaretPositionFromPointOptions - generated WebIDL dictionary.
+type CaretPositionFromPointOptions {
+    /// IDL field shadowRoots: sequence<...>
+    shadowRoots: []any = [ ]
+}
+
+/// CheckVisibilityOptions - generated WebIDL dictionary.
+type CheckVisibilityOptions {
+    /// IDL field checkOpacity: boolean
+    checkOpacity: bool = false
+    /// IDL field checkVisibilityCSS: boolean
+    checkVisibilityCSS: bool = false
+    /// IDL field contentVisibilityAuto: boolean
+    contentVisibilityAuto: bool = false
+    /// IDL field opacityProperty: boolean
+    opacityProperty: bool = false
+    /// IDL field visibilityProperty: boolean
+    visibilityProperty: bool = false
+}
+
+/// ConvertCoordinateOptions - generated WebIDL dictionary.
+type ConvertCoordinateOptions {
+    /// IDL field fromBox: CSSBoxType
+    fromBox: CSSBoxType = CSSBoxType.Border
+    /// IDL field toBox: CSSBoxType
+    toBox: CSSBoxType = CSSBoxType.Border
+}
+
+/// DeferredRequestInit - generated WebIDL dictionary.
+/// inherits RequestInit
+type DeferredRequestInit {
+    /// IDL field privateToken: PrivateToken
+    privateToken: option<PrivateToken> = none
+    /// IDL field activateAfter: DOMHighResTimeStamp
+    activateAfter: float = 0
+}
+
+/// DirectoryPickerOptions - generated WebIDL dictionary.
+type DirectoryPickerOptions {
+    /// IDL field id: DOMString
+    id: string = ""
+    /// IDL field startIn: StartInDirectory
+    startIn: any = none
+    /// IDL field mode: FileSystemPermissionMode
+    mode: FileSystemPermissionMode = FileSystemPermissionMode.Read
+}
+
+/// DOMMatrix2DInit - generated WebIDL dictionary.
+type DOMMatrix2DInit {
+    /// IDL field a: unrestricted double
+    a: float = 0
+    /// IDL field b: unrestricted double
+    b: float = 0
+    /// IDL field c: unrestricted double
+    c: float = 0
+    /// IDL field d: unrestricted double
+    d: float = 0
+    /// IDL field e: unrestricted double
+    e: float = 0
+    /// IDL field f: unrestricted double
+    f: float = 0
+    /// IDL field m11: unrestricted double
+    m11: float = 0
+    /// IDL field m12: unrestricted double
+    m12: float = 0
+    /// IDL field m21: unrestricted double
+    m21: float = 0
+    /// IDL field m22: unrestricted double
+    m22: float = 0
+    /// IDL field m41: unrestricted double
+    m41: float = 0
+    /// IDL field m42: unrestricted double
+    m42: float = 0
+}
+
+/// DOMMatrixInit - generated WebIDL dictionary.
+/// inherits DOMMatrix2DInit
+type DOMMatrixInit {
+    /// IDL field a: unrestricted double
+    a: float = 0
+    /// IDL field b: unrestricted double
+    b: float = 0
+    /// IDL field c: unrestricted double
+    c: float = 0
+    /// IDL field d: unrestricted double
+    d: float = 0
+    /// IDL field e: unrestricted double
+    e: float = 0
+    /// IDL field f: unrestricted double
+    f: float = 0
+    /// IDL field m11: unrestricted double
+    m11: float = 0
+    /// IDL field m12: unrestricted double
+    m12: float = 0
+    /// IDL field m21: unrestricted double
+    m21: float = 0
+    /// IDL field m22: unrestricted double
+    m22: float = 0
+    /// IDL field m41: unrestricted double
+    m41: float = 0
+    /// IDL field m42: unrestricted double
+    m42: float = 0
+    /// IDL field m13: unrestricted double
+    m13: float = 0
+    /// IDL field m14: unrestricted double
+    m14: float = 0
+    /// IDL field m23: unrestricted double
+    m23: float = 0
+    /// IDL field m24: unrestricted double
+    m24: float = 0
+    /// IDL field m31: unrestricted double
+    m31: float = 0
+    /// IDL field m32: unrestricted double
+    m32: float = 0
+    /// IDL field m33: unrestricted double
+    m33: float = 1
+    /// IDL field m34: unrestricted double
+    m34: float = 0
+    /// IDL field m43: unrestricted double
+    m43: float = 0
+    /// IDL field m44: unrestricted double
+    m44: float = 1
+    /// IDL field is2D: boolean
+    is2D: bool = false
+}
+
+/// DOMPointInit - generated WebIDL dictionary.
+type DOMPointInit {
+    /// IDL field x: unrestricted double
+    x: float = 0
+    /// IDL field y: unrestricted double
+    y: float = 0
+    /// IDL field z: unrestricted double
+    z: float = 0
+    /// IDL field w: unrestricted double
+    w: float = 1
+}
+
+/// DOMQuadInit - generated WebIDL dictionary.
+type DOMQuadInit {
+    /// IDL field p1: DOMPointInit
+    p1: option<DOMPointInit> = none
+    /// IDL field p2: DOMPointInit
+    p2: option<DOMPointInit> = none
+    /// IDL field p3: DOMPointInit
+    p3: option<DOMPointInit> = none
+    /// IDL field p4: DOMPointInit
+    p4: option<DOMPointInit> = none
+}
+
+/// DOMRectInit - generated WebIDL dictionary.
+type DOMRectInit {
+    /// IDL field x: unrestricted double
+    x: float = 0
+    /// IDL field y: unrestricted double
+    y: float = 0
+    /// IDL field width: unrestricted double
+    width: float = 0
+    /// IDL field height: unrestricted double
+    height: float = 0
+}
+
+/// ElementCreationOptions - generated WebIDL dictionary.
+type ElementCreationOptions {
+    /// IDL field customElementRegistry: CustomElementRegistry
+    customElementRegistry: any = none
+    /// IDL field is: DOMString
+    is: string = ""
+}
+
+/// EventListenerOptions - generated WebIDL dictionary.
+type EventListenerOptions {
+    /// IDL field capture: boolean
+    capture: bool = false
+}
+
+/// FocusableAreasOption - generated WebIDL dictionary.
+type FocusableAreasOption {
+    /// IDL field mode: FocusableAreaSearchMode
+    mode: option<FocusableAreaSearchMode> = none
+}
+
+/// FocusOptions - generated WebIDL dictionary.
+type FocusOptions {
+    /// IDL field preventScroll: boolean
+    preventScroll: bool = false
+    /// IDL field focusVisible: boolean
+    focusVisible: bool = false
+}
+
+/// FullscreenOptions - generated WebIDL dictionary.
+type FullscreenOptions {
+    /// IDL field screen: ScreenDetailed
+    screen: any = none
+}
+
+/// GetAnimationsOptions - generated WebIDL dictionary.
+type GetAnimationsOptions {
+    /// IDL field subtree: boolean
+    subtree: bool = false
+    /// IDL field pseudoElement: CSSOMString
+    pseudoElement: option<string> = none
+}
+
+/// GetHTMLOptions - generated WebIDL dictionary.
+type GetHTMLOptions {
+    /// IDL field serializableShadowRoots: boolean
+    serializableShadowRoots: bool = false
+    /// IDL field shadowRoots: sequence<...>
+    shadowRoots: []any = [ ]
+}
+
+/// GetRootNodeOptions - generated WebIDL dictionary.
+type GetRootNodeOptions {
+    /// IDL field composed: boolean
+    composed: bool = false
+}
+
+/// HandwritingHintsQueryResult - generated WebIDL dictionary.
+type HandwritingHintsQueryResult {
+    /// IDL field recognitionType: sequence<...>
+    recognitionType: []HandwritingRecognitionType = [ ]
+    /// IDL field inputType: sequence<...>
+    inputType: []HandwritingInputType = [ ]
+    /// IDL field textContext: boolean
+    textContext: bool = false
+    /// IDL field alternatives: boolean
+    alternatives: bool = false
+}
+
+/// HandwritingModelConstraint - generated WebIDL dictionary.
+type HandwritingModelConstraint {
+    /// IDL field languages: sequence<...>
+    languages: []string = [ ]
+}
+
+/// HandwritingRecognizerQueryResult - generated WebIDL dictionary.
+type HandwritingRecognizerQueryResult {
+    /// IDL field textAlternatives: boolean
+    textAlternatives: bool = false
+    /// IDL field textSegmentation: boolean
+    textSegmentation: bool = false
+    /// IDL field hints: HandwritingHintsQueryResult
+    hints: option<HandwritingHintsQueryResult> = none
+}
+
+/// IdleRequestOptions - generated WebIDL dictionary.
+type IdleRequestOptions {
+    /// IDL field timeout: unsigned long
+    timeout: int = 0
+}
+
+/// ImageBitmapOptions - generated WebIDL dictionary.
+type ImageBitmapOptions {
+    /// IDL field imageOrientation: ImageOrientation
+    imageOrientation: ImageOrientation = ImageOrientation.FromImage
+    /// IDL field premultiplyAlpha: PremultiplyAlpha
+    premultiplyAlpha: PremultiplyAlpha = PremultiplyAlpha.Default
+    /// IDL field colorSpaceConversion: ColorSpaceConversion
+    colorSpaceConversion: ColorSpaceConversion = ColorSpaceConversion.Default
+    /// IDL field resizeWidth: unsigned long
+    resizeWidth: int = 0
+    /// IDL field resizeHeight: unsigned long
+    resizeHeight: int = 0
+    /// IDL field resizeQuality: ResizeQuality
+    resizeQuality: ResizeQuality = ResizeQuality.Low
+}
+
+/// ImportNodeOptions - generated WebIDL dictionary.
+type ImportNodeOptions {
+    /// IDL field customElementRegistry: CustomElementRegistry
+    customElementRegistry: any = none
+    /// IDL field selfOnly: boolean
+    selfOnly: bool = false
+}
+
+/// KeyframeAnimationOptions - generated WebIDL dictionary.
+/// inherits KeyframeEffectOptions
+type KeyframeAnimationOptions {
+    /// IDL field id: DOMString
+    id: string = ""
+    /// IDL field timeline: AnimationTimeline
+    timeline: any = none
+}
+
+/// MediaKeySystemConfiguration - generated WebIDL dictionary.
+type MediaKeySystemConfiguration {
+    /// IDL field label: DOMString
+    label: string = ""
+    /// IDL field initDataTypes: sequence<...>
+    initDataTypes: []string = [ ]
+    /// IDL field audioCapabilities: sequence<...>
+    audioCapabilities: []MediaKeySystemMediaCapability = [ ]
+    /// IDL field videoCapabilities: sequence<...>
+    videoCapabilities: []MediaKeySystemMediaCapability = [ ]
+    /// IDL field distinctiveIdentifier: MediaKeysRequirement
+    distinctiveIdentifier: MediaKeysRequirement = MediaKeysRequirement.Optional
+    /// IDL field persistentState: MediaKeysRequirement
+    persistentState: MediaKeysRequirement = MediaKeysRequirement.Optional
+    /// IDL field sessionTypes: sequence<...>
+    sessionTypes: []string = [ ]
+}
+
+/// MediaKeySystemMediaCapability - generated WebIDL dictionary.
+type MediaKeySystemMediaCapability {
+    /// IDL field contentType: DOMString
+    contentType: string = ""
+    /// IDL field encryptionScheme: DOMString
+    encryptionScheme: option<string> = none
+    /// IDL field robustness: DOMString
+    robustness: string = ""
+}
+
+/// MIDIOptions - generated WebIDL dictionary.
+type MIDIOptions {
+    /// IDL field sysex: boolean
+    sysex: bool = false
+    /// IDL field software: boolean
+    software: bool = false
+}
+
+/// ObservableEventListenerOptions - generated WebIDL dictionary.
+type ObservableEventListenerOptions {
+    /// IDL field capture: boolean
+    capture: bool = false
+    /// IDL field passive: boolean
+    passive: bool = false
+}
+
+/// OpenFilePickerOptions - generated WebIDL dictionary.
+/// inherits FilePickerOptions
+type OpenFilePickerOptions {
+    /// IDL field multiple: boolean
+    multiple: bool = false
+}
+
+/// ParseHTMLUnsafeOptions - generated WebIDL dictionary.
+type ParseHTMLUnsafeOptions {
+    /// IDL field sanitizer: union
+    sanitizer: any = { }
+}
+
+/// PointerLockOptions - generated WebIDL dictionary.
+type PointerLockOptions {
+    /// IDL field unadjustedMovement: boolean
+    unadjustedMovement: bool = false
+}
+
+/// PrivateToken - generated WebIDL dictionary.
+type PrivateToken {
+    /// IDL field version: TokenVersion
+    version: option<TokenVersion> = none
+    /// IDL field operation: OperationType
+    operation: option<OperationType> = none
+    /// IDL field refreshPolicy: RefreshPolicy
+    refreshPolicy: RefreshPolicy = RefreshPolicy.None
+    /// IDL field issuers: sequence<...>
+    issuers: []string = [ ]
+}
+
+/// QueryOptions - generated WebIDL dictionary.
+type QueryOptions {
+    /// IDL field postscriptNames: sequence<...>
+    postscriptNames: []string = [ ]
+}
+
+/// RelatedApplication - generated WebIDL dictionary.
+type RelatedApplication {
+    /// IDL field platform: USVString
+    platform: string = ""
+    /// IDL field url: USVString
+    url: string = ""
+    /// IDL field id: DOMString
+    id: string = ""
+    /// IDL field version: USVString
+    version: string = ""
+}
+
+/// RequestInit - generated WebIDL dictionary.
+type RequestInit {
+    /// IDL field privateToken: PrivateToken
+    privateToken: option<PrivateToken> = none
+}
+
+/// ResponseInit - generated WebIDL dictionary.
+type ResponseInit {
+    /// IDL field status: unsigned short
+    status: int = 200
+    /// IDL field statusText: ByteString
+    statusText: string = ""
+    /// IDL field headers: HeadersInit
+    headers: any = none
+}
+
+/// SanitizerAttributeNamespace - generated WebIDL dictionary.
+type SanitizerAttributeNamespace {
+    /// IDL field name: DOMString
+    name: string = ""
+    /// IDL field namespace: DOMString
+    namespace: option<string> = none
+}
+
+/// SanitizerConfig - generated WebIDL dictionary.
+type SanitizerConfig {
+    /// IDL field elements: sequence<...>
+    elements: []any = [ ]
+    /// IDL field removeElements: sequence<...>
+    removeElements: []any = [ ]
+    /// IDL field replaceWithChildrenElements: sequence<...>
+    replaceWithChildrenElements: []any = [ ]
+    /// IDL field processingInstructions: sequence<...>
+    processingInstructions: []any = [ ]
+    /// IDL field removeProcessingInstructions: sequence<...>
+    removeProcessingInstructions: []any = [ ]
+    /// IDL field attributes: sequence<...>
+    attributes: []any = [ ]
+    /// IDL field removeAttributes: sequence<...>
+    removeAttributes: []any = [ ]
+    /// IDL field comments: boolean
+    comments: bool = false
+    /// IDL field dataAttributes: boolean
+    dataAttributes: bool = false
+}
+
+/// SanitizerElementNamespace - generated WebIDL dictionary.
+type SanitizerElementNamespace {
+    /// IDL field name: DOMString
+    name: string = ""
+    /// IDL field namespace: DOMString
+    namespace: option<string> = "http://www.w3.org/1999/xhtml"
+}
+
+/// SanitizerElementNamespaceWithAttributes - generated WebIDL dictionary.
+/// inherits SanitizerElementNamespace
+type SanitizerElementNamespaceWithAttributes {
+    /// IDL field name: DOMString
+    name: string = ""
+    /// IDL field namespace: DOMString
+    namespace: option<string> = "http://www.w3.org/1999/xhtml"
+    /// IDL field attributes: sequence<...>
+    attributes: []any = [ ]
+    /// IDL field removeAttributes: sequence<...>
+    removeAttributes: []any = [ ]
+}
+
+/// SanitizerProcessingInstruction - generated WebIDL dictionary.
+type SanitizerProcessingInstruction {
+    /// IDL field target: DOMString
+    target: string = ""
+}
+
+/// SaveFilePickerOptions - generated WebIDL dictionary.
+/// inherits FilePickerOptions
+type SaveFilePickerOptions {
+    /// IDL field suggestedName: USVString
+    suggestedName: option<string> = none
+}
+
+/// ScrollIntoViewOptions - generated WebIDL dictionary.
+/// inherits ScrollOptions
+type ScrollIntoViewOptions {
+    /// IDL field block: ScrollLogicalPosition
+    block: ScrollLogicalPosition = ScrollLogicalPosition.Start
+    /// IDL field inline: ScrollLogicalPosition
+    inline: ScrollLogicalPosition = ScrollLogicalPosition.Nearest
+    /// IDL field container: ScrollIntoViewContainer
+    container: ScrollIntoViewContainer = ScrollIntoViewContainer.All
+}
+
+/// ScrollToOptions - generated WebIDL dictionary.
+/// inherits ScrollOptions
+type ScrollToOptions {
+    /// IDL field left: unrestricted double
+    left: float = 0
+    /// IDL field top: unrestricted double
+    top: float = 0
+}
+
+/// SetHTMLOptions - generated WebIDL dictionary.
+type SetHTMLOptions {
+    /// IDL field sanitizer: union
+    sanitizer: any = "default"
+}
+
+/// SetHTMLUnsafeOptions - generated WebIDL dictionary.
+type SetHTMLUnsafeOptions {
+    /// IDL field sanitizer: union
+    sanitizer: any = { }
+    /// IDL field runScripts: boolean
+    runScripts: bool = false
+}
+
+/// ShadowRootInit - generated WebIDL dictionary.
+type ShadowRootInit {
+    /// IDL field mode: ShadowRootMode
+    mode: option<ShadowRootMode> = none
+    /// IDL field delegatesFocus: boolean
+    delegatesFocus: bool = false
+    /// IDL field slotAssignment: SlotAssignmentMode
+    slotAssignment: SlotAssignmentMode = SlotAssignmentMode.Named
+    /// IDL field clonable: boolean
+    clonable: bool = false
+    /// IDL field serializable: boolean
+    serializable: bool = false
+    /// IDL field customElementRegistry: CustomElementRegistry
+    customElementRegistry: any = none
+}
+
+/// ShareData - generated WebIDL dictionary.
+type ShareData {
+    /// IDL field files: sequence<...>
+    files: []File = [ ]
+    /// IDL field title: USVString
+    title: string = ""
+    /// IDL field text: USVString
+    text: string = ""
+    /// IDL field url: USVString
+    url: string = ""
+}
+
+/// ShowPopoverOptions - generated WebIDL dictionary.
+type ShowPopoverOptions {
+    /// IDL field source: HTMLElement
+    source: option<HTMLElement> = none
+}
+
+/// SpatialNavigationSearchOptions - generated WebIDL dictionary.
+type SpatialNavigationSearchOptions {
+    /// IDL field candidates: sequence<...>
+    candidates: option<[]Node> = none
+    /// IDL field container: Node
+    container: option<Node> = none
+}
+
+/// StartViewTransitionOptions - generated WebIDL dictionary.
+type StartViewTransitionOptions {
+    /// IDL field update: ViewTransitionUpdateCallback
+    update: option<func(): any> = none
+    /// IDL field types: sequence<...>
+    types: option<[]string> = none
+}
+
+/// StructuredSerializeOptions - generated WebIDL dictionary.
+type StructuredSerializeOptions {
+    /// IDL field transfer: sequence<...>
+    transfer: []any = [ ]
+}
+
+/// SVGBoundingBoxOptions - generated WebIDL dictionary.
+type SVGBoundingBoxOptions {
+    /// IDL field fill: boolean
+    fill: bool = true
+    /// IDL field stroke: boolean
+    stroke: bool = false
+    /// IDL field markers: boolean
+    markers: bool = false
+    /// IDL field clipped: boolean
+    clipped: bool = false
+}
+
+/// SVGPathDataSettings - generated WebIDL dictionary.
+type SVGPathDataSettings {
+    /// IDL field normalize: boolean
+    normalize: bool = false
+}
+
+/// TogglePopoverOptions - generated WebIDL dictionary.
+/// inherits ShowPopoverOptions
+type TogglePopoverOptions {
+    /// IDL field source: HTMLElement
+    source: option<HTMLElement> = none
+    /// IDL field force: boolean
+    force: bool = false
+}
+
+/// WindowPostMessageOptions - generated WebIDL dictionary.
+/// inherits StructuredSerializeOptions
+type WindowPostMessageOptions {
+    /// IDL field transfer: sequence<...>
+    transfer: []any = [ ]
+    /// IDL field targetOrigin: USVString
+    targetOrigin: string = "/"
+}

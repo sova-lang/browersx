@@ -1,0 +1,69 @@
+package browserx on frontend
+
+/// append puts `children` at the end of `parent`. Mirrors Element.append for typed
+/// children. Returns `parent` so the call chains: `append(div, [a, b]).setId("box")`.
+func append(parent: Element, children: []Element): Element {
+    let raw: []any = [ ]
+    for c in children {
+        raw = raw + [c.handle]
+    }
+    __bxAppend(parent.handle, raw)
+    return parent
+}
+
+/// prepend puts `children` at the start of `parent`, preserving their relative order.
+func prepend(parent: Element, children: []Element): Element {
+    let raw: []any = [ ]
+    for c in children {
+        raw = raw + [c.handle]
+    }
+    __bxPrepend(parent.handle, raw)
+    return parent
+}
+
+/// removeFrom detaches `child` from its current parent (if any). Re-attaching with
+/// `append(p, [child])` after a removeFrom is the idiomatic "move" pattern.
+func removeFrom(child: Element) {
+    __bxRemoveChild(child.handle)
+}
+
+/// replace swaps `oldChild` for `newChild` in its parent. Returns the new child for
+/// chaining.
+func replace(oldChild: Element, newChild: Element): Element {
+    __bxReplaceWith(oldChild.handle, newChild.handle)
+    return newChild
+}
+
+/// clone returns a copy of `el`. When `deep` is true the entire subtree is copied;
+/// otherwise only the element node itself. The copy is detached - call append() to insert
+/// it.
+func clone(el: Element, deep: bool): Element {
+    return new Element(__bxClone(el.handle, deep))
+}
+
+/// empty removes all child nodes of `parent`. Equivalent to `parent.innerHTML = ""` but
+/// faster on dense trees because the engine doesn't re-parse markup.
+func empty(parent: Element) {
+    __bxEmpty(parent.handle)
+}
+
+extern {
+    func __bxAppend(parent: any, children: []any) = {
+        frontend: "(p, c) => { if (p != null) p.append(...c); }"
+    }
+    func __bxPrepend(parent: any, children: []any) = {
+        frontend: "(p, c) => { if (p != null) p.prepend(...c); }"
+    }
+    func __bxRemoveChild(child: any) = {
+        frontend: "(c) => { if (c != null && c.parentNode != null) c.parentNode.removeChild(c); }"
+    }
+    func __bxReplaceWith(oldC: any, newC: any) = {
+        frontend: "(o, n) => { if (o != null && o.parentNode != null) o.parentNode.replaceChild(n, o); }"
+    }
+    func __bxClone(el: any, deep: bool): any = {
+        frontend: "(e, d) => (e == null ? undefined : e.cloneNode(d))"
+    }
+    func __bxEmpty(parent: any) = {
+        frontend: "(p) => { if (p == null) return; while (p.firstChild) p.removeChild(p.firstChild); }"
+    }
+}

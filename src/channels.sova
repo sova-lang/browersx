@@ -1,0 +1,47 @@
+package browserx on frontend
+
+/// openChannel returns a handle to a named BroadcastChannel. Pass the handle to
+/// `sendChannel` to publish and `subscribeChannel` to receive. Keep the handle alive
+/// for the lifetime of the subscription; close with `closeChannel` to release the
+/// channel's resources.
+func openChannel(name: string): any {
+    return __bxOpenChannel(name)
+}
+
+/// sendChannel publishes `message` to every other listener on `channel`. The message is
+/// structured-cloned, so non-serializable values (DOM nodes, functions) will fail at
+/// runtime - keep payloads to plain data.
+func sendChannel(channel: any, message: any) {
+    __bxSendChannel(channel, message)
+}
+
+/// subscribeChannel registers a listener on `channel`. Returns a teardown closure.
+func subscribeChannel(channel: any, callback: func(message: any)): func() {
+    let h = __bxSubChannel(channel, callback)
+    return func() {
+        __bxUnsubChannel(channel, h)
+    }
+}
+
+/// closeChannel releases the BroadcastChannel and detaches any remaining listeners.
+func closeChannel(channel: any) {
+    __bxCloseChannel(channel)
+}
+
+extern {
+    func __bxOpenChannel(name: string): any = {
+        frontend: "(n) => new BroadcastChannel(n)"
+    }
+    func __bxSendChannel(c: any, m: any) = {
+        frontend: "(c, m) => { if (c != null) c.postMessage(m); }"
+    }
+    func __bxSubChannel(c: any, cb: any): any = {
+        frontend: "(c, cb) => { if (c == null) return null; const fn = (e) => cb(e.data); c.addEventListener('message', fn); return fn; }"
+    }
+    func __bxUnsubChannel(c: any, h: any) = {
+        frontend: "(c, h) => { if (c != null && h != null) c.removeEventListener('message', h); }"
+    }
+    func __bxCloseChannel(c: any) = {
+        frontend: "(c) => { if (c != null) c.close(); }"
+    }
+}

@@ -1,0 +1,29 @@
+package browserx on frontend
+
+/// geolocate returns the current position as (latitude, longitude). Returns none when the
+/// user denies permission, no geolocation provider is available, or the request times out
+/// (default 10s).
+func geolocate(): option<(float, float) > {
+    return __bxGeolocate()
+}
+
+/// watchPosition subscribes to position updates as the user moves. The callback fires with
+/// each new (latitude, longitude). The returned closure clears the watch.
+func watchPosition(callback: func(position: (float, float))): func() {
+    let h = __bxWatchPos(callback)
+    return func() {
+        __bxClearWatch(h)
+    }
+}
+
+extern {
+    async func __bxGeolocate(): option<(float, float) > = {
+        frontend: "() => new Promise((resolve) => { if (!navigator.geolocation) return resolve(undefined); navigator.geolocation.getCurrentPosition((p) => resolve([p.coords.latitude, p.coords.longitude]), () => resolve(undefined), { timeout: 10000 }); })"
+    }
+    func __bxWatchPos(cb: any): int = {
+        frontend: "(cb) => { if (!navigator.geolocation) return -1; return navigator.geolocation.watchPosition((p) => cb([p.coords.latitude, p.coords.longitude]), null, { enableHighAccuracy: false }); }"
+    }
+    func __bxClearWatch(h: int) = {
+        frontend: "(h) => { if (h >= 0 && navigator.geolocation) navigator.geolocation.clearWatch(h); }"
+    }
+}

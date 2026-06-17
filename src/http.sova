@@ -1,0 +1,48 @@
+package browserx on frontend
+
+/// fetchText fetches `url` and returns the response body as a string. Errors (network
+/// failure, non-2xx status) surface as the empty string - callers wanting status codes
+/// should reach for the typed Response wrapper instead.
+func fetchText(url: string): string {
+    return __bxFetchText(url)
+}
+
+/// fetchJson fetches `url` and parses the response body as JSON. Returns none on any
+/// error (network, decode, non-2xx) so callers can pipeline with `??` defaults.
+func fetchJson(url: string): any {
+    return __bxFetchJson(url)
+}
+
+/// postJson sends `data` as a JSON POST to `url`. Returns the decoded response body, or
+/// none on error. The Content-Type header is set automatically.
+func postJson(url: string, data: any): any {
+    return __bxPostJson(url, data)
+}
+
+/// putJson is the PUT counterpart to postJson; same response shape.
+func putJson(url: string, data: any): any {
+    return __bxPutJson(url, data)
+}
+
+/// httpDelete sends a DELETE to `url` and returns whether the response was 2xx.
+func httpDelete(url: string): bool {
+    return __bxHttpDelete(url)
+}
+
+extern {
+    async func __bxFetchText(url: string): string = {
+        frontend: "async (url) => { try { const r = await fetch(url); return await r.text(); } catch (e) { return ''; } }"
+    }
+    async func __bxFetchJson(url: string): any = {
+        frontend: "async (url) => { try { const r = await fetch(url); if (!r.ok) return undefined; return await r.json(); } catch (e) { return undefined; } }"
+    }
+    async func __bxPostJson(url: string, data: any): any = {
+        frontend: "async (url, data) => { try { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) return undefined; return await r.json(); } catch (e) { return undefined; } }"
+    }
+    async func __bxPutJson(url: string, data: any): any = {
+        frontend: "async (url, data) => { try { const r = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) return undefined; return await r.json(); } catch (e) { return undefined; } }"
+    }
+    async func __bxHttpDelete(url: string): bool = {
+        frontend: "async (url) => { try { const r = await fetch(url, { method: 'DELETE' }); return r.ok; } catch (e) { return false; } }"
+    }
+}

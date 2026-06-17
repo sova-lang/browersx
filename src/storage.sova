@@ -1,0 +1,75 @@
+package browserx on frontend
+
+/// localGet reads a key from window.localStorage; returns none when the key is absent.
+func localGet(key: string): option<string> {
+    let v = __bxLocalGet(key)
+    if v == none {
+        return none
+    }
+    return v as string
+}
+
+/// localSet writes a string into window.localStorage. Quota-exceeded errors are silently
+/// swallowed - the same behavior plain JS code typically wants, since storage is best-effort.
+func localSet(key: string, value: string) {
+    __bxLocalSet(key, value)
+}
+
+/// localRemove deletes a single key.
+func localRemove(key: string) {
+    __bxLocalRemove(key)
+}
+
+/// localClear empties the entire localStorage for this origin.
+func localClear() {
+    __bxLocalClear()
+}
+
+/// sessionGet / sessionSet / sessionRemove / sessionClear are the sessionStorage twins. Same
+/// semantics as their local counterparts; the storage is scoped to the browsing context.
+func sessionGet(key: string): option<string> {
+    let v = __bxSessionGet(key)
+    if v == none {
+        return none
+    }
+    return v as string
+}
+
+func sessionSet(key: string, value: string) {
+    __bxSessionSet(key, value)
+}
+
+func sessionRemove(key: string) {
+    __bxSessionRemove(key)
+}
+
+func sessionClear() {
+    __bxSessionClear()
+}
+
+extern {
+    func __bxLocalGet(k: string): any = {
+        frontend: "(k) => { try { const v = window.localStorage.getItem(k); return v == null ? undefined : v; } catch (e) { return undefined; } }"
+    }
+    func __bxLocalSet(k: string, v: string) = {
+        frontend: "(k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} }"
+    }
+    func __bxLocalRemove(k: string) = {
+        frontend: "(k) => { try { window.localStorage.removeItem(k); } catch (e) {} }"
+    }
+    func __bxLocalClear() = {
+        frontend: "() => { try { window.localStorage.clear(); } catch (e) {} }"
+    }
+    func __bxSessionGet(k: string): any = {
+        frontend: "(k) => { try { const v = window.sessionStorage.getItem(k); return v == null ? undefined : v; } catch (e) { return undefined; } }"
+    }
+    func __bxSessionSet(k: string, v: string) = {
+        frontend: "(k, v) => { try { window.sessionStorage.setItem(k, v); } catch (e) {} }"
+    }
+    func __bxSessionRemove(k: string) = {
+        frontend: "(k) => { try { window.sessionStorage.removeItem(k); } catch (e) {} }"
+    }
+    func __bxSessionClear() = {
+        frontend: "() => { try { window.sessionStorage.clear(); } catch (e) {} }"
+    }
+}

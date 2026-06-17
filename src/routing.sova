@@ -1,0 +1,62 @@
+package browserx on frontend
+
+/// currentPath returns the URL path (e.g. `"/users/42"`) plus query string.
+func currentPath(): string {
+    return __bxLocPathQuery()
+}
+
+/// currentHash returns the URL fragment (e.g. `"#section-2"`) including the leading hash.
+func currentHash(): string {
+    return __bxLocHash()
+}
+
+/// navigate pushes `url` onto the history stack and re-renders. Callers using a reactive
+/// framework typically follow this with a route re-evaluation. Use `replace=true` to
+/// replace the current entry instead of pushing a new one (e.g. for redirects).
+func navigate(url: string, replace: bool) {
+    __bxHistoryPush(url, replace)
+}
+
+/// historyBack goes back one entry.
+func historyBack() {
+    __bxHistoryBack()
+}
+
+/// historyForward goes forward one entry.
+func historyForward() {
+    __bxHistoryForward()
+}
+
+/// onPopState subscribes to URL changes triggered by back/forward navigation (and
+/// programmatic `navigate(replace=true)`). The callback fires with the new path; the
+/// returned closure removes the listener.
+func onPopState(callback: func(path: string)): func() {
+    let h = __bxPopStateListen(callback)
+    return func() {
+        __bxPopStateUnlisten(h)
+    }
+}
+
+extern {
+    func __bxLocPathQuery(): string = {
+        frontend: "() => window.location.pathname + (window.location.search || '')"
+    }
+    func __bxLocHash(): string = {
+        frontend: "() => window.location.hash"
+    }
+    func __bxHistoryPush(url: string, replace: bool) = {
+        frontend: "(u, r) => { if (r) window.history.replaceState({}, '', u); else window.history.pushState({}, '', u); window.dispatchEvent(new PopStateEvent('popstate')); }"
+    }
+    func __bxHistoryBack() = {
+        frontend: "() => window.history.back()"
+    }
+    func __bxHistoryForward() = {
+        frontend: "() => window.history.forward()"
+    }
+    func __bxPopStateListen(cb: any): any = {
+        frontend: "(cb) => { const fn = () => cb(window.location.pathname + (window.location.search || '')); window.addEventListener('popstate', fn); return fn; }"
+    }
+    func __bxPopStateUnlisten(h: any) = {
+        frontend: "(h) => { if (h != null) window.removeEventListener('popstate', h); }"
+    }
+}

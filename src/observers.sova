@@ -1,0 +1,43 @@
+package browserx on frontend
+
+/// observeMutations watches `target` for child-list / attribute / character-data changes
+/// according to `opts` and fires `callback` with the batch of MutationRecord-shaped any
+/// values whenever the platform delivers one. The returned closure disconnects the observer.
+///
+/// `opts` is a free-form bag (`{"childList": true, "subtree": true}` etc.) passed
+/// through to MutationObserver.observe verbatim.
+func observeMutations(target: Element, opts: map<string, any>, callback: func(records: []any)): func() {
+    let h = __bxMutationObserve(target.handle, opts, callback)
+    return func() {
+        __bxMutationDisconnect(h)
+    }
+}
+
+/// observeIntersection fires `callback` whenever any of `targets` crosses the viewport
+/// (or root) intersection threshold. Common use: lazy-load below-the-fold images. Returns a
+/// teardown closure; the returned function detaches every target at once.
+func observeIntersection(targets: []Element, opts: map<string, any>, callback: func(entries: []any)): func() {
+    let raw: []any = [ ]
+    for t in targets {
+        raw = raw + [t.handle]
+    }
+    let h = __bxIntersectionObserve(raw, opts, callback)
+    return func() {
+        __bxIntersectionDisconnect(h)
+    }
+}
+
+extern {
+    func __bxMutationObserve(target: any, opts: map<string, any>, cb: any): any = {
+        frontend: "(t, o, cb) => { const mo = new MutationObserver((records) => cb(records)); mo.observe(t, o); return mo; }"
+    }
+    func __bxMutationDisconnect(h: any) = {
+        frontend: "(h) => { if (h != null) h.disconnect(); }"
+    }
+    func __bxIntersectionObserve(targets: []any, opts: map<string, any>, cb: any): any = {
+        frontend: "(targets, o, cb) => { const io = new IntersectionObserver((entries) => cb(entries), o); for (const t of targets) io.observe(t); return io; }"
+    }
+    func __bxIntersectionDisconnect(h: any) = {
+        frontend: "(h) => { if (h != null) h.disconnect(); }"
+    }
+}

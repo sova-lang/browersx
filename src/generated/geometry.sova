@@ -1,0 +1,351 @@
+package browserx on frontend
+
+/// inherits DOMPointReadOnly
+/// DOMPoint - generated WebIDL binding. From geometry spec.
+type DOMPoint {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute x: unrestricted double
+    func x(): float {
+        return __bx_DOMPoint_get_x(this.handle)
+    }
+
+    /// IDL attribute y: unrestricted double
+    func y(): float {
+        return __bx_DOMPoint_get_y(this.handle)
+    }
+
+    /// IDL attribute z: unrestricted double
+    func z(): float {
+        return __bx_DOMPoint_get_z(this.handle)
+    }
+
+    /// IDL attribute w: unrestricted double
+    func w(): float {
+        return __bx_DOMPoint_get_w(this.handle)
+    }
+
+    /// IDL operation matrixTransform
+    func matrixTransform(matrix: DOMMatrixInit): DOMPoint {
+        return new DOMPoint(__bx_DOMPoint_matrixTransform(this.handle, matrix))
+    }
+
+    /// IDL operation toJSON
+    func toJSON(): any {
+        return __bx_DOMPoint_toJSON(this.handle)
+    }
+}
+
+/// DOMPoint factory - WebIDL constructor binding.
+func newDOMPoint(x: float, y: float, z: float, w: float): DOMPoint {
+    return new DOMPoint(__bx_DOMPoint_construct(x, y, z, w))
+}
+
+/// DOMPoint.fromPoint - WebIDL static method.
+func DOMPointFromPoint(other: DOMPointInit): DOMPointReadOnly {
+    return new DOMPointReadOnly(__bx_DOMPoint_static_fromPoint(other))
+}
+
+extern {
+    func __bx_DOMPoint_get_x(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.x)"
+    }
+    func __bx_DOMPoint_get_y(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.y)"
+    }
+    func __bx_DOMPoint_get_z(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.z)"
+    }
+    func __bx_DOMPoint_get_w(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.w)"
+    }
+    func __bx_DOMPoint_matrixTransform(h: any, matrix: DOMMatrixInit): DOMPoint = {
+        frontend: "(h, matrix) => (h == null ? undefined : h.matrixTransform(matrix))"
+    }
+    func __bx_DOMPoint_toJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    func __bx_DOMPoint_construct(x: float, y: float, z: float, w: float): any = {
+        frontend: "(x, y, z, w) => new DOMPoint(x, y, z, w)"
+    }
+    func __bx_DOMPoint_static_fromPoint(other: DOMPointInit): DOMPointReadOnly = {
+        frontend: "(other) => DOMPoint.fromPoint(other)"
+    }
+}
+
+/// DOMPointReadOnly - generated WebIDL binding. From geometry spec.
+type DOMPointReadOnly {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute x: unrestricted double
+    func x(): float {
+        return __bx_DOMPointReadOnly_get_x(this.handle)
+    }
+
+    /// IDL attribute y: unrestricted double
+    func y(): float {
+        return __bx_DOMPointReadOnly_get_y(this.handle)
+    }
+
+    /// IDL attribute z: unrestricted double
+    func z(): float {
+        return __bx_DOMPointReadOnly_get_z(this.handle)
+    }
+
+    /// IDL attribute w: unrestricted double
+    func w(): float {
+        return __bx_DOMPointReadOnly_get_w(this.handle)
+    }
+
+    /// IDL operation matrixTransform
+    func matrixTransform(matrix: DOMMatrixInit): DOMPoint {
+        return new DOMPoint(__bx_DOMPointReadOnly_matrixTransform(this.handle, matrix))
+    }
+
+    /// IDL operation toJSON
+    func toJSON(): any {
+        return __bx_DOMPointReadOnly_toJSON(this.handle)
+    }
+}
+
+/// DOMPointReadOnly factory - WebIDL constructor binding.
+func newDOMPointReadOnly(x: float, y: float, z: float, w: float): DOMPointReadOnly {
+    return new DOMPointReadOnly(__bx_DOMPointReadOnly_construct(x, y, z, w))
+}
+
+/// DOMPointReadOnly.fromPoint - WebIDL static method.
+func DOMPointReadOnlyFromPoint(other: DOMPointInit): DOMPointReadOnly {
+    return new DOMPointReadOnly(__bx_DOMPointReadOnly_static_fromPoint(other))
+}
+
+extern {
+    func __bx_DOMPointReadOnly_get_x(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.x)"
+    }
+    func __bx_DOMPointReadOnly_get_y(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.y)"
+    }
+    func __bx_DOMPointReadOnly_get_z(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.z)"
+    }
+    func __bx_DOMPointReadOnly_get_w(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.w)"
+    }
+    func __bx_DOMPointReadOnly_matrixTransform(h: any, matrix: DOMMatrixInit): DOMPoint = {
+        frontend: "(h, matrix) => (h == null ? undefined : h.matrixTransform(matrix))"
+    }
+    func __bx_DOMPointReadOnly_toJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    func __bx_DOMPointReadOnly_construct(x: float, y: float, z: float, w: float): any = {
+        frontend: "(x, y, z, w) => new DOMPointReadOnly(x, y, z, w)"
+    }
+    func __bx_DOMPointReadOnly_static_fromPoint(other: DOMPointInit): DOMPointReadOnly = {
+        frontend: "(other) => DOMPointReadOnly.fromPoint(other)"
+    }
+}
+
+/// inherits DOMRectReadOnly
+/// DOMRect - generated WebIDL binding. From geometry spec.
+type DOMRect {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute x: unrestricted double
+    func x(): float {
+        return __bx_DOMRect_get_x(this.handle)
+    }
+
+    /// IDL attribute y: unrestricted double
+    func y(): float {
+        return __bx_DOMRect_get_y(this.handle)
+    }
+
+    /// IDL attribute width: unrestricted double
+    func width(): float {
+        return __bx_DOMRect_get_width(this.handle)
+    }
+
+    /// IDL attribute height: unrestricted double
+    func height(): float {
+        return __bx_DOMRect_get_height(this.handle)
+    }
+
+    /// IDL attribute top: unrestricted double
+    func top(): float {
+        return __bx_DOMRect_get_top(this.handle)
+    }
+
+    /// IDL attribute right: unrestricted double
+    func right(): float {
+        return __bx_DOMRect_get_right(this.handle)
+    }
+
+    /// IDL attribute bottom: unrestricted double
+    func bottom(): float {
+        return __bx_DOMRect_get_bottom(this.handle)
+    }
+
+    /// IDL attribute left: unrestricted double
+    func left(): float {
+        return __bx_DOMRect_get_left(this.handle)
+    }
+
+    /// IDL operation toJSON
+    func toJSON(): any {
+        return __bx_DOMRect_toJSON(this.handle)
+    }
+}
+
+/// DOMRect factory - WebIDL constructor binding.
+func newDOMRect(x: float, y: float, width: float, height: float): DOMRect {
+    return new DOMRect(__bx_DOMRect_construct(x, y, width, height))
+}
+
+/// DOMRect.fromRect - WebIDL static method.
+func DOMRectFromRect(other: DOMRectInit): DOMRectReadOnly {
+    return new DOMRectReadOnly(__bx_DOMRect_static_fromRect(other))
+}
+
+extern {
+    func __bx_DOMRect_get_x(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.x)"
+    }
+    func __bx_DOMRect_get_y(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.y)"
+    }
+    func __bx_DOMRect_get_width(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.width)"
+    }
+    func __bx_DOMRect_get_height(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.height)"
+    }
+    func __bx_DOMRect_get_top(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.top)"
+    }
+    func __bx_DOMRect_get_right(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.right)"
+    }
+    func __bx_DOMRect_get_bottom(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.bottom)"
+    }
+    func __bx_DOMRect_get_left(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.left)"
+    }
+    func __bx_DOMRect_toJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    func __bx_DOMRect_construct(x: float, y: float, width: float, height: float): any = {
+        frontend: "(x, y, width, height) => new DOMRect(x, y, width, height)"
+    }
+    func __bx_DOMRect_static_fromRect(other: DOMRectInit): DOMRectReadOnly = {
+        frontend: "(other) => DOMRect.fromRect(other)"
+    }
+}
+
+/// DOMRectReadOnly - generated WebIDL binding. From geometry spec.
+type DOMRectReadOnly {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute x: unrestricted double
+    func x(): float {
+        return __bx_DOMRectReadOnly_get_x(this.handle)
+    }
+
+    /// IDL attribute y: unrestricted double
+    func y(): float {
+        return __bx_DOMRectReadOnly_get_y(this.handle)
+    }
+
+    /// IDL attribute width: unrestricted double
+    func width(): float {
+        return __bx_DOMRectReadOnly_get_width(this.handle)
+    }
+
+    /// IDL attribute height: unrestricted double
+    func height(): float {
+        return __bx_DOMRectReadOnly_get_height(this.handle)
+    }
+
+    /// IDL attribute top: unrestricted double
+    func top(): float {
+        return __bx_DOMRectReadOnly_get_top(this.handle)
+    }
+
+    /// IDL attribute right: unrestricted double
+    func right(): float {
+        return __bx_DOMRectReadOnly_get_right(this.handle)
+    }
+
+    /// IDL attribute bottom: unrestricted double
+    func bottom(): float {
+        return __bx_DOMRectReadOnly_get_bottom(this.handle)
+    }
+
+    /// IDL attribute left: unrestricted double
+    func left(): float {
+        return __bx_DOMRectReadOnly_get_left(this.handle)
+    }
+
+    /// IDL operation toJSON
+    func toJSON(): any {
+        return __bx_DOMRectReadOnly_toJSON(this.handle)
+    }
+}
+
+/// DOMRectReadOnly factory - WebIDL constructor binding.
+func newDOMRectReadOnly(x: float, y: float, width: float, height: float): DOMRectReadOnly {
+    return new DOMRectReadOnly(__bx_DOMRectReadOnly_construct(x, y, width, height))
+}
+
+/// DOMRectReadOnly.fromRect - WebIDL static method.
+func DOMRectReadOnlyFromRect(other: DOMRectInit): DOMRectReadOnly {
+    return new DOMRectReadOnly(__bx_DOMRectReadOnly_static_fromRect(other))
+}
+
+extern {
+    func __bx_DOMRectReadOnly_get_x(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.x)"
+    }
+    func __bx_DOMRectReadOnly_get_y(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.y)"
+    }
+    func __bx_DOMRectReadOnly_get_width(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.width)"
+    }
+    func __bx_DOMRectReadOnly_get_height(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.height)"
+    }
+    func __bx_DOMRectReadOnly_get_top(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.top)"
+    }
+    func __bx_DOMRectReadOnly_get_right(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.right)"
+    }
+    func __bx_DOMRectReadOnly_get_bottom(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.bottom)"
+    }
+    func __bx_DOMRectReadOnly_get_left(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.left)"
+    }
+    func __bx_DOMRectReadOnly_toJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    func __bx_DOMRectReadOnly_construct(x: float, y: float, width: float, height: float): any = {
+        frontend: "(x, y, width, height) => new DOMRectReadOnly(x, y, width, height)"
+    }
+    func __bx_DOMRectReadOnly_static_fromRect(other: DOMRectInit): DOMRectReadOnly = {
+        frontend: "(other) => DOMRectReadOnly.fromRect(other)"
+    }
+}

@@ -1,0 +1,947 @@
+package browserx on frontend
+
+/// AriaNotifyPriority - generated WebIDL enum.
+enum AriaNotifyPriority(value: string) {
+    Normal("normal"),
+    High("high")
+}
+
+/// AriaNotifyPriorityFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func AriaNotifyPriorityFromString(s: string): option<AriaNotifyPriority> {
+    if s == "normal" {
+        return AriaNotifyPriority.Normal
+    }
+    if s == "high" {
+        return AriaNotifyPriority.High
+    }
+    return none
+}
+
+/// AutoplayPolicy - generated WebIDL enum.
+enum AutoplayPolicy(value: string) {
+    Allowed("allowed"),
+    AllowedMuted("allowed-muted"),
+    Disallowed("disallowed")
+}
+
+/// AutoplayPolicyFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func AutoplayPolicyFromString(s: string): option<AutoplayPolicy> {
+    if s == "allowed" {
+        return AutoplayPolicy.Allowed
+    }
+    if s == "allowed-muted" {
+        return AutoplayPolicy.AllowedMuted
+    }
+    if s == "disallowed" {
+        return AutoplayPolicy.Disallowed
+    }
+    return none
+}
+
+/// AutoplayPolicyMediaType - generated WebIDL enum.
+enum AutoplayPolicyMediaType(value: string) {
+    Mediaelement("mediaelement"),
+    Audiocontext("audiocontext")
+}
+
+/// AutoplayPolicyMediaTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func AutoplayPolicyMediaTypeFromString(s: string): option<AutoplayPolicyMediaType> {
+    if s == "mediaelement" {
+        return AutoplayPolicyMediaType.Mediaelement
+    }
+    if s == "audiocontext" {
+        return AutoplayPolicyMediaType.Audiocontext
+    }
+    return none
+}
+
+/// CanPlayTypeResult - generated WebIDL enum.
+enum CanPlayTypeResult(value: string) {
+    Empty(""),
+    Maybe("maybe"),
+    Probably("probably")
+}
+
+/// CanPlayTypeResultFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func CanPlayTypeResultFromString(s: string): option<CanPlayTypeResult> {
+    if s == "" {
+        return CanPlayTypeResult.Empty
+    }
+    if s == "maybe" {
+        return CanPlayTypeResult.Maybe
+    }
+    if s == "probably" {
+        return CanPlayTypeResult.Probably
+    }
+    return none
+}
+
+/// ColorSpaceConversion - generated WebIDL enum.
+enum ColorSpaceConversion(value: string) {
+    None("none"),
+    Default("default")
+}
+
+/// ColorSpaceConversionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ColorSpaceConversionFromString(s: string): option<ColorSpaceConversion> {
+    if s == "none" {
+        return ColorSpaceConversion.None
+    }
+    if s == "default" {
+        return ColorSpaceConversion.Default
+    }
+    return none
+}
+
+/// CSSBoxType - generated WebIDL enum.
+enum CSSBoxType(value: string) {
+    Margin("margin"),
+    Border("border"),
+    Padding("padding"),
+    Content("content")
+}
+
+/// CSSBoxTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func CSSBoxTypeFromString(s: string): option<CSSBoxType> {
+    if s == "margin" {
+        return CSSBoxType.Margin
+    }
+    if s == "border" {
+        return CSSBoxType.Border
+    }
+    if s == "padding" {
+        return CSSBoxType.Padding
+    }
+    if s == "content" {
+        return CSSBoxType.Content
+    }
+    return none
+}
+
+/// DocumentReadyState - generated WebIDL enum.
+enum DocumentReadyState(value: string) {
+    Loading("loading"),
+    Interactive("interactive"),
+    Complete("complete")
+}
+
+/// DocumentReadyStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func DocumentReadyStateFromString(s: string): option<DocumentReadyState> {
+    if s == "loading" {
+        return DocumentReadyState.Loading
+    }
+    if s == "interactive" {
+        return DocumentReadyState.Interactive
+    }
+    if s == "complete" {
+        return DocumentReadyState.Complete
+    }
+    return none
+}
+
+/// DocumentVisibilityState - generated WebIDL enum.
+enum DocumentVisibilityState(value: string) {
+    Visible("visible"),
+    Hidden("hidden")
+}
+
+/// DocumentVisibilityStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func DocumentVisibilityStateFromString(s: string): option<DocumentVisibilityState> {
+    if s == "visible" {
+        return DocumentVisibilityState.Visible
+    }
+    if s == "hidden" {
+        return DocumentVisibilityState.Hidden
+    }
+    return none
+}
+
+/// FileSystemPermissionMode - generated WebIDL enum.
+enum FileSystemPermissionMode(value: string) {
+    Read("read"),
+    Readwrite("readwrite")
+}
+
+/// FileSystemPermissionModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func FileSystemPermissionModeFromString(s: string): option<FileSystemPermissionMode> {
+    if s == "read" {
+        return FileSystemPermissionMode.Read
+    }
+    if s == "readwrite" {
+        return FileSystemPermissionMode.Readwrite
+    }
+    return none
+}
+
+/// FocusableAreaSearchMode - generated WebIDL enum.
+enum FocusableAreaSearchMode(value: string) {
+    Visible("visible"),
+    All("all")
+}
+
+/// FocusableAreaSearchModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func FocusableAreaSearchModeFromString(s: string): option<FocusableAreaSearchMode> {
+    if s == "visible" {
+        return FocusableAreaSearchMode.Visible
+    }
+    if s == "all" {
+        return FocusableAreaSearchMode.All
+    }
+    return none
+}
+
+/// HandwritingInputType - generated WebIDL enum.
+enum HandwritingInputType(value: string) {
+    Mouse("mouse"),
+    Stylus("stylus"),
+    Touch("touch")
+}
+
+/// HandwritingInputTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func HandwritingInputTypeFromString(s: string): option<HandwritingInputType> {
+    if s == "mouse" {
+        return HandwritingInputType.Mouse
+    }
+    if s == "stylus" {
+        return HandwritingInputType.Stylus
+    }
+    if s == "touch" {
+        return HandwritingInputType.Touch
+    }
+    return none
+}
+
+/// HandwritingRecognitionType - generated WebIDL enum.
+enum HandwritingRecognitionType(value: string) {
+    Text("text"),
+    PerCharacter("per-character")
+}
+
+/// HandwritingRecognitionTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func HandwritingRecognitionTypeFromString(s: string): option<HandwritingRecognitionType> {
+    if s == "text" {
+        return HandwritingRecognitionType.Text
+    }
+    if s == "per-character" {
+        return HandwritingRecognitionType.PerCharacter
+    }
+    return none
+}
+
+/// ImageOrientation - generated WebIDL enum.
+enum ImageOrientation(value: string) {
+    FromImage("from-image"),
+    FlipY("flipY")
+}
+
+/// ImageOrientationFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ImageOrientationFromString(s: string): option<ImageOrientation> {
+    if s == "from-image" {
+        return ImageOrientation.FromImage
+    }
+    if s == "flipY" {
+        return ImageOrientation.FlipY
+    }
+    return none
+}
+
+/// IPAddressSpace - generated WebIDL enum.
+enum IPAddressSpace(value: string) {
+    Public("public"),
+    Local("local"),
+    Loopback("loopback")
+}
+
+/// IPAddressSpaceFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func IPAddressSpaceFromString(s: string): option<IPAddressSpace> {
+    if s == "public" {
+        return IPAddressSpace.Public
+    }
+    if s == "local" {
+        return IPAddressSpace.Local
+    }
+    if s == "loopback" {
+        return IPAddressSpace.Loopback
+    }
+    return none
+}
+
+/// MediaKeysRequirement - generated WebIDL enum.
+enum MediaKeysRequirement(value: string) {
+    Required("required"),
+    Optional("optional"),
+    NotAllowed("not-allowed")
+}
+
+/// MediaKeysRequirementFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func MediaKeysRequirementFromString(s: string): option<MediaKeysRequirement> {
+    if s == "required" {
+        return MediaKeysRequirement.Required
+    }
+    if s == "optional" {
+        return MediaKeysRequirement.Optional
+    }
+    if s == "not-allowed" {
+        return MediaKeysRequirement.NotAllowed
+    }
+    return none
+}
+
+/// OperationType - generated WebIDL enum.
+enum OperationType(value: string) {
+    TokenRequest("token-request"),
+    SendRedemptionRecord("send-redemption-record"),
+    TokenRedemption("token-redemption")
+}
+
+/// OperationTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func OperationTypeFromString(s: string): option<OperationType> {
+    if s == "token-request" {
+        return OperationType.TokenRequest
+    }
+    if s == "send-redemption-record" {
+        return OperationType.SendRedemptionRecord
+    }
+    if s == "token-redemption" {
+        return OperationType.TokenRedemption
+    }
+    return none
+}
+
+/// PremultiplyAlpha - generated WebIDL enum.
+enum PremultiplyAlpha(value: string) {
+    None("none"),
+    Premultiply("premultiply"),
+    Default("default")
+}
+
+/// PremultiplyAlphaFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func PremultiplyAlphaFromString(s: string): option<PremultiplyAlpha> {
+    if s == "none" {
+        return PremultiplyAlpha.None
+    }
+    if s == "premultiply" {
+        return PremultiplyAlpha.Premultiply
+    }
+    if s == "default" {
+        return PremultiplyAlpha.Default
+    }
+    return none
+}
+
+/// ReferrerPolicy - generated WebIDL enum.
+enum ReferrerPolicy(value: string) {
+    Empty(""),
+    NoReferrer("no-referrer"),
+    NoReferrerWhenDowngrade("no-referrer-when-downgrade"),
+    SameOrigin("same-origin"),
+    Origin("origin"),
+    StrictOrigin("strict-origin"),
+    OriginWhenCrossOrigin("origin-when-cross-origin"),
+    StrictOriginWhenCrossOrigin("strict-origin-when-cross-origin"),
+    UnsafeUrl("unsafe-url")
+}
+
+/// ReferrerPolicyFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ReferrerPolicyFromString(s: string): option<ReferrerPolicy> {
+    if s == "" {
+        return ReferrerPolicy.Empty
+    }
+    if s == "no-referrer" {
+        return ReferrerPolicy.NoReferrer
+    }
+    if s == "no-referrer-when-downgrade" {
+        return ReferrerPolicy.NoReferrerWhenDowngrade
+    }
+    if s == "same-origin" {
+        return ReferrerPolicy.SameOrigin
+    }
+    if s == "origin" {
+        return ReferrerPolicy.Origin
+    }
+    if s == "strict-origin" {
+        return ReferrerPolicy.StrictOrigin
+    }
+    if s == "origin-when-cross-origin" {
+        return ReferrerPolicy.OriginWhenCrossOrigin
+    }
+    if s == "strict-origin-when-cross-origin" {
+        return ReferrerPolicy.StrictOriginWhenCrossOrigin
+    }
+    if s == "unsafe-url" {
+        return ReferrerPolicy.UnsafeUrl
+    }
+    return none
+}
+
+/// RefreshPolicy - generated WebIDL enum.
+enum RefreshPolicy(value: string) {
+    None("none"),
+    Refresh("refresh")
+}
+
+/// RefreshPolicyFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RefreshPolicyFromString(s: string): option<RefreshPolicy> {
+    if s == "none" {
+        return RefreshPolicy.None
+    }
+    if s == "refresh" {
+        return RefreshPolicy.Refresh
+    }
+    return none
+}
+
+/// RequestCache - generated WebIDL enum.
+enum RequestCache(value: string) {
+    Default("default"),
+    NoStore("no-store"),
+    Reload("reload"),
+    NoCache("no-cache"),
+    ForceCache("force-cache"),
+    OnlyIfCached("only-if-cached")
+}
+
+/// RequestCacheFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RequestCacheFromString(s: string): option<RequestCache> {
+    if s == "default" {
+        return RequestCache.Default
+    }
+    if s == "no-store" {
+        return RequestCache.NoStore
+    }
+    if s == "reload" {
+        return RequestCache.Reload
+    }
+    if s == "no-cache" {
+        return RequestCache.NoCache
+    }
+    if s == "force-cache" {
+        return RequestCache.ForceCache
+    }
+    if s == "only-if-cached" {
+        return RequestCache.OnlyIfCached
+    }
+    return none
+}
+
+/// RequestCredentials - generated WebIDL enum.
+enum RequestCredentials(value: string) {
+    Omit("omit"),
+    SameOrigin("same-origin"),
+    Include("include")
+}
+
+/// RequestCredentialsFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RequestCredentialsFromString(s: string): option<RequestCredentials> {
+    if s == "omit" {
+        return RequestCredentials.Omit
+    }
+    if s == "same-origin" {
+        return RequestCredentials.SameOrigin
+    }
+    if s == "include" {
+        return RequestCredentials.Include
+    }
+    return none
+}
+
+/// RequestDestination - generated WebIDL enum.
+enum RequestDestination(value: string) {
+    Empty(""),
+    Audio("audio"),
+    Audioworklet("audioworklet"),
+    Document("document"),
+    Embed("embed"),
+    Font("font"),
+    Frame("frame"),
+    Iframe("iframe"),
+    Image("image"),
+    Json("json"),
+    Manifest("manifest"),
+    Object("object"),
+    Paintworklet("paintworklet"),
+    Report("report"),
+    Script("script"),
+    Sharedworker("sharedworker"),
+    Style("style"),
+    Text("text"),
+    Track("track"),
+    Video("video"),
+    Worker("worker"),
+    Xslt("xslt")
+}
+
+/// RequestDestinationFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RequestDestinationFromString(s: string): option<RequestDestination> {
+    if s == "" {
+        return RequestDestination.Empty
+    }
+    if s == "audio" {
+        return RequestDestination.Audio
+    }
+    if s == "audioworklet" {
+        return RequestDestination.Audioworklet
+    }
+    if s == "document" {
+        return RequestDestination.Document
+    }
+    if s == "embed" {
+        return RequestDestination.Embed
+    }
+    if s == "font" {
+        return RequestDestination.Font
+    }
+    if s == "frame" {
+        return RequestDestination.Frame
+    }
+    if s == "iframe" {
+        return RequestDestination.Iframe
+    }
+    if s == "image" {
+        return RequestDestination.Image
+    }
+    if s == "json" {
+        return RequestDestination.Json
+    }
+    if s == "manifest" {
+        return RequestDestination.Manifest
+    }
+    if s == "object" {
+        return RequestDestination.Object
+    }
+    if s == "paintworklet" {
+        return RequestDestination.Paintworklet
+    }
+    if s == "report" {
+        return RequestDestination.Report
+    }
+    if s == "script" {
+        return RequestDestination.Script
+    }
+    if s == "sharedworker" {
+        return RequestDestination.Sharedworker
+    }
+    if s == "style" {
+        return RequestDestination.Style
+    }
+    if s == "text" {
+        return RequestDestination.Text
+    }
+    if s == "track" {
+        return RequestDestination.Track
+    }
+    if s == "video" {
+        return RequestDestination.Video
+    }
+    if s == "worker" {
+        return RequestDestination.Worker
+    }
+    if s == "xslt" {
+        return RequestDestination.Xslt
+    }
+    return none
+}
+
+/// RequestDuplex - generated WebIDL enum.
+enum RequestDuplex(value: string) {
+    Half("half")
+}
+
+/// RequestDuplexFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RequestDuplexFromString(s: string): option<RequestDuplex> {
+    if s == "half" {
+        return RequestDuplex.Half
+    }
+    return none
+}
+
+/// RequestMode - generated WebIDL enum.
+enum RequestMode(value: string) {
+    Navigate("navigate"),
+    SameOrigin("same-origin"),
+    NoCors("no-cors"),
+    Cors("cors")
+}
+
+/// RequestModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RequestModeFromString(s: string): option<RequestMode> {
+    if s == "navigate" {
+        return RequestMode.Navigate
+    }
+    if s == "same-origin" {
+        return RequestMode.SameOrigin
+    }
+    if s == "no-cors" {
+        return RequestMode.NoCors
+    }
+    if s == "cors" {
+        return RequestMode.Cors
+    }
+    return none
+}
+
+/// RequestRedirect - generated WebIDL enum.
+enum RequestRedirect(value: string) {
+    Follow("follow"),
+    Error("error"),
+    Manual("manual")
+}
+
+/// RequestRedirectFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RequestRedirectFromString(s: string): option<RequestRedirect> {
+    if s == "follow" {
+        return RequestRedirect.Follow
+    }
+    if s == "error" {
+        return RequestRedirect.Error
+    }
+    if s == "manual" {
+        return RequestRedirect.Manual
+    }
+    return none
+}
+
+/// ResizeQuality - generated WebIDL enum.
+enum ResizeQuality(value: string) {
+    Pixelated("pixelated"),
+    Low("low"),
+    Medium("medium"),
+    High("high")
+}
+
+/// ResizeQualityFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ResizeQualityFromString(s: string): option<ResizeQuality> {
+    if s == "pixelated" {
+        return ResizeQuality.Pixelated
+    }
+    if s == "low" {
+        return ResizeQuality.Low
+    }
+    if s == "medium" {
+        return ResizeQuality.Medium
+    }
+    if s == "high" {
+        return ResizeQuality.High
+    }
+    return none
+}
+
+/// ResponseType - generated WebIDL enum.
+enum ResponseType(value: string) {
+    Basic("basic"),
+    Cors("cors"),
+    Default("default"),
+    Error("error"),
+    Opaque("opaque"),
+    Opaqueredirect("opaqueredirect")
+}
+
+/// ResponseTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ResponseTypeFromString(s: string): option<ResponseType> {
+    if s == "basic" {
+        return ResponseType.Basic
+    }
+    if s == "cors" {
+        return ResponseType.Cors
+    }
+    if s == "default" {
+        return ResponseType.Default
+    }
+    if s == "error" {
+        return ResponseType.Error
+    }
+    if s == "opaque" {
+        return ResponseType.Opaque
+    }
+    if s == "opaqueredirect" {
+        return ResponseType.Opaqueredirect
+    }
+    return none
+}
+
+/// SanitizerPresets - generated WebIDL enum.
+enum SanitizerPresets(value: string) {
+    Default("default")
+}
+
+/// SanitizerPresetsFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func SanitizerPresetsFromString(s: string): option<SanitizerPresets> {
+    if s == "default" {
+        return SanitizerPresets.Default
+    }
+    return none
+}
+
+/// ScrollIntoViewContainer - generated WebIDL enum.
+enum ScrollIntoViewContainer(value: string) {
+    All("all"),
+    Nearest("nearest")
+}
+
+/// ScrollIntoViewContainerFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ScrollIntoViewContainerFromString(s: string): option<ScrollIntoViewContainer> {
+    if s == "all" {
+        return ScrollIntoViewContainer.All
+    }
+    if s == "nearest" {
+        return ScrollIntoViewContainer.Nearest
+    }
+    return none
+}
+
+/// ScrollLogicalPosition - generated WebIDL enum.
+enum ScrollLogicalPosition(value: string) {
+    Start("start"),
+    Center("center"),
+    End("end"),
+    Nearest("nearest")
+}
+
+/// ScrollLogicalPositionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ScrollLogicalPositionFromString(s: string): option<ScrollLogicalPosition> {
+    if s == "start" {
+        return ScrollLogicalPosition.Start
+    }
+    if s == "center" {
+        return ScrollLogicalPosition.Center
+    }
+    if s == "end" {
+        return ScrollLogicalPosition.End
+    }
+    if s == "nearest" {
+        return ScrollLogicalPosition.Nearest
+    }
+    return none
+}
+
+/// ScrollRestoration - generated WebIDL enum.
+enum ScrollRestoration(value: string) {
+    Auto("auto"),
+    Manual("manual")
+}
+
+/// ScrollRestorationFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ScrollRestorationFromString(s: string): option<ScrollRestoration> {
+    if s == "auto" {
+        return ScrollRestoration.Auto
+    }
+    if s == "manual" {
+        return ScrollRestoration.Manual
+    }
+    return none
+}
+
+/// SelectionMode - generated WebIDL enum.
+enum SelectionMode(value: string) {
+    Select("select"),
+    Start("start"),
+    End("end"),
+    Preserve("preserve")
+}
+
+/// SelectionModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func SelectionModeFromString(s: string): option<SelectionMode> {
+    if s == "select" {
+        return SelectionMode.Select
+    }
+    if s == "start" {
+        return SelectionMode.Start
+    }
+    if s == "end" {
+        return SelectionMode.End
+    }
+    if s == "preserve" {
+        return SelectionMode.Preserve
+    }
+    return none
+}
+
+/// ShadowRootMode - generated WebIDL enum.
+enum ShadowRootMode(value: string) {
+    Open("open"),
+    Closed("closed")
+}
+
+/// ShadowRootModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func ShadowRootModeFromString(s: string): option<ShadowRootMode> {
+    if s == "open" {
+        return ShadowRootMode.Open
+    }
+    if s == "closed" {
+        return ShadowRootMode.Closed
+    }
+    return none
+}
+
+/// SlotAssignmentMode - generated WebIDL enum.
+enum SlotAssignmentMode(value: string) {
+    Manual("manual"),
+    Named("named")
+}
+
+/// SlotAssignmentModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func SlotAssignmentModeFromString(s: string): option<SlotAssignmentMode> {
+    if s == "manual" {
+        return SlotAssignmentMode.Manual
+    }
+    if s == "named" {
+        return SlotAssignmentMode.Named
+    }
+    return none
+}
+
+/// SpatialNavigationDirection - generated WebIDL enum.
+enum SpatialNavigationDirection(value: string) {
+    Up("up"),
+    Down("down"),
+    Left("left"),
+    Right("right")
+}
+
+/// SpatialNavigationDirectionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func SpatialNavigationDirectionFromString(s: string): option<SpatialNavigationDirection> {
+    if s == "up" {
+        return SpatialNavigationDirection.Up
+    }
+    if s == "down" {
+        return SpatialNavigationDirection.Down
+    }
+    if s == "left" {
+        return SpatialNavigationDirection.Left
+    }
+    if s == "right" {
+        return SpatialNavigationDirection.Right
+    }
+    return none
+}
+
+/// TextTrackKind - generated WebIDL enum.
+enum TextTrackKind(value: string) {
+    Subtitles("subtitles"),
+    Captions("captions"),
+    Descriptions("descriptions"),
+    Chapters("chapters"),
+    Metadata("metadata")
+}
+
+/// TextTrackKindFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func TextTrackKindFromString(s: string): option<TextTrackKind> {
+    if s == "subtitles" {
+        return TextTrackKind.Subtitles
+    }
+    if s == "captions" {
+        return TextTrackKind.Captions
+    }
+    if s == "descriptions" {
+        return TextTrackKind.Descriptions
+    }
+    if s == "chapters" {
+        return TextTrackKind.Chapters
+    }
+    if s == "metadata" {
+        return TextTrackKind.Metadata
+    }
+    return none
+}
+
+/// TokenVersion - generated WebIDL enum.
+enum TokenVersion(value: string) {
+    V1("1")
+}
+
+/// TokenVersionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func TokenVersionFromString(s: string): option<TokenVersion> {
+    if s == "1" {
+        return TokenVersion.V1
+    }
+    return none
+}
+
+/// TouchType - generated WebIDL enum.
+enum TouchType(value: string) {
+    Direct("direct"),
+    Stylus("stylus")
+}
+
+/// TouchTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func TouchTypeFromString(s: string): option<TouchType> {
+    if s == "direct" {
+        return TouchType.Direct
+    }
+    if s == "stylus" {
+        return TouchType.Stylus
+    }
+    return none
+}
+
+/// WellKnownDirectory - generated WebIDL enum.
+enum WellKnownDirectory(value: string) {
+    Desktop("desktop"),
+    Documents("documents"),
+    Downloads("downloads"),
+    Music("music"),
+    Pictures("pictures"),
+    Videos("videos")
+}
+
+/// WellKnownDirectoryFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func WellKnownDirectoryFromString(s: string): option<WellKnownDirectory> {
+    if s == "desktop" {
+        return WellKnownDirectory.Desktop
+    }
+    if s == "documents" {
+        return WellKnownDirectory.Documents
+    }
+    if s == "downloads" {
+        return WellKnownDirectory.Downloads
+    }
+    if s == "music" {
+        return WellKnownDirectory.Music
+    }
+    if s == "pictures" {
+        return WellKnownDirectory.Pictures
+    }
+    if s == "videos" {
+        return WellKnownDirectory.Videos
+    }
+    return none
+}
