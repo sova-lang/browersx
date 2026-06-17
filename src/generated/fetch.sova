@@ -239,8 +239,8 @@ type Request {
     }
 
     /// IDL operation arrayBuffer
-    func arrayBuffer(): any {
-        return __bx_Request_arrayBuffer(this.handle)
+    func arrayBuffer(): ArrayBuffer {
+        return new ArrayBuffer(__bx_Request_arrayBuffer(this.handle))
     }
 
     /// IDL operation blob
@@ -249,8 +249,8 @@ type Request {
     }
 
     /// IDL operation bytes
-    func bytes(): any {
-        return __bx_Request_bytes(this.handle)
+    func bytes(): Uint8Array {
+        return new Uint8Array(__bx_Request_bytes(this.handle))
     }
 
     /// IDL operation formData
@@ -344,13 +344,13 @@ extern {
     func __bx_Request_get_bodyUsed(h: any): bool = {
         frontend: "(h) => (h == null ? undefined : h.bodyUsed)"
     }
-    async func __bx_Request_arrayBuffer(h: any): any = {
+    async func __bx_Request_arrayBuffer(h: any): ArrayBuffer = {
         frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
     }
     async func __bx_Request_blob(h: any): Blob = {
         frontend: "(h) => (h == null ? undefined : h.blob())"
     }
-    async func __bx_Request_bytes(h: any): any = {
+    async func __bx_Request_bytes(h: any): Uint8Array = {
         frontend: "(h) => (h == null ? undefined : h.bytes())"
     }
     async func __bx_Request_formData(h: any): FormData = {
@@ -446,8 +446,8 @@ type Response {
     }
 
     /// IDL operation arrayBuffer
-    func arrayBuffer(): any {
-        return __bx_Response_arrayBuffer(this.handle)
+    func arrayBuffer(): ArrayBuffer {
+        return new ArrayBuffer(__bx_Response_arrayBuffer(this.handle))
     }
 
     /// IDL operation blob
@@ -456,8 +456,8 @@ type Response {
     }
 
     /// IDL operation bytes
-    func bytes(): any {
-        return __bx_Response_bytes(this.handle)
+    func bytes(): Uint8Array {
+        return new Uint8Array(__bx_Response_bytes(this.handle))
     }
 
     /// IDL operation formData
@@ -540,13 +540,13 @@ extern {
     func __bx_Response_get_bodyUsed(h: any): bool = {
         frontend: "(h) => (h == null ? undefined : h.bodyUsed)"
     }
-    async func __bx_Response_arrayBuffer(h: any): any = {
+    async func __bx_Response_arrayBuffer(h: any): ArrayBuffer = {
         frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
     }
     async func __bx_Response_blob(h: any): Blob = {
         frontend: "(h) => (h == null ? undefined : h.blob())"
     }
-    async func __bx_Response_bytes(h: any): any = {
+    async func __bx_Response_bytes(h: any): Uint8Array = {
         frontend: "(h) => (h == null ? undefined : h.bytes())"
     }
     async func __bx_Response_formData(h: any): FormData = {

@@ -506,7 +506,7 @@ type PublicKeyCredentialCreationOptions {
     /// IDL field user: PublicKeyCredentialUserEntity
     user: option<PublicKeyCredentialUserEntity> = none
     /// IDL field challenge: BufferSource
-    challenge: any = none
+    challenge: option<ArrayBuffer> = none
     /// IDL field pubKeyCredParams: sequence<...>
     pubKeyCredParams: []PublicKeyCredentialParameters = [ ]
     /// IDL field timeout: unsigned long
@@ -556,7 +556,7 @@ type PublicKeyCredentialDescriptor {
     /// IDL field type: DOMString
     type_: string = ""
     /// IDL field id: BufferSource
-    id: any = none
+    id: option<ArrayBuffer> = none
     /// IDL field transports: sequence<...>
     transports: []string = [ ]
 }
@@ -582,7 +582,7 @@ type PublicKeyCredentialParameters {
 /// PublicKeyCredentialRequestOptions - generated WebIDL dictionary.
 type PublicKeyCredentialRequestOptions {
     /// IDL field challenge: BufferSource
-    challenge: any = none
+    challenge: option<ArrayBuffer> = none
     /// IDL field timeout: unsigned long
     timeout: int = 0
     /// IDL field rpId: DOMString
@@ -626,7 +626,7 @@ type PublicKeyCredentialRpEntity {
 /// inherits PublicKeyCredentialEntity
 type PublicKeyCredentialUserEntity {
     /// IDL field id: BufferSource
-    id: any = none
+    id: option<ArrayBuffer> = none
     /// IDL field displayName: DOMString
     displayName: string = ""
 }

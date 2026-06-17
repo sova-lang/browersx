@@ -47,8 +47,8 @@ type Blob {
     /// The **`arrayBuffer()`** method of the Blob interface returns a Promise that resolves with the contents of the blob as binary data contained in an ArrayBuffer.
     /// 
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/arrayBuffer)
-    func arrayBuffer(): any {
-        return __bx_Blob_arrayBuffer(this.handle)
+    func arrayBuffer(): ArrayBuffer {
+        return new ArrayBuffer(__bx_Blob_arrayBuffer(this.handle))
     }
 
     /// IDL operation textStream
@@ -59,8 +59,8 @@ type Blob {
     /// The **`bytes()`** method of the Blob interface returns a Promise that resolves with a Uint8Array containing the contents of the blob as an array of bytes.
     /// 
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/bytes)
-    func bytes(): any {
-        return __bx_Blob_bytes(this.handle)
+    func bytes(): Uint8Array {
+        return new Uint8Array(__bx_Blob_bytes(this.handle))
     }
 }
 
@@ -89,13 +89,13 @@ extern {
     async func __bx_Blob_text(h: any): string = {
         frontend: "(h) => (h == null ? undefined : h.text())"
     }
-    async func __bx_Blob_arrayBuffer(h: any): any = {
+    async func __bx_Blob_arrayBuffer(h: any): ArrayBuffer = {
         frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
     }
     func __bx_Blob_textStream(h: any): any = {
         frontend: "(h) => (h == null ? undefined : h.textStream())"
     }
-    async func __bx_Blob_bytes(h: any): any = {
+    async func __bx_Blob_bytes(h: any): Uint8Array = {
         frontend: "(h) => (h == null ? undefined : h.bytes())"
     }
     func __bx_Blob_construct(blobParts: []any, options: any): any = {
@@ -139,8 +139,8 @@ type File {
     }
 
     /// IDL operation arrayBuffer
-    func arrayBuffer(): any {
-        return __bx_File_arrayBuffer(this.handle)
+    func arrayBuffer(): ArrayBuffer {
+        return new ArrayBuffer(__bx_File_arrayBuffer(this.handle))
     }
 
     /// IDL operation textStream
@@ -149,8 +149,8 @@ type File {
     }
 
     /// IDL operation bytes
-    func bytes(): any {
-        return __bx_File_bytes(this.handle)
+    func bytes(): Uint8Array {
+        return new Uint8Array(__bx_File_bytes(this.handle))
     }
 
     /// The **`name`** read-only property of the File interface returns the name of the file represented by a File object. For security reasons, the path is excluded from this property.
@@ -200,13 +200,13 @@ extern {
     async func __bx_File_text(h: any): string = {
         frontend: "(h) => (h == null ? undefined : h.text())"
     }
-    async func __bx_File_arrayBuffer(h: any): any = {
+    async func __bx_File_arrayBuffer(h: any): ArrayBuffer = {
         frontend: "(h) => (h == null ? undefined : h.arrayBuffer())"
     }
     func __bx_File_textStream(h: any): any = {
         frontend: "(h) => (h == null ? undefined : h.textStream())"
     }
-    async func __bx_File_bytes(h: any): any = {
+    async func __bx_File_bytes(h: any): Uint8Array = {
         frontend: "(h) => (h == null ? undefined : h.bytes())"
     }
     func __bx_File_get_name(h: any): string = {

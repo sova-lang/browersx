@@ -653,7 +653,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation getBufferSubData
-    func getBufferSubData(target: int, srcByteOffset: int, dstBuffer: any, dstOffset: int, length: int) {
+    func getBufferSubData(target: int, srcByteOffset: int, dstBuffer: ArrayBuffer, dstOffset: int, length: int) {
         __bx_WebGL2RenderingContext_getBufferSubData(this.handle, target, srcByteOffset, dstBuffer, dstOffset, length)
     }
 
@@ -708,7 +708,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation texImage3D
-    func texImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) {
+    func texImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, srcData: ArrayBuffer, srcOffset: int) {
         __bx_WebGL2RenderingContext_texImage3D(this.handle, target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset)
     }
 
@@ -718,7 +718,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation texSubImage3D
-    func texSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, srcData: any, srcOffset: int) {
+    func texSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, srcData: option<ArrayBuffer>, srcOffset: int) {
         __bx_WebGL2RenderingContext_texSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset)
     }
 
@@ -733,7 +733,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation compressedTexImage3D
-    func compressedTexImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+    func compressedTexImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) {
         __bx_WebGL2RenderingContext_compressedTexImage3D(this.handle, target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride)
     }
 
@@ -743,7 +743,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation compressedTexSubImage3D
-    func compressedTexSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+    func compressedTexSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) {
         __bx_WebGL2RenderingContext_compressedTexSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride)
     }
 
@@ -1113,22 +1113,22 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation bufferSubData
-    func bufferSubData(target: int, dstByteOffset: int, srcData: any) {
+    func bufferSubData(target: int, dstByteOffset: int, srcData: ArrayBuffer) {
         __bx_WebGL2RenderingContext_bufferSubData(this.handle, target, dstByteOffset, srcData)
     }
 
     /// IDL operation bufferData
-    func bufferData(target: int, srcData: any, usage: int, srcOffset: int, length: int) {
+    func bufferData(target: int, srcData: ArrayBuffer, usage: int, srcOffset: int, length: int) {
         __bx_WebGL2RenderingContext_bufferData(this.handle, target, srcData, usage, srcOffset, length)
     }
 
     /// IDL operation bufferSubData
-    func bufferSubData(target: int, dstByteOffset: int, srcData: any, srcOffset: int, length: int) {
+    func bufferSubData(target: int, dstByteOffset: int, srcData: ArrayBuffer, srcOffset: int, length: int) {
         __bx_WebGL2RenderingContext_bufferSubData(this.handle, target, dstByteOffset, srcData, srcOffset, length)
     }
 
     /// IDL operation texImage2D
-    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) {
+    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: option<ArrayBuffer>) {
         __bx_WebGL2RenderingContext_texImage2D(this.handle, target, level, internalformat, width, height, border, format, type_, pixels)
     }
 
@@ -1138,7 +1138,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation texSubImage2D
-    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) {
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: option<ArrayBuffer>) {
         __bx_WebGL2RenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, type_, pixels)
     }
 
@@ -1148,12 +1148,12 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation texImage2D
-    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) {
+    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, srcData: ArrayBuffer, srcOffset: int) {
         __bx_WebGL2RenderingContext_texImage2D(this.handle, target, level, internalformat, width, height, border, format, type_, srcData, srcOffset)
     }
 
     /// IDL operation texSubImage2D
-    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, srcData: any, srcOffset: int) {
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, srcData: ArrayBuffer, srcOffset: int) {
         __bx_WebGL2RenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset)
     }
 
@@ -1163,7 +1163,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation compressedTexImage2D
-    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) {
         __bx_WebGL2RenderingContext_compressedTexImage2D(this.handle, target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride)
     }
 
@@ -1173,7 +1173,7 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation compressedTexSubImage2D
-    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) {
         __bx_WebGL2RenderingContext_compressedTexSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride)
     }
 
@@ -1233,12 +1233,12 @@ type WebGL2RenderingContext {
     }
 
     /// IDL operation readPixels
-    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any) {
+    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, dstData: option<ArrayBuffer>) {
         __bx_WebGL2RenderingContext_readPixels(this.handle, x, y, width, height, format, type_, dstData)
     }
 
     /// IDL operation readPixels
-    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any, dstOffset: int) {
+    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, dstData: ArrayBuffer, dstOffset: int) {
         __bx_WebGL2RenderingContext_readPixels(this.handle, x, y, width, height, format, type_, dstData, dstOffset)
     }
 }
@@ -1631,8 +1631,8 @@ extern {
     func __bx_WebGL2RenderingContext_copyBufferSubData(h: any, readTarget: int, writeTarget: int, readOffset: int, writeOffset: int, size: int) = {
         frontend: "(h, readTarget, writeTarget, readOffset, writeOffset, size) => { if (h != null) h.copyBufferSubData(readTarget, writeTarget, readOffset, writeOffset, size); }"
     }
-    func __bx_WebGL2RenderingContext_getBufferSubData(h: any, target: int, srcByteOffset: int, dstBuffer: any, dstOffset: int, length: int) = {
-        frontend: "(h, target, srcByteOffset, dstBuffer, dstOffset, length) => { if (h != null) h.getBufferSubData(target, srcByteOffset, dstBuffer, dstOffset, length); }"
+    func __bx_WebGL2RenderingContext_getBufferSubData(h: any, target: int, srcByteOffset: int, dstBuffer: ArrayBuffer, dstOffset: int, length: int) = {
+        frontend: "(h, target, srcByteOffset, dstBuffer, dstOffset, length) => { if (h != null) h.getBufferSubData(target, srcByteOffset, dstBuffer.handle, dstOffset, length); }"
     }
     func __bx_WebGL2RenderingContext_blitFramebuffer(h: any, srcX0: int, srcY0: int, srcX1: int, srcY1: int, dstX0: int, dstY0: int, dstX1: int, dstY1: int, mask: int, filter: int) = {
         frontend: "(h, srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter) => { if (h != null) h.blitFramebuffer(srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter); }"
@@ -1664,14 +1664,14 @@ extern {
     func __bx_WebGL2RenderingContext_texImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, pboOffset: int) = {
         frontend: "(h, target, level, internalformat, width, height, depth, border, format, type_, pboOffset) => { if (h != null) h.texImage3D(target, level, internalformat, width, height, depth, border, format, type_, pboOffset); }"
     }
-    func __bx_WebGL2RenderingContext_texImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) = {
-        frontend: "(h, target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset) => { if (h != null) h.texImage3D(target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset); }"
+    func __bx_WebGL2RenderingContext_texImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, srcData: ArrayBuffer, srcOffset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset) => { if (h != null) h.texImage3D(target, level, internalformat, width, height, depth, border, format, type_, srcData.handle, srcOffset); }"
     }
     func __bx_WebGL2RenderingContext_texSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, pboOffset: int) = {
         frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pboOffset) => { if (h != null) h.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pboOffset); }"
     }
-    func __bx_WebGL2RenderingContext_texSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, srcData: any, srcOffset: int) = {
-        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset) => { if (h != null) h.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset); }"
+    func __bx_WebGL2RenderingContext_texSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, srcData: option<ArrayBuffer>, srcOffset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset) => { if (h != null) h.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData.handle, srcOffset); }"
     }
     func __bx_WebGL2RenderingContext_copyTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, x: int, y: int, width: int, height: int) = {
         frontend: "(h, target, level, xoffset, yoffset, zoffset, x, y, width, height) => { if (h != null) h.copyTexSubImage3D(target, level, xoffset, yoffset, zoffset, x, y, width, height); }"
@@ -1679,14 +1679,14 @@ extern {
     func __bx_WebGL2RenderingContext_compressedTexImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, imageSize: int, offset: int) = {
         frontend: "(h, target, level, internalformat, width, height, depth, border, imageSize, offset) => { if (h != null) h.compressedTexImage3D(target, level, internalformat, width, height, depth, border, imageSize, offset); }"
     }
-    func __bx_WebGL2RenderingContext_compressedTexImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
-        frontend: "(h, target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexImage3D(target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride); }"
+    func __bx_WebGL2RenderingContext_compressedTexImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexImage3D(target, level, internalformat, width, height, depth, border, srcData.handle, srcOffset, srcLengthOverride); }"
     }
     func __bx_WebGL2RenderingContext_compressedTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, imageSize: int, offset: int) = {
         frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, offset) => { if (h != null) h.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, offset); }"
     }
-    func __bx_WebGL2RenderingContext_compressedTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
-        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride); }"
+    func __bx_WebGL2RenderingContext_compressedTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData.handle, srcOffset, srcLengthOverride); }"
     }
     func __bx_WebGL2RenderingContext_getFragDataLocation(h: any, program: WebGLProgram, name: string): int = {
         frontend: "(h, program, name) => (h == null ? undefined : h.getFragDataLocation(program.handle, name))"
@@ -1907,44 +1907,44 @@ extern {
     func __bx_WebGL2RenderingContext_bufferData(h: any, target: int, size: int, usage: int) = {
         frontend: "(h, target, size, usage) => { if (h != null) h.bufferData(target, size, usage); }"
     }
-    func __bx_WebGL2RenderingContext_bufferSubData(h: any, target: int, dstByteOffset: int, srcData: any) = {
-        frontend: "(h, target, dstByteOffset, srcData) => { if (h != null) h.bufferSubData(target, dstByteOffset, srcData); }"
+    func __bx_WebGL2RenderingContext_bufferSubData(h: any, target: int, dstByteOffset: int, srcData: ArrayBuffer) = {
+        frontend: "(h, target, dstByteOffset, srcData) => { if (h != null) h.bufferSubData(target, dstByteOffset, srcData.handle); }"
     }
-    func __bx_WebGL2RenderingContext_bufferData(h: any, target: int, srcData: any, usage: int, srcOffset: int, length: int) = {
-        frontend: "(h, target, srcData, usage, srcOffset, length) => { if (h != null) h.bufferData(target, srcData, usage, srcOffset, length); }"
+    func __bx_WebGL2RenderingContext_bufferData(h: any, target: int, srcData: ArrayBuffer, usage: int, srcOffset: int, length: int) = {
+        frontend: "(h, target, srcData, usage, srcOffset, length) => { if (h != null) h.bufferData(target, srcData.handle, usage, srcOffset, length); }"
     }
-    func __bx_WebGL2RenderingContext_bufferSubData(h: any, target: int, dstByteOffset: int, srcData: any, srcOffset: int, length: int) = {
-        frontend: "(h, target, dstByteOffset, srcData, srcOffset, length) => { if (h != null) h.bufferSubData(target, dstByteOffset, srcData, srcOffset, length); }"
+    func __bx_WebGL2RenderingContext_bufferSubData(h: any, target: int, dstByteOffset: int, srcData: ArrayBuffer, srcOffset: int, length: int) = {
+        frontend: "(h, target, dstByteOffset, srcData, srcOffset, length) => { if (h != null) h.bufferSubData(target, dstByteOffset, srcData.handle, srcOffset, length); }"
     }
-    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) = {
-        frontend: "(h, target, level, internalformat, width, height, border, format, type_, pixels) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, pixels); }"
+    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: option<ArrayBuffer>) = {
+        frontend: "(h, target, level, internalformat, width, height, border, format, type_, pixels) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, pixels.handle); }"
     }
     func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, format: int, type_: int, source: any) = {
         frontend: "(h, target, level, internalformat, format, type_, source) => { if (h != null) h.texImage2D(target, level, internalformat, format, type_, source); }"
     }
-    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) = {
-        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, pixels) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels); }"
+    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: option<ArrayBuffer>) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, pixels) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels.handle); }"
     }
     func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, format: int, type_: int, source: any) = {
         frontend: "(h, target, level, xoffset, yoffset, format, type_, source) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, format, type_, source); }"
     }
-    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) = {
-        frontend: "(h, target, level, internalformat, width, height, border, format, type_, srcData, srcOffset) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, srcData, srcOffset); }"
+    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, srcData: ArrayBuffer, srcOffset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, border, format, type_, srcData, srcOffset) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, srcData.handle, srcOffset); }"
     }
-    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, srcData: any, srcOffset: int) = {
-        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset); }"
+    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, srcData: ArrayBuffer, srcOffset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, srcData.handle, srcOffset); }"
     }
     func __bx_WebGL2RenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, offset: int) = {
         frontend: "(h, target, level, internalformat, width, height, border, imageSize, offset) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, imageSize, offset); }"
     }
-    func __bx_WebGL2RenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
-        frontend: "(h, target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride); }"
+    func __bx_WebGL2RenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, srcData.handle, srcOffset, srcLengthOverride); }"
     }
     func __bx_WebGL2RenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, offset: int) = {
         frontend: "(h, target, level, xoffset, yoffset, width, height, format, imageSize, offset) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, offset); }"
     }
-    func __bx_WebGL2RenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
-        frontend: "(h, target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride); }"
+    func __bx_WebGL2RenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, srcData: ArrayBuffer, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, srcData.handle, srcOffset, srcLengthOverride); }"
     }
     func __bx_WebGL2RenderingContext_uniform1fv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
         frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform1fv(location.handle, data, srcOffset, srcLength); }"
@@ -1979,11 +1979,11 @@ extern {
     func __bx_WebGL2RenderingContext_uniformMatrix4fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
         frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix4fv(location.handle, transpose, data, srcOffset, srcLength); }"
     }
-    func __bx_WebGL2RenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any) = {
-        frontend: "(h, x, y, width, height, format, type_, dstData) => { if (h != null) h.readPixels(x, y, width, height, format, type_, dstData); }"
+    func __bx_WebGL2RenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, dstData: option<ArrayBuffer>) = {
+        frontend: "(h, x, y, width, height, format, type_, dstData) => { if (h != null) h.readPixels(x, y, width, height, format, type_, dstData.handle); }"
     }
-    func __bx_WebGL2RenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any, dstOffset: int) = {
-        frontend: "(h, x, y, width, height, format, type_, dstData, dstOffset) => { if (h != null) h.readPixels(x, y, width, height, format, type_, dstData, dstOffset); }"
+    func __bx_WebGL2RenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, dstData: ArrayBuffer, dstOffset: int) = {
+        frontend: "(h, x, y, width, height, format, type_, dstData, dstOffset) => { if (h != null) h.readPixels(x, y, width, height, format, type_, dstData.handle, dstOffset); }"
     }
 }
 
@@ -3048,27 +3048,27 @@ type WebGLRenderingContext {
     }
 
     /// IDL operation bufferSubData
-    func bufferSubData(target: int, offset: int, data: any) {
+    func bufferSubData(target: int, offset: int, data: ArrayBuffer) {
         __bx_WebGLRenderingContext_bufferSubData(this.handle, target, offset, data)
     }
 
     /// IDL operation compressedTexImage2D
-    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, data: any) {
+    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, data: ArrayBuffer) {
         __bx_WebGLRenderingContext_compressedTexImage2D(this.handle, target, level, internalformat, width, height, border, data)
     }
 
     /// IDL operation compressedTexSubImage2D
-    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, data: any) {
+    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, data: ArrayBuffer) {
         __bx_WebGLRenderingContext_compressedTexSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, data)
     }
 
     /// IDL operation readPixels
-    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, pixels: any) {
+    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, pixels: option<ArrayBuffer>) {
         __bx_WebGLRenderingContext_readPixels(this.handle, x, y, width, height, format, type_, pixels)
     }
 
     /// IDL operation texImage2D
-    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) {
+    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: option<ArrayBuffer>) {
         __bx_WebGLRenderingContext_texImage2D(this.handle, target, level, internalformat, width, height, border, format, type_, pixels)
     }
 
@@ -3078,7 +3078,7 @@ type WebGLRenderingContext {
     }
 
     /// IDL operation texSubImage2D
-    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) {
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: option<ArrayBuffer>) {
         __bx_WebGLRenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, type_, pixels)
     }
 
@@ -3531,26 +3531,26 @@ extern {
     func __bx_WebGLRenderingContext_bufferData(h: any, target: int, size: int, usage: int) = {
         frontend: "(h, target, size, usage) => { if (h != null) h.bufferData(target, size, usage); }"
     }
-    func __bx_WebGLRenderingContext_bufferSubData(h: any, target: int, offset: int, data: any) = {
-        frontend: "(h, target, offset, data) => { if (h != null) h.bufferSubData(target, offset, data); }"
+    func __bx_WebGLRenderingContext_bufferSubData(h: any, target: int, offset: int, data: ArrayBuffer) = {
+        frontend: "(h, target, offset, data) => { if (h != null) h.bufferSubData(target, offset, data.handle); }"
     }
-    func __bx_WebGLRenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, data: any) = {
-        frontend: "(h, target, level, internalformat, width, height, border, data) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, data); }"
+    func __bx_WebGLRenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, data: ArrayBuffer) = {
+        frontend: "(h, target, level, internalformat, width, height, border, data) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, data.handle); }"
     }
-    func __bx_WebGLRenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, data: any) = {
-        frontend: "(h, target, level, xoffset, yoffset, width, height, format, data) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, data); }"
+    func __bx_WebGLRenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, data: ArrayBuffer) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, data) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, data.handle); }"
     }
-    func __bx_WebGLRenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: any) = {
-        frontend: "(h, x, y, width, height, format, type_, pixels) => { if (h != null) h.readPixels(x, y, width, height, format, type_, pixels); }"
+    func __bx_WebGLRenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: option<ArrayBuffer>) = {
+        frontend: "(h, x, y, width, height, format, type_, pixels) => { if (h != null) h.readPixels(x, y, width, height, format, type_, pixels.handle); }"
     }
-    func __bx_WebGLRenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) = {
-        frontend: "(h, target, level, internalformat, width, height, border, format, type_, pixels) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, pixels); }"
+    func __bx_WebGLRenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: option<ArrayBuffer>) = {
+        frontend: "(h, target, level, internalformat, width, height, border, format, type_, pixels) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, pixels.handle); }"
     }
     func __bx_WebGLRenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, format: int, type_: int, source: any) = {
         frontend: "(h, target, level, internalformat, format, type_, source) => { if (h != null) h.texImage2D(target, level, internalformat, format, type_, source); }"
     }
-    func __bx_WebGLRenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) = {
-        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, pixels) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels); }"
+    func __bx_WebGLRenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: option<ArrayBuffer>) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, pixels) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels.handle); }"
     }
     func __bx_WebGLRenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, format: int, type_: int, source: any) = {
         frontend: "(h, target, level, xoffset, yoffset, format, type_, source) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, format, type_, source); }"

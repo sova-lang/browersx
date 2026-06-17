@@ -560,7 +560,7 @@ type RTCDtlsTransport {
     }
 
     /// IDL operation getRemoteCertificates
-    func getRemoteCertificates(): []any {
+    func getRemoteCertificates(): []ArrayBuffer {
         return __bx_RTCDtlsTransport_getRemoteCertificates(this.handle)
     }
 
@@ -602,7 +602,7 @@ extern {
     func __bx_RTCDtlsTransport_get_state(h: any): RTCDtlsTransportState = {
         frontend: "(h) => (h == null ? undefined : h.state)"
     }
-    func __bx_RTCDtlsTransport_getRemoteCertificates(h: any): []any = {
+    func __bx_RTCDtlsTransport_getRemoteCertificates(h: any): []ArrayBuffer = {
         frontend: "(h) => (h == null ? undefined : h.getRemoteCertificates())"
     }
     func __bx_RTCDtlsTransport_get_onstatechange(h: any): option<func(event: Event): any> = {
