@@ -1,18 +1,24 @@
 package browserx on frontend
 
-/// History - generated WebIDL binding. From html spec.
+/// The **`History`** interface of the History API allows manipulation of the browser session history, that is the pages visited in the tab or frame that the current page is loaded in.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History)
 type History {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute length: unsigned long
+    /// The **`length`** read-only property of the History interface returns an integer representing the number of entries in the session history, including the currently loaded page.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/length)
     func length(): int {
         return __bx_History_get_length(this.handle)
     }
 
-    /// IDL attribute scrollRestoration: ScrollRestoration
+    /// The **`scrollRestoration`** property of the History interface allows web applications to explicitly set default scroll restoration behavior on history navigation.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/scrollRestoration)
     func scrollRestoration(): ScrollRestoration {
         return __bx_History_get_scrollRestoration(this.handle)
     }
@@ -21,32 +27,44 @@ type History {
         __bx_History_set_scrollRestoration(this.handle, v)
     }
 
-    /// IDL attribute state: any
+    /// The **`state`** read-only property of the History interface returns a value representing the state at the top of the history stack. This is a way to look at the state without having to wait for a popstate event.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/state)
     func state(): any {
         return __bx_History_get_state(this.handle)
     }
 
-    /// IDL operation go
+    /// The **`go()`** method of the History interface loads a specific page from the session history. You can use it to move forwards and backwards through the history depending on the value of a parameter.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/go)
     func go_(delta: int) {
         __bx_History_go_(this.handle, delta)
     }
 
-    /// IDL operation back
+    /// The **`back()`** method of the History interface causes the browser to move back one page in the session history.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/back)
     func back() {
         __bx_History_back(this.handle)
     }
 
-    /// IDL operation forward
+    /// The **`forward()`** method of the History interface causes the browser to move forward one page in the session history. It has the same effect as calling history.go(1).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/forward)
     func forward() {
         __bx_History_forward(this.handle)
     }
 
-    /// IDL operation pushState
+    /// The **`pushState()`** method of the History interface adds an entry to the browser's session history stack.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/pushState)
     func pushState(data: any, unused: string, url: option<string>) {
         __bx_History_pushState(this.handle, data, unused, url)
     }
 
-    /// IDL operation replaceState
+    /// The **`replaceState()`** method of the History interface modifies the current history entry, replacing it with the state object and URL passed in the method parameters. This method is particularly useful when you want to update the state object or URL of the current history entry in response to some user action.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/History/replaceState)
     func replaceState(data: any, unused: string, url: option<string>) {
         __bx_History_replaceState(this.handle, data, unused, url)
     }
@@ -82,14 +100,18 @@ extern {
     }
 }
 
-/// Location - generated WebIDL binding. From html spec.
+/// The **`Location`** interface represents the location (URL) of the object it is linked to. Changes done on it are reflected on the object it relates to. Both the Document and Window interface have such a linked Location, accessible via Document.location and Window.location respectively.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location)
 type Location {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute href: USVString
+    /// The **`href`** property of the Location interface is a stringifier that returns a string containing the whole URL, and allows the href to be updated.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/href)
     func href(): string {
         return __bx_Location_get_href(this.handle)
     }
@@ -98,12 +120,16 @@ type Location {
         __bx_Location_set_href(this.handle, v)
     }
 
-    /// IDL attribute origin: USVString
+    /// The **`origin`** read-only property of the Location interface returns a string containing the Unicode serialization of the origin of the location's URL.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/origin)
     func origin(): string {
         return __bx_Location_get_origin(this.handle)
     }
 
-    /// IDL attribute protocol: USVString
+    /// The **`protocol`** property of the Location interface is a string containing the protocol or scheme of the location's URL, including the final ":".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/protocol)
     func protocol(): string {
         return __bx_Location_get_protocol(this.handle)
     }
@@ -112,7 +138,9 @@ type Location {
         __bx_Location_set_protocol(this.handle, v)
     }
 
-    /// IDL attribute host: USVString
+    /// The **`host`** property of the Location interface is a string containing the host, which is the hostname, and then, if the port of the URL is nonempty, a ":", followed by the port of the URL. If the URL does not have a hostname, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/host)
     func host(): string {
         return __bx_Location_get_host(this.handle)
     }
@@ -121,7 +149,9 @@ type Location {
         __bx_Location_set_host(this.handle, v)
     }
 
-    /// IDL attribute hostname: USVString
+    /// The **`hostname`** property of the Location interface is a string containing either the domain name or IP address of the location URL. If the URL does not have a hostname, this property contains an empty string, "". IPv4 and IPv6 addresses are normalized, such as stripping leading zeros, and domain names are converted to IDN.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/hostname)
     func hostname(): string {
         return __bx_Location_get_hostname(this.handle)
     }
@@ -130,7 +160,9 @@ type Location {
         __bx_Location_set_hostname(this.handle, v)
     }
 
-    /// IDL attribute port: USVString
+    /// The **`port`** property of the Location interface is a string containing the port number of the location's URL. If the port is the default for the protocol (80 for ws: and http:, 443 for wss: and https:, and 21 for ftp:), this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/port)
     func port(): string {
         return __bx_Location_get_port(this.handle)
     }
@@ -139,7 +171,9 @@ type Location {
         __bx_Location_set_port(this.handle, v)
     }
 
-    /// IDL attribute pathname: USVString
+    /// The **`pathname`** property of the Location interface is a string containing the path of the URL for the location. If there is no path, pathname will be empty: otherwise, pathname contains an initial '/' followed by the path of the URL, not including the query string or fragment.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/pathname)
     func pathname(): string {
         return __bx_Location_get_pathname(this.handle)
     }
@@ -148,7 +182,9 @@ type Location {
         __bx_Location_set_pathname(this.handle, v)
     }
 
-    /// IDL attribute search: USVString
+    /// The **`search`** property of the Location interface is a search string, also called a query string, that is a string containing a "?" followed by the parameters of the location's URL. If the URL does not have a search query, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/search)
     func search(): string {
         return __bx_Location_get_search(this.handle)
     }
@@ -157,7 +193,9 @@ type Location {
         __bx_Location_set_search(this.handle, v)
     }
 
-    /// IDL attribute hash: USVString
+    /// The **`hash`** property of the Location interface is a string containing a "#" followed by the fragment identifier of the location URL. If the URL does not have a fragment identifier, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/hash)
     func hash(): string {
         return __bx_Location_get_hash(this.handle)
     }
@@ -166,22 +204,30 @@ type Location {
         __bx_Location_set_hash(this.handle, v)
     }
 
-    /// IDL operation assign
+    /// The **`assign()`** method of the Location interface causes the window to load and display the document at the URL specified. After the navigation occurs, the user can navigate back to the page that called Location.assign() by pressing the "back" button.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/assign)
     func assign(url: string) {
         __bx_Location_assign(this.handle, url)
     }
 
-    /// IDL operation replace
+    /// The **`replace()`** method of the Location interface replaces the current resource with the one at the provided URL. The difference from the assign() method is that after using replace() the current page will not be saved in session History, meaning the user won't be able to use the back button to navigate to it. Not to be confused with the String method String.prototype.replace().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/replace)
     func replace(url: string) {
         __bx_Location_replace(this.handle, url)
     }
 
-    /// IDL operation reload
+    /// The **`reload()`** method of the Location interface reloads the current URL, like the Refresh button.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/reload)
     func reload() {
         __bx_Location_reload(this.handle)
     }
 
-    /// IDL attribute ancestorOrigins: DOMStringList
+    /// The **`ancestorOrigins`** read-only property of the Location interface is a static DOMStringList containing, in reverse order, the origins of all ancestor browsing contexts of the document associated with the given Location object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Location/ancestorOrigins)
     func ancestorOrigins(): any {
         return __bx_Location_get_ancestorOrigins(this.handle)
     }
@@ -253,7 +299,9 @@ extern {
     }
 }
 
-/// Navigator - generated WebIDL binding. From html spec.
+/// The **`Navigator`** interface represents the state and the identity of the user agent. It allows scripts to query it and to register themselves to carry on some activities.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator)
 type Navigator {
     handle: any = none
     private _iterCursor: int = 0
@@ -275,7 +323,10 @@ type Navigator {
         return __bx_Navigator_get_keyboard(this.handle)
     }
 
-    /// IDL attribute login: NavigatorLogin
+    /// The **`login`** read-only property of the Navigator interface provides access to the browser's NavigatorLogin object, which a federated identity provider (IdP) can use to set its login status when a user signs into or out of the IdP.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/login)
     func login(): any {
         return __bx_Navigator_get_login(this.handle)
     }
@@ -285,12 +336,17 @@ type Navigator {
         return __bx_Navigator_get_managed(this.handle)
     }
 
-    /// IDL attribute mediaCapabilities: MediaCapabilities
+    /// The **`mediaCapabilities`** read-only property of the Navigator interface references a MediaCapabilities object that can expose information about the decoding and encoding capabilities for a given media format and output capabilities.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/mediaCapabilities)
     func mediaCapabilities(): any {
         return __bx_Navigator_get_mediaCapabilities(this.handle)
     }
 
-    /// IDL attribute mediaDevices: MediaDevices
+    /// The **`mediaDevices`** read-only property of the Navigator interface returns a MediaDevices object, which provides access to connected media input devices like cameras and microphones, as well as screen sharing.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/mediaDevices)
     func mediaDevices(): any {
         return __bx_Navigator_get_mediaDevices(this.handle)
     }
@@ -300,17 +356,23 @@ type Navigator {
         return __bx_Navigator_get_preferences(this.handle)
     }
 
-    /// IDL attribute mediaSession: MediaSession
-    func mediaSession(): any {
-        return __bx_Navigator_get_mediaSession(this.handle)
+    /// The **`mediaSession`** read-only property of the Navigator interface returns a MediaSession object that can be used to share with the browser metadata and other information about the current playback state of media being handled by a document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/mediaSession)
+    func mediaSession(): MediaSession {
+        return new MediaSession(__bx_Navigator_get_mediaSession(this.handle))
     }
 
-    /// IDL attribute permissions: Permissions
+    /// The **`permissions`** read-only property of the Navigator interface returns a Permissions object that can be used to query and update permission status of APIs covered by the Permissions API.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/permissions)
     func permissions(): any {
         return __bx_Navigator_get_permissions(this.handle)
     }
 
-    /// IDL attribute maxTouchPoints: long
+    /// The **`maxTouchPoints`** read-only property of the Navigator interface returns the maximum number of simultaneous touch contact points that are supported by the current device.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/maxTouchPoints)
     func maxTouchPoints(): int {
         return __bx_Navigator_get_maxTouchPoints(this.handle)
     }
@@ -320,7 +382,9 @@ type Navigator {
         return __bx_Navigator_get_presentation(this.handle)
     }
 
-    /// IDL attribute wakeLock: WakeLock
+    /// The **`wakeLock`** read-only property of the Navigator interface returns a WakeLock interface that allows a document to acquire a screen wake lock. While a screen wake lock is active, the user agent will try to prevent the device from dimming the screen, turning it off completely, or showing a screensaver.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/wakeLock)
     func wakeLock(): any {
         return __bx_Navigator_get_wakeLock(this.handle)
     }
@@ -330,12 +394,17 @@ type Navigator {
         return __bx_Navigator_get_serial(this.handle)
     }
 
-    /// IDL attribute serviceWorker: ServiceWorkerContainer
+    /// The **`serviceWorker`** read-only property of the Navigator interface returns the ServiceWorkerContainer object for the associated document, which provides access to registration, removal, upgrade, and communication with the ServiceWorker.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/serviceWorker)
     func serviceWorker(): any {
         return __bx_Navigator_get_serviceWorker(this.handle)
     }
 
-    /// IDL operation vibrate
+    /// The **`vibrate()`** method of the Navigator interface pulses the vibration hardware on the device, if such hardware exists. If the device doesn't support vibration, this method has no effect. If a vibration pattern is already in progress when this method is called, the previous pattern is halted and the new one begins instead.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/vibrate)
     func vibrate(pattern: any): bool {
         return __bx_Navigator_vibrate(this.handle, pattern)
     }
@@ -350,12 +419,18 @@ type Navigator {
         return __bx_Navigator_get_bluetooth(this.handle)
     }
 
-    /// IDL operation share
+    /// The **`share()`** method of the Navigator interface invokes the native sharing mechanism of the device to share data such as text, URLs, or files. The available share targets depend on the device, but might include the clipboard, contacts and email applications, websites, Bluetooth, etc.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/share)
     func share(data: ShareData) {
         __bx_Navigator_share(this.handle, data)
     }
 
-    /// IDL operation canShare
+    /// The **`canShare()`** method of the Navigator interface returns true if the equivalent call to navigator.share() would succeed.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/canShare)
     func canShare(data: ShareData): bool {
         return __bx_Navigator_canShare(this.handle, data)
     }
@@ -365,7 +440,10 @@ type Navigator {
         return __bx_Navigator_get_hid(this.handle)
     }
 
-    /// IDL operation requestMIDIAccess
+    /// The **`requestMIDIAccess()`** method of the Navigator interface returns a Promise representing a request for access to MIDI devices on a user's system. This method is part of the Web MIDI API, which provides a means for accessing, enumerating, and manipulating MIDI devices.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/requestMIDIAccess)
     func requestMIDIAccess(options: MIDIOptions): any {
         return __bx_Navigator_requestMIDIAccess(this.handle, options)
     }
@@ -405,12 +483,17 @@ type Navigator {
         return __bx_Navigator_getBattery(this.handle)
     }
 
-    /// IDL operation sendBeacon
+    /// The **`navigator.sendBeacon()`** method asynchronously sends an HTTP POST request containing a small amount of data to a web server.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
     func sendBeacon(url: string, data: any): bool {
         return __bx_Navigator_sendBeacon(this.handle, url, data)
     }
 
-    /// IDL attribute clipboard: Clipboard
+    /// The **`clipboard`** read-only property of the Navigator interface returns a Clipboard object used to read and write the clipboard's contents.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/clipboard)
     func clipboard(): any {
         return __bx_Navigator_get_clipboard(this.handle)
     }
@@ -420,7 +503,10 @@ type Navigator {
         return __bx_Navigator_get_contacts(this.handle)
     }
 
-    /// IDL attribute credentials: CredentialsContainer
+    /// The **`credentials`** read-only property of the Navigator interface returns the CredentialsContainer object associated with the current document, which exposes methods to request credentials. The CredentialsContainer interface also notifies the user agent when an interesting event occurs, such as a successful sign-in or sign-out. This interface can be used for feature detection.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/credentials)
     func credentials(): any {
         return __bx_Navigator_get_credentials(this.handle)
     }
@@ -430,7 +516,10 @@ type Navigator {
         return __bx_Navigator_get_devicePosture(this.handle)
     }
 
-    /// IDL operation requestMediaKeySystemAccess
+    /// The **`requestMediaKeySystemAccess()`** method of the Navigator interface returns a Promise which delivers a MediaKeySystemAccess object that can be used to access a particular media key system, which can in turn be used to create keys for decrypting a media stream.
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/requestMediaKeySystemAccess)
     func requestMediaKeySystemAccess(keySystem: string, supportedConfigurations: []MediaKeySystemConfiguration): any {
         return __bx_Navigator_requestMediaKeySystemAccess(this.handle, keySystem, supportedConfigurations)
     }
@@ -450,12 +539,16 @@ type Navigator {
         return __bx_Navigator_adAuctionComponents(this.handle, numAdComponents)
     }
 
-    /// IDL operation getGamepads
+    /// The **`Navigator.getGamepads()`** method returns an array of Gamepad objects, one for each gamepad connected to the device.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/getGamepads)
     func getGamepads(): []any {
         return __bx_Navigator_getGamepads(this.handle)
     }
 
-    /// IDL attribute geolocation: Geolocation
+    /// The **`Navigator.geolocation`** read-only property returns a Geolocation object that gives Web content access to the location of the device. This allows a website or app to offer customized results based on the user's location.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/geolocation)
     func geolocation(): any {
         return __bx_Navigator_get_geolocation(this.handle)
     }
@@ -475,7 +568,9 @@ type Navigator {
         return __bx_Navigator_createHandwritingRecognizer(this.handle, constraint)
     }
 
-    /// IDL attribute userActivation: UserActivation
+    /// The read-only **`userActivation`** property of the Navigator interface returns a UserActivation object which contains information about the current window's user activation state.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/userActivation)
     func userActivation(): any {
         return __bx_Navigator_get_userActivation(this.handle)
     }
@@ -676,7 +771,7 @@ extern {
     func __bx_Navigator_get_preferences(h: any): any = {
         frontend: "(h) => (h == null ? undefined : h.preferences)"
     }
-    func __bx_Navigator_get_mediaSession(h: any): any = {
+    func __bx_Navigator_get_mediaSession(h: any): MediaSession = {
         frontend: "(h) => (h == null ? undefined : h.mediaSession)"
     }
     func __bx_Navigator_get_permissions(h: any): any = {
@@ -888,39 +983,53 @@ extern {
     }
 }
 
-/// Storage - generated WebIDL binding. From html spec.
+/// The **`Storage`** interface of the Web Storage API provides access to a particular domain's session or local storage. It allows, for example, the addition, modification, or deletion of stored data items.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage)
 type Storage {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute length: unsigned long
+    /// The **`length`** read-only property of the Storage interface returns the number of data items stored in a given Storage object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage/length)
     func length(): int {
         return __bx_Storage_get_length(this.handle)
     }
 
-    /// IDL operation key
+    /// The **`key()`** method of the Storage interface, when passed a number n, returns the name of the nth key in a given Storage object. The order of keys is user-agent defined, so you should not rely on it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage/key)
     func key(index: int): option<string> {
         return __bx_Storage_key(this.handle, index)
     }
 
-    /// IDL operation getItem
+    /// The **`getItem()`** method of the Storage interface, when passed a key name, will return that key's value, or null if the key does not exist, in the given Storage object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage/getItem)
     func getItem(key: string): option<string> {
         return __bx_Storage_getItem(this.handle, key)
     }
 
-    /// IDL operation setItem
+    /// The **`setItem()`** method of the Storage interface, when passed a key name and value, will add that key to the given Storage object, or update that key's value if it already exists.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage/setItem)
     func setItem(key: string, value: string) {
         __bx_Storage_setItem(this.handle, key, value)
     }
 
-    /// IDL operation removeItem
+    /// The **`removeItem()`** method of the Storage interface, when passed a key name, will remove that key from the given Storage object if it exists. The Storage interface of the Web Storage API provides access to a particular domain's session or local storage.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage/removeItem)
     func removeItem(key: string) {
         __bx_Storage_removeItem(this.handle, key)
     }
 
-    /// IDL operation clear
+    /// The **`clear()`** method of the Storage interface clears all keys stored in a given Storage object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Storage/clear)
     func clear() {
         __bx_Storage_clear(this.handle)
     }
@@ -964,7 +1073,9 @@ extern {
 }
 
 /// inherits EventTarget
-/// Window - generated WebIDL binding. From html spec.
+/// The **`Window`** interface represents a window containing a DOM document; the document property points to the DOM document loaded in that window.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window)
 type Window {
     handle: any = none
     private _iterCursor: int = 0
@@ -991,22 +1102,30 @@ type Window {
         return __bx_Window_when_(this.handle, type_, options)
     }
 
-    /// IDL attribute window: WindowProxy
+    /// The **`window`** property of a Window object points to the window object itself.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/window)
     func window(): any {
         return __bx_Window_get_window(this.handle)
     }
 
-    /// IDL attribute self: WindowProxy
+    /// The **`Window.self`** read-only property returns the window itself, as a WindowProxy. It can be used with dot notation on a window object (that is, window.self) or standalone (self). The advantage of the standalone notation is that a similar notation exists for non-window contexts, such as in Web Workers. By using self, you can refer to the global scope in a way that will work not only in a window context (self will resolve to window.self) but also in a worker context (self will then resolve to WorkerGlobalScope.self).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/self)
     func self(): any {
         return __bx_Window_get_self(this.handle)
     }
 
-    /// IDL attribute document: Document
+    /// **`window.document`** returns a reference to the document contained in the window.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/document)
     func document(): Document {
         return new Document(__bx_Window_get_document(this.handle))
     }
 
-    /// IDL attribute name: DOMString
+    /// The **`Window.name`** property gets/sets the name of the window's browsing context.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/name)
     func name(): string {
         return __bx_Window_get_name(this.handle)
     }
@@ -1015,57 +1134,80 @@ type Window {
         __bx_Window_set_name(this.handle, v)
     }
 
-    /// IDL attribute location: Location
+    /// The read-only **`location`** property of the Window interface returns a Location object with information about the current location of the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/location)
     func location(): Location {
         return new Location(__bx_Window_get_location(this.handle))
     }
 
-    /// IDL attribute history: History
+    /// The **`Window.history`** read-only property returns a reference to the History object, which provides an interface for manipulating the browser session history (pages visited in the tab or frame that the current page is loaded in).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/history)
     func history(): History {
         return new History(__bx_Window_get_history(this.handle))
     }
 
-    /// IDL attribute navigation: Navigation
+    /// The **`navigation`** read-only property of the Window interface returns the current window's associated Navigation object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/navigation)
     func navigation(): any {
         return __bx_Window_get_navigation(this.handle)
     }
 
-    /// IDL attribute customElements: CustomElementRegistry
+    /// The **`customElements`** read-only property of the Window interface returns a reference to the CustomElementRegistry object, which can be used to register new custom elements and get information about previously registered custom elements.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/customElements)
     func customElements(): any {
         return __bx_Window_get_customElements(this.handle)
     }
 
-    /// IDL attribute locationbar: BarProp
+    /// Returns the **`locationbar`** object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/locationbar)
     func locationbar(): any {
         return __bx_Window_get_locationbar(this.handle)
     }
 
-    /// IDL attribute menubar: BarProp
+    /// Returns the **`menubar`** object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/menubar)
     func menubar(): any {
         return __bx_Window_get_menubar(this.handle)
     }
 
-    /// IDL attribute personalbar: BarProp
+    /// Returns the **`personalbar`** object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/personalbar)
     func personalbar(): any {
         return __bx_Window_get_personalbar(this.handle)
     }
 
-    /// IDL attribute scrollbars: BarProp
+    /// Returns the **`scrollbars`** object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollbars)
     func scrollbars(): any {
         return __bx_Window_get_scrollbars(this.handle)
     }
 
-    /// IDL attribute statusbar: BarProp
+    /// Returns the **`statusbar`** object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/statusbar)
     func statusbar(): any {
         return __bx_Window_get_statusbar(this.handle)
     }
 
-    /// IDL attribute toolbar: BarProp
+    /// Returns the **`toolbar`** object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/toolbar)
     func toolbar(): any {
         return __bx_Window_get_toolbar(this.handle)
     }
 
-    /// IDL attribute status: DOMString
+    /// The **`status`** property of the Window interface was originally intended to set the text in the status bar at the bottom of the browser window. However, the HTML standard now requires setting window.status to have no effect on the text displayed in the status bar.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/status)
     func status(): string {
         return __bx_Window_get_status(this.handle)
     }
@@ -1074,47 +1216,66 @@ type Window {
         __bx_Window_set_status(this.handle, v)
     }
 
-    /// IDL operation close
+    /// The **`Window.close()`** method closes the current window, or the window on which it was called.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/close)
     func close() {
         __bx_Window_close(this.handle)
     }
 
-    /// IDL attribute closed: boolean
+    /// The **`Window.closed`** read-only property indicates whether the referenced window is closed or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/closed)
     func closed(): bool {
         return __bx_Window_get_closed(this.handle)
     }
 
-    /// IDL operation stop
+    /// The **`window.stop()`** stops further resource loading in the current browsing context, equivalent to the stop button in the browser.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/stop)
     func stop() {
         __bx_Window_stop(this.handle)
     }
 
-    /// IDL operation focus
+    /// Makes a request to bring the window to the front. It may fail due to user settings and the window isn't guaranteed to be frontmost before this method returns.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/focus)
     func focus() {
         __bx_Window_focus(this.handle)
     }
 
-    /// IDL operation blur
+    /// The **`Window.blur()`** method does nothing.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/blur)
     func blur() {
         __bx_Window_blur(this.handle)
     }
 
-    /// IDL attribute frames: WindowProxy
+    /// Returns the window itself, which is an array-like object, listing the direct sub-**`frames`** of the current window.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/frames)
     func frames(): any {
         return __bx_Window_get_frames(this.handle)
     }
 
-    /// IDL attribute length: unsigned long
+    /// Returns the number of frames (either <frame> or <iframe> elements) in the window.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/length)
     func length(): int {
         return __bx_Window_get_length(this.handle)
     }
 
-    /// IDL attribute top: WindowProxy
+    /// Returns a reference to the **`top`**most window in the window hierarchy.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/top)
     func top(): any {
         return __bx_Window_get_top(this.handle)
     }
 
-    /// IDL attribute opener: any
+    /// The Window interface's **`opener`** property returns a reference to the window that opened the window, either with open(), or by navigating a link with a target attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/opener)
     func opener(): any {
         return __bx_Window_get_opener(this.handle)
     }
@@ -1123,82 +1284,117 @@ type Window {
         __bx_Window_set_opener(this.handle, v)
     }
 
-    /// IDL attribute parent: WindowProxy
+    /// The **`Window.parent`** property is a reference to the parent of the current window or subframe.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/parent)
     func parent(): any {
         return __bx_Window_get_parent(this.handle)
     }
 
-    /// IDL attribute frameElement: Element
+    /// The **`Window.frameElement`** property returns the element (such as <iframe> or <object>) in which the window is embedded.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/frameElement)
     func frameElement(): option<Element> {
         return new Element(__bx_Window_get_frameElement(this.handle))
     }
 
-    /// IDL operation open
+    /// The **`open()`** method of the Window interface loads a specified resource into a new or existing browsing context (that is, a tab, a window, or an iframe) under a specified name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/open)
     func open(url: string, target: string, features: string): any {
         return __bx_Window_open(this.handle, url, target, features)
     }
 
-    /// IDL attribute navigator: Navigator
+    /// The **`Window.navigator`** read-only property returns a reference to the Navigator object, which has methods and properties about the application running the script.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/navigator)
     func navigator(): Navigator {
         return new Navigator(__bx_Window_get_navigator(this.handle))
     }
 
-    /// IDL attribute clientInformation: Navigator
+    /// @deprecated This is a legacy alias of `navigator`.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/navigator)
     func clientInformation(): Navigator {
         return new Navigator(__bx_Window_get_clientInformation(this.handle))
     }
 
-    /// IDL attribute originAgentCluster: boolean
+    /// The **`originAgentCluster`** read-only property of the Window interface returns true if this window belongs to an origin-keyed agent cluster: this means that the operating system has provided dedicated resources (for example an operating system process) to this window's origin that are not shared with windows from other origins.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/originAgentCluster)
     func originAgentCluster(): bool {
         return __bx_Window_get_originAgentCluster(this.handle)
     }
 
-    /// IDL operation alert
+    /// **`window.alert()`** instructs the browser to display a dialog with an optional message, and to wait until the user dismisses the dialog.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/alert)
     func alert() {
         __bx_Window_alert(this.handle)
     }
 
-    /// IDL operation alert
+    /// **`window.alert()`** instructs the browser to display a dialog with an optional message, and to wait until the user dismisses the dialog.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/alert)
     func alert(message: string) {
         __bx_Window_alert(this.handle, message)
     }
 
-    /// IDL operation confirm
+    /// **`window.confirm()`** instructs the browser to display a dialog with an optional message, and to wait until the user either confirms or cancels the dialog.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/confirm)
     func confirm(message: string): bool {
         return __bx_Window_confirm(this.handle, message)
     }
 
-    /// IDL operation prompt
+    /// **`window.prompt()`** instructs the browser to display a dialog with an optional message prompting the user to input some text, and to wait until the user either submits the text or cancels the dialog.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/prompt)
     func prompt(message: string, default_: string): option<string> {
         return __bx_Window_prompt(this.handle, message, default_)
     }
 
-    /// IDL operation print
+    /// Opens the **`print`** dialog to print the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/print)
     func print() {
         __bx_Window_print(this.handle)
     }
 
-    /// IDL operation postMessage
+    /// The **`window.postMessage()`** method safely enables cross-origin communication between Window objects; e.g., between a page and a pop-up that it spawned, or between a page and an iframe embedded within it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/postMessage)
     func postMessage(message: any, targetOrigin: string, transfer: []any) {
         __bx_Window_postMessage(this.handle, message, targetOrigin, transfer)
     }
 
-    /// IDL operation postMessage
+    /// The **`window.postMessage()`** method safely enables cross-origin communication between Window objects; e.g., between a page and a pop-up that it spawned, or between a page and an iframe embedded within it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/postMessage)
     func postMessage(message: any, options: WindowPostMessageOptions) {
         __bx_Window_postMessage(this.handle, message, options)
     }
 
-    /// IDL operation captureEvents
+    /// The **`Window.captureEvents()`** method does nothing. Its original behavior has been removed from the specification, but the method itself has been retained so as not to break code that calls it.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/captureEvents)
     func captureEvents() {
         __bx_Window_captureEvents(this.handle)
     }
 
-    /// IDL operation releaseEvents
+    /// Releases the window from trapping events of a specific type.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/releaseEvents)
     func releaseEvents() {
         __bx_Window_releaseEvents(this.handle)
     }
 
-    /// IDL attribute external: External
+    /// The **`external`** property of the Window API returns an instance of the External interface, which was intended to contain functions related to adding external search providers to the browser. However, this is now deprecated, and the contained methods are now dummy functions that do nothing as per spec.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/external)
     func external(): any {
         return __bx_Window_get_external(this.handle)
     }
@@ -1226,7 +1422,9 @@ type Window {
         __bx_Window_set_onbeforeinstallprompt(this.handle, v)
     }
 
-    /// IDL attribute ondeviceorientation: EventHandler
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/deviceorientation_event)
     func ondeviceorientation(): option<func(event: Event): any> {
         return __bx_Window_get_ondeviceorientation(this.handle)
     }
@@ -1235,7 +1433,9 @@ type Window {
         __bx_Window_set_ondeviceorientation(this.handle, v)
     }
 
-    /// IDL attribute ondeviceorientationabsolute: EventHandler
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/deviceorientationabsolute_event)
     func ondeviceorientationabsolute(): option<func(event: Event): any> {
         return __bx_Window_get_ondeviceorientationabsolute(this.handle)
     }
@@ -1244,7 +1444,9 @@ type Window {
         __bx_Window_set_ondeviceorientationabsolute(this.handle, v)
     }
 
-    /// IDL attribute ondevicemotion: EventHandler
+    /// Available only in secure contexts.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/devicemotion_event)
     func ondevicemotion(): option<func(event: Event): any> {
         return __bx_Window_get_ondevicemotion(this.handle)
     }
@@ -1258,22 +1460,30 @@ type Window {
         return __bx_Window_get_portalHost(this.handle)
     }
 
-    /// IDL operation requestIdleCallback
+    /// The **`window.requestIdleCallback()`** method queues a function to be called during a browser's idle periods. This enables developers to perform background and low priority work on the main thread, without impacting latency-critical events such as animation and input response. Functions are generally called in first-in-first-out order; however, callbacks which have a timeout specified may be called out-of-order if necessary in order to run them before the timeout elapses.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback)
     func requestIdleCallback(callback: func(deadline: any), options: IdleRequestOptions): int {
         return __bx_Window_requestIdleCallback(this.handle, callback, options)
     }
 
-    /// IDL operation cancelIdleCallback
+    /// The **`window.cancelIdleCallback()`** method cancels a callback previously scheduled with window.requestIdleCallback().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/cancelIdleCallback)
     func cancelIdleCallback(handle: int) {
         __bx_Window_cancelIdleCallback(this.handle, handle)
     }
 
-    /// IDL operation getSelection
+    /// The **`getSelection()`** method of the Window interface returns the Selection object associated with the window's document, representing the range of text selected by the user or the current position of the caret.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/getSelection)
     func getSelection(): any {
         return __bx_Window_getSelection(this.handle)
     }
 
-    /// IDL attribute speechSynthesis: SpeechSynthesis
+    /// The **`speechSynthesis`** read-only property of the Window object returns a SpeechSynthesis object, which is the entry point into using Web Speech API speech synthesis functionality.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/speechSynthesis)
     func speechSynthesis(): any {
         return __bx_Window_get_speechSynthesis(this.handle)
     }
@@ -1293,12 +1503,17 @@ type Window {
         return __bx_Window_get_credentialless(this.handle)
     }
 
-    /// IDL attribute orientation: short
+    /// Returns the **`orientation`** in degrees (in 90-degree increments) of the viewport relative to the device's natural orientation.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/orientation)
     func orientation(): int {
         return __bx_Window_get_orientation(this.handle)
     }
 
-    /// IDL attribute onorientationchange: EventHandler
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/orientationchange_event)
     func onorientationchange(): option<func(event: Event): any> {
         return __bx_Window_get_onorientationchange(this.handle)
     }
@@ -1307,7 +1522,9 @@ type Window {
         __bx_Window_set_onorientationchange(this.handle, v)
     }
 
-    /// IDL attribute cookieStore: CookieStore
+    /// The **`cookieStore`** read-only property of the Window interface returns a reference to the CookieStore object for the current document context. This is an entry point for the Cookie Store API.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/cookieStore)
     func cookieStore(): any {
         return __bx_Window_get_cookieStore(this.handle)
     }
@@ -1332,137 +1549,187 @@ type Window {
         return __bx_Window_get_viewport(this.handle)
     }
 
-    /// IDL operation matchMedia
+    /// The Window interface's **`matchMedia()`** method returns a new MediaQueryList object that can then be used to determine if the document matches the media query string, as well as to monitor the document to detect when it matches (or stops matching) that media query.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/matchMedia)
     func matchMedia(query: string): any {
         return __bx_Window_matchMedia(this.handle, query)
     }
 
-    /// IDL attribute screen: Screen
+    /// The Window property **`screen`** returns a reference to the screen object associated with the window. The screen object, implementing the Screen interface, is a special object for inspecting properties of the screen on which the current window is being rendered.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screen)
     func screen(): any {
         return __bx_Window_get_screen(this.handle)
     }
 
-    /// IDL attribute visualViewport: VisualViewport
+    /// The **`visualViewport`** read-only property of the Window interface returns a VisualViewport object representing the visual viewport for a given window, or null if current document is not fully active.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/visualViewport)
     func visualViewport(): any {
         return __bx_Window_get_visualViewport(this.handle)
     }
 
-    /// IDL operation moveTo
+    /// The **`moveTo()`** method of the Window interface moves the current window to the specified coordinates.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/moveTo)
     func moveTo(x: int, y: int) {
         __bx_Window_moveTo(this.handle, x, y)
     }
 
-    /// IDL operation moveBy
+    /// The **`moveBy()`** method of the Window interface moves the current window by a specified amount.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/moveBy)
     func moveBy(x: int, y: int) {
         __bx_Window_moveBy(this.handle, x, y)
     }
 
-    /// IDL operation resizeTo
+    /// The **`Window.resizeTo()`** method dynamically resizes the window.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/resizeTo)
     func resizeTo(width: int, height: int) {
         __bx_Window_resizeTo(this.handle, width, height)
     }
 
-    /// IDL operation resizeBy
+    /// The **`Window.resizeBy()`** method resizes the current window by a specified amount.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/resizeBy)
     func resizeBy(x: int, y: int) {
         __bx_Window_resizeBy(this.handle, x, y)
     }
 
-    /// IDL attribute innerWidth: long
+    /// The read-only Window property **`innerWidth`** returns the interior width of the window in pixels (that is, the width of the window's layout viewport). That includes the width of the vertical scroll bar, if one is present.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/innerWidth)
     func innerWidth(): int {
         return __bx_Window_get_innerWidth(this.handle)
     }
 
-    /// IDL attribute innerHeight: long
+    /// The read-only **`innerHeight`** property of the Window interface returns the interior height of the window in pixels, including the height of the horizontal scroll bar, if present.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/innerHeight)
     func innerHeight(): int {
         return __bx_Window_get_innerHeight(this.handle)
     }
 
-    /// IDL attribute scrollX: double
+    /// The read-only **`scrollX`** property of the Window interface returns the number of pixels by which the document is currently scrolled horizontally. This value is subpixel precise in modern browsers, meaning that it isn't necessarily a whole number. You can get the number of pixels the document is scrolled vertically from the scrollY property.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollX)
     func scrollX(): float {
         return __bx_Window_get_scrollX(this.handle)
     }
 
-    /// IDL attribute pageXOffset: double
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollX)
     func pageXOffset(): float {
         return __bx_Window_get_pageXOffset(this.handle)
     }
 
-    /// IDL attribute scrollY: double
+    /// The read-only **`scrollY`** property of the Window interface returns the number of pixels by which the document is currently scrolled vertically. This value is subpixel precise in modern browsers, meaning that it isn't necessarily a whole number. You can get the number of pixels the document is scrolled horizontally from the scrollX property.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollY)
     func scrollY(): float {
         return __bx_Window_get_scrollY(this.handle)
     }
 
-    /// IDL attribute pageYOffset: double
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollY)
     func pageYOffset(): float {
         return __bx_Window_get_pageYOffset(this.handle)
     }
 
-    /// IDL operation scroll
+    /// The **`Window.scroll()`** method scrolls the window to a particular place in the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
     func scroll(options: ScrollToOptions) {
         __bx_Window_scroll(this.handle, options)
     }
 
-    /// IDL operation scroll
+    /// The **`Window.scroll()`** method scrolls the window to a particular place in the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
     func scroll(x: float, y: float) {
         __bx_Window_scroll(this.handle, x, y)
     }
 
-    /// IDL operation scrollTo
+    /// **`Window.scrollTo()`** scrolls to a particular set of coordinates in the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
     func scrollTo(options: ScrollToOptions) {
         __bx_Window_scrollTo(this.handle, options)
     }
 
-    /// IDL operation scrollTo
+    /// **`Window.scrollTo()`** scrolls to a particular set of coordinates in the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
     func scrollTo(x: float, y: float) {
         __bx_Window_scrollTo(this.handle, x, y)
     }
 
-    /// IDL operation scrollBy
+    /// The **`Window.scrollBy()`** method scrolls the document in the window by the given amount.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
     func scrollBy(options: ScrollToOptions) {
         __bx_Window_scrollBy(this.handle, options)
     }
 
-    /// IDL operation scrollBy
+    /// The **`Window.scrollBy()`** method scrolls the document in the window by the given amount.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
     func scrollBy(x: float, y: float) {
         __bx_Window_scrollBy(this.handle, x, y)
     }
 
-    /// IDL attribute screenX: long
+    /// The **`Window.screenX`** read-only property returns the horizontal distance, in CSS pixels, of the left border of the user's browser viewport to the left side of the screen.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenX)
     func screenX(): int {
         return __bx_Window_get_screenX(this.handle)
     }
 
-    /// IDL attribute screenLeft: long
+    /// The **`Window.screenLeft`** read-only property returns the horizontal distance, in CSS pixels, from the left border of the user's browser viewport to the left side of the screen.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenLeft)
     func screenLeft(): int {
         return __bx_Window_get_screenLeft(this.handle)
     }
 
-    /// IDL attribute screenY: long
+    /// The **`Window.screenY`** read-only property returns the vertical distance, in CSS pixels, of the top border of the user's browser viewport to the top edge of the screen.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenY)
     func screenY(): int {
         return __bx_Window_get_screenY(this.handle)
     }
 
-    /// IDL attribute screenTop: long
+    /// The **`Window.screenTop`** read-only property returns the vertical distance, in CSS pixels, from the top border of the user's browser viewport to the top side of the screen.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenTop)
     func screenTop(): int {
         return __bx_Window_get_screenTop(this.handle)
     }
 
-    /// IDL attribute outerWidth: long
+    /// **`Window.outerWidth`** read-only property returns the width of the outside of the browser window. It represents the width of the whole browser window including sidebar (if expanded), window chrome and window resizing borders/handles.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/outerWidth)
     func outerWidth(): int {
         return __bx_Window_get_outerWidth(this.handle)
     }
 
-    /// IDL attribute outerHeight: long
+    /// The **`Window.outerHeight`** read-only property returns the height in pixels of the whole browser window, including any sidebar, window chrome, and window-resizing borders/handles.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/outerHeight)
     func outerHeight(): int {
         return __bx_Window_get_outerHeight(this.handle)
     }
 
-    /// IDL attribute devicePixelRatio: double
+    /// The **`devicePixelRatio`** of Window interface returns the ratio of the resolution in physical pixels to the resolution in CSS pixels for the current display device.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/devicePixelRatio)
     func devicePixelRatio(): float {
         return __bx_Window_get_devicePixelRatio(this.handle)
     }
 
-    /// IDL operation getComputedStyle
+    /// The **`Window.getComputedStyle()`** method returns a live read-only CSSStyleProperties object containing the resolved values of all CSS properties of an element, after applying active stylesheets and resolving any computation those values may contain.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/getComputedStyle)
     func getComputedStyle(elt: Element, pseudoElt: option<string>): any {
         return __bx_Window_getComputedStyle(this.handle, elt, pseudoElt)
     }
@@ -1477,7 +1744,10 @@ type Window {
         return __bx_Window_get_documentPictureInPicture(this.handle)
     }
 
-    /// IDL attribute event: [object Object],[object Object]
+    /// The read-only Window property **`event`** returns the Event which is currently being handled by the site's code. Outside the context of an event handler, the value is always undefined.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/event)
     func event(): any {
         return __bx_Window_get_event(this.handle)
     }
@@ -2712,8 +2982,8 @@ type Window {
     }
 
     /// IDL attribute indexedDB: IDBFactory
-    func indexedDB(): any {
-        return __bx_Window_get_indexedDB(this.handle)
+    func indexedDB(): IDBFactory {
+        return new IDBFactory(__bx_Window_get_indexedDB(this.handle))
     }
 
     /// IDL attribute scheduler: Scheduler
@@ -3903,7 +4173,7 @@ extern {
     func __bx_Window_structuredClone(h: any, value: any, options: StructuredSerializeOptions): any = {
         frontend: "(h, value, options) => (h == null ? undefined : h.structuredClone(value, options))"
     }
-    func __bx_Window_get_indexedDB(h: any): any = {
+    func __bx_Window_get_indexedDB(h: any): IDBFactory = {
         frontend: "(h) => (h == null ? undefined : h.indexedDB)"
     }
     func __bx_Window_get_scheduler(h: any): any = {

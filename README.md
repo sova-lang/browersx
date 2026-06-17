@@ -22,7 +22,7 @@ func boot() {
 
 ## What's in the box
 
-### Generated typed surface (~130 interfaces)
+### Generated typed surface (~190 interfaces)
 
 Auto-emitted from [`@webref/idl`](https://github.com/w3c/webref) via the sister
 [`browserx-generator`](https://github.com/sova-lang/browserx-generator) repo. The included subset covers:
@@ -45,6 +45,21 @@ Auto-emitted from [`@webref/idl`](https://github.com/w3c/webref) via the sister
 - **CSS**: `CSSStyleDeclaration`, `CSSStyleSheet`, `CSSRule`
 - **Geometry**: `DOMRect`, `DOMPoint` and their `ReadOnly` variants
 - **Files**: `File`, `Blob`, `FileList`, `FileReader`
+- **WebGL 1 + 2**: `WebGLRenderingContext`, `WebGL2RenderingContext`,
+  plus `WebGLBuffer`, `WebGLProgram`, `WebGLShader`, `WebGLTexture`,
+  `WebGLFramebuffer`, `WebGLRenderbuffer`, `WebGLUniformLocation`,
+  `WebGLQuery`, `WebGLSampler`, `WebGLSync`, `WebGLTransformFeedback`,
+  `WebGLVertexArrayObject`
+- **WebRTC**: `RTCPeerConnection`, `RTCDataChannel`, `RTCSessionDescription`,
+  `RTCIceCandidate`, `RTCRtpSender` / `Receiver` / `Transceiver`,
+  `RTCDtlsTransport`, `RTCIceTransport`, `RTCSctpTransport`, `RTCCertificate`,
+  `RTCStatsReport`, `RTCError`, plus the corresponding events
+- **IndexedDB**: `IDBFactory`, `IDBDatabase`, `IDBObjectStore`, `IDBIndex`,
+  `IDBCursor`, `IDBCursorWithValue`, `IDBTransaction`, `IDBKeyRange`,
+  `IDBRequest`, `IDBOpenDBRequest`, `IDBVersionChangeEvent`
+- **MediaSession**: `MediaSession`, `MediaMetadata`, `ChapterInformation`
+- **WebAuthn**: `PublicKeyCredential`, `AuthenticatorResponse`,
+  `AuthenticatorAttestationResponse`, `AuthenticatorAssertionResponse`
 
 Every interface ships:
 
@@ -87,7 +102,10 @@ Sits next to the generated tree, importable via the same `browserx` namespace:
 - **`media`** - `mediaMatches(query)`, `mediaListen(query, cb)`
 - **`narrow`** - `asHTMLElement`, `asInput`, `asButton`, `asForm`, `asSelect`,
   `asTextarea`, `asAnchor`, `asImage`, `asCanvas`, `asDialog`, `asTemplate`,
-  `asIframe`, `asVideo`, `asAudio`, `asMedia`, plus `tagName(el)`
+  `asIframe`, `asVideo`, `asAudio`, `asMedia`, plus the SVG family `asSvg`,
+  `asSvgRoot`, `asSvgGroup`, `asSvgPath`, `asSvgRect`, `asSvgCircle`,
+  `asSvgEllipse`, `asSvgLine`, `asSvgPolygon`, `asSvgPolyline`, `asSvgText`,
+  `asSvgImage`, `asSvgUse`, plus `tagName(el)`
 - **`http`** - `fetchText(url)`, `fetchJson(url)`, `postJson(url, data)`,
   `putJson`, `httpDelete`
 - **`clipboard`** - `clipboardRead`, `clipboardWrite`
@@ -180,20 +198,20 @@ browserx.navigate("/dashboard", false)
 
 ## Known limitations
 
-- **Bundle size.** The current emit is one big file with no dead-code
-  elimination - importing `browserx` adds ~9 MB of raw JS regardless of how
-  many APIs you actually use. After minify + gzip you're looking at roughly
-  1-2 MB. A future Sova DCE pass will close this gap. Workaround for now:
-  trim the subset in [`browserx-generator/src/subset.ts`](https://github.com/sova-lang/browserx-generator/blob/main/src/subset.ts)
-  and regenerate.
-- **No SVG narrowing helpers.** The narrow facade covers HTML element
-  subclasses. SVG subclasses are in the typed surface but reach for `as` casts
-  manually for now.
+- **Bundle size.** Sova's compile-time DCE pass prunes types, functions,
+  and externs you never reference. A `boot()`-only project that just calls
+  `browserx.log()` is **~55 KB** raw JS. A project using byId + casts +
+  geolocate + URL + fetch is **~1.5 MB**. The bundle scales with what you
+  actually touch, not with what `browserx` exports. After minify + gzip
+  you're looking at single-digit percent of that.
 - **Pair iteration via `for k, v in obj` doesn't work.** Sova's for-loop
   syntax treats the second binder as an index. Use
   `for entry in headers { let k, v = entry; ... }` instead.
-- **WebGL / WebRTC / IndexedDB / MediaSession / WebAuthn** are out of subset.
-  Open an issue or add to `subset.ts` if you need them.
+- **Service worker / push subscriptions, MediaStream / WebCodecs / Web
+  Animations** are still out of subset — add them to
+  [`browserx-generator/src/subset.ts`](https://github.com/sova-lang/browserx-generator/blob/main/src/subset.ts)
+  if you need them. WebGL, WebGL2, WebRTC, IndexedDB, MediaSession, and
+  WebAuthn are now in (~189 typed wrappers; DCE keeps the bundle honest).
 
 ## Regenerating
 

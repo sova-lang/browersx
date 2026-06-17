@@ -1,0 +1,232 @@
+package browserx on frontend
+
+/// ChapterInformation - generated WebIDL binding. From mediasession spec.
+type ChapterInformation {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute title: DOMString
+    func title(): string {
+        return __bx_ChapterInformation_get_title(this.handle)
+    }
+
+    /// IDL attribute startTime: double
+    func startTime(): float {
+        return __bx_ChapterInformation_get_startTime(this.handle)
+    }
+
+    /// IDL attribute artwork: [object Object]
+    func artwork(): []MediaImage {
+        return __bx_ChapterInformation_get_artwork(this.handle)
+    }
+}
+
+extern {
+    func __bx_ChapterInformation_get_title(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.title)"
+    }
+    func __bx_ChapterInformation_get_startTime(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.startTime)"
+    }
+    func __bx_ChapterInformation_get_artwork(h: any): []MediaImage = {
+        frontend: "(h) => (h == null ? undefined : h.artwork)"
+    }
+}
+
+/// The **`MediaMetadata`** interface of the Media Session API allows a web page to provide rich media metadata for display in a platform UI.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaMetadata)
+type MediaMetadata {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`title`** property of the MediaMetadata interface returns or sets the title of the media to be played.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaMetadata/title)
+    func title(): string {
+        return __bx_MediaMetadata_get_title(this.handle)
+    }
+
+    func setTitle(v: string) {
+        __bx_MediaMetadata_set_title(this.handle, v)
+    }
+
+    /// The **`artist`** property of the MediaMetadata interface returns or sets the name of the artist, group, creator, etc., of the media to be played.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaMetadata/artist)
+    func artist(): string {
+        return __bx_MediaMetadata_get_artist(this.handle)
+    }
+
+    func setArtist(v: string) {
+        __bx_MediaMetadata_set_artist(this.handle, v)
+    }
+
+    /// The **`album`** property of the MediaMetadata interface returns or sets the name of the album or collection containing the media to be played.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaMetadata/album)
+    func album(): string {
+        return __bx_MediaMetadata_get_album(this.handle)
+    }
+
+    func setAlbum(v: string) {
+        __bx_MediaMetadata_set_album(this.handle, v)
+    }
+
+    /// The **`artwork`** property of the MediaMetadata interface returns or sets an array of objects representing images associated with playing media.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaMetadata/artwork)
+    func artwork(): []any {
+        return __bx_MediaMetadata_get_artwork(this.handle)
+    }
+
+    func setArtwork(v: []any) {
+        __bx_MediaMetadata_set_artwork(this.handle, v)
+    }
+
+    /// IDL attribute chapterInfo: [object Object]
+    func chapterInfo(): []ChapterInformation {
+        return __bx_MediaMetadata_get_chapterInfo(this.handle)
+    }
+}
+
+/// Constructor for MediaMetadata.
+/// 
+/// The **`MediaMetadata`** interface of the Media Session API allows a web page to provide rich media metadata for display in a platform UI.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaMetadata)
+func newMediaMetadata(init: any): MediaMetadata {
+    return new MediaMetadata(__bx_MediaMetadata_construct(init))
+}
+
+extern {
+    func __bx_MediaMetadata_get_title(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.title)"
+    }
+    func __bx_MediaMetadata_set_title(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.title = v; }"
+    }
+    func __bx_MediaMetadata_get_artist(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.artist)"
+    }
+    func __bx_MediaMetadata_set_artist(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.artist = v; }"
+    }
+    func __bx_MediaMetadata_get_album(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.album)"
+    }
+    func __bx_MediaMetadata_set_album(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.album = v; }"
+    }
+    func __bx_MediaMetadata_get_artwork(h: any): []any = {
+        frontend: "(h) => (h == null ? undefined : h.artwork)"
+    }
+    func __bx_MediaMetadata_set_artwork(h: any, v: []any) = {
+        frontend: "(h, v) => { if (h != null) h.artwork = v; }"
+    }
+    func __bx_MediaMetadata_get_chapterInfo(h: any): []ChapterInformation = {
+        frontend: "(h) => (h == null ? undefined : h.chapterInfo)"
+    }
+    func __bx_MediaMetadata_construct(init: any): any = {
+        frontend: "(init) => new MediaMetadata(init)"
+    }
+}
+
+/// The **`MediaSession`** interface of the Media Session API allows a web page to provide custom behaviors for standard media playback interactions, and to report metadata that can be sent by the user agent to the device or operating system for presentation in standardized user interface elements.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession)
+type MediaSession {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`metadata`** property of the MediaSession interface contains a MediaMetadata object providing descriptive information about the currently playing media, or null if the metadata has not been set. This metadata is provided by the browser to the device for presentation in any standard media control user interface the device might offer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession/metadata)
+    func metadata(): option<MediaMetadata> {
+        return new MediaMetadata(__bx_MediaSession_get_metadata(this.handle))
+    }
+
+    func setMetadata(v: option<MediaMetadata>) {
+        __bx_MediaSession_set_metadata(this.handle, v)
+    }
+
+    /// The **`playbackState`** property of the MediaSession interface indicates whether the current media session is playing or paused.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession/playbackState)
+    func playbackState(): MediaSessionPlaybackState {
+        return __bx_MediaSession_get_playbackState(this.handle)
+    }
+
+    func setPlaybackState(v: MediaSessionPlaybackState) {
+        __bx_MediaSession_set_playbackState(this.handle, v)
+    }
+
+    /// The **`setActionHandler()`** method of the MediaSession interface sets a handler for a media session action. These actions let a web app receive notifications when the user engages a device's built-in physical or onscreen media controls, such as play, stop, or seek buttons.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession/setActionHandler)
+    func setActionHandler(action: MediaSessionAction, handler: option<func(details: any)>) {
+        __bx_MediaSession_setActionHandler(this.handle, action, handler)
+    }
+
+    /// The **`setPositionState()`** method of the MediaSession interface is used to update the current document's media playback position and speed for presentation by user's device in any kind of interface that provides details about ongoing media. This can be particularly useful if your code implements a player for type of media not directly supported by the browser.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession/setPositionState)
+    func setPositionState(state: MediaPositionState) {
+        __bx_MediaSession_setPositionState(this.handle, state)
+    }
+
+    /// The **`setMicrophoneActive()`** method of the MediaSession interface is used to indicate to the user agent whether the user's microphone is considered to be currently muted.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession/setMicrophoneActive)
+    func setMicrophoneActive(active: bool) {
+        __bx_MediaSession_setMicrophoneActive(this.handle, active)
+    }
+
+    /// The **`setCameraActive()`** method of the MediaSession interface is used to indicate to the user agent whether the user's camera is considered to be active.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSession/setCameraActive)
+    func setCameraActive(active: bool) {
+        __bx_MediaSession_setCameraActive(this.handle, active)
+    }
+
+    /// IDL operation setScreenshareActive
+    func setScreenshareActive(active: bool) {
+        __bx_MediaSession_setScreenshareActive(this.handle, active)
+    }
+}
+
+extern {
+    func __bx_MediaSession_get_metadata(h: any): option<MediaMetadata> = {
+        frontend: "(h) => (h == null ? undefined : h.metadata)"
+    }
+    func __bx_MediaSession_set_metadata(h: any, v: option<MediaMetadata>) = {
+        frontend: "(h, v) => { if (h != null) h.metadata = v; }"
+    }
+    func __bx_MediaSession_get_playbackState(h: any): MediaSessionPlaybackState = {
+        frontend: "(h) => (h == null ? undefined : h.playbackState)"
+    }
+    func __bx_MediaSession_set_playbackState(h: any, v: MediaSessionPlaybackState) = {
+        frontend: "(h, v) => { if (h != null) h.playbackState = v; }"
+    }
+    func __bx_MediaSession_setActionHandler(h: any, action: MediaSessionAction, handler: option<func(details: any)>) = {
+        frontend: "(h, action, handler) => { if (h != null) h.setActionHandler(action, handler); }"
+    }
+    func __bx_MediaSession_setPositionState(h: any, state: MediaPositionState) = {
+        frontend: "(h, state) => { if (h != null) h.setPositionState(state); }"
+    }
+    async func __bx_MediaSession_setMicrophoneActive(h: any, active: bool) = {
+        frontend: "(h, active) => { if (h != null) h.setMicrophoneActive(active); }"
+    }
+    async func __bx_MediaSession_setCameraActive(h: any, active: bool) = {
+        frontend: "(h, active) => { if (h != null) h.setCameraActive(active); }"
+    }
+    async func __bx_MediaSession_setScreenshareActive(h: any, active: bool) = {
+        frontend: "(h, active) => { if (h != null) h.setScreenshareActive(active); }"
+    }
+}

@@ -13,10 +13,50 @@ type AddEventListenerOptions {
     signal: option<AbortSignal> = none
 }
 
+/// AllAcceptedCredentialsOptions - generated WebIDL dictionary.
+type AllAcceptedCredentialsOptions {
+    /// IDL field rpId: DOMString
+    rpId: string = ""
+    /// IDL field userId: Base64URLString
+    userId: string = ""
+    /// IDL field allAcceptedCredentialIds: sequence<...>
+    allAcceptedCredentialIds: []string = [ ]
+}
+
 /// AriaNotificationOptions - generated WebIDL dictionary.
 type AriaNotificationOptions {
     /// IDL field priority: AriaNotifyPriority
     priority: AriaNotifyPriority = AriaNotifyPriority.Normal
+}
+
+/// AuthenticationExtensionsClientInputs - generated WebIDL dictionary.
+type AuthenticationExtensionsClientInputs {
+    /// IDL field remoteClientDataJSON: DOMString
+    remoteClientDataJSON: string = ""
+}
+
+/// AuthenticationExtensionsClientInputsJSON - generated WebIDL dictionary.
+type AuthenticationExtensionsClientInputsJSON {
+    /// IDL field remoteClientDataJSON: DOMString
+    remoteClientDataJSON: string = ""
+}
+
+/// AuthenticationExtensionsClientOutputs - generated WebIDL dictionary.
+type AuthenticationExtensionsClientOutputs {
+    /// IDL field remoteClientDataJSON: boolean
+    remoteClientDataJSON: bool = false
+}
+
+/// AuthenticatorSelectionCriteria - generated WebIDL dictionary.
+type AuthenticatorSelectionCriteria {
+    /// IDL field authenticatorAttachment: DOMString
+    authenticatorAttachment: string = ""
+    /// IDL field residentKey: DOMString
+    residentKey: string = ""
+    /// IDL field requireResidentKey: boolean
+    requireResidentKey: bool = false
+    /// IDL field userVerification: DOMString
+    userVerification: string = "preferred"
 }
 
 /// BoxQuadOptions - generated WebIDL dictionary.
@@ -53,6 +93,18 @@ type ConvertCoordinateOptions {
     fromBox: CSSBoxType = CSSBoxType.Border
     /// IDL field toBox: CSSBoxType
     toBox: CSSBoxType = CSSBoxType.Border
+}
+
+/// CurrentUserDetailsOptions - generated WebIDL dictionary.
+type CurrentUserDetailsOptions {
+    /// IDL field rpId: DOMString
+    rpId: string = ""
+    /// IDL field userId: Base64URLString
+    userId: string = ""
+    /// IDL field name: DOMString
+    name: string = ""
+    /// IDL field displayName: DOMString
+    displayName: string = ""
 }
 
 /// DeferredRequestInit - generated WebIDL dictionary.
@@ -273,6 +325,46 @@ type HandwritingRecognizerQueryResult {
     hints: option<HandwritingHintsQueryResult> = none
 }
 
+/// IDBDatabaseInfo - generated WebIDL dictionary.
+type IDBDatabaseInfo {
+    /// IDL field name: DOMString
+    name: string = ""
+    /// IDL field version: unsigned long long
+    version: int = 0
+}
+
+/// IDBGetAllOptions - generated WebIDL dictionary.
+type IDBGetAllOptions {
+    /// IDL field query: any
+    query: any = none
+    /// IDL field count: unsigned long
+    count: int = 0
+    /// IDL field direction: IDBCursorDirection
+    direction: IDBCursorDirection = IDBCursorDirection.Next
+}
+
+/// IDBIndexParameters - generated WebIDL dictionary.
+type IDBIndexParameters {
+    /// IDL field unique: boolean
+    unique: bool = false
+    /// IDL field multiEntry: boolean
+    multiEntry: bool = false
+}
+
+/// IDBObjectStoreParameters - generated WebIDL dictionary.
+type IDBObjectStoreParameters {
+    /// IDL field keyPath: union
+    keyPath: any = none
+    /// IDL field autoIncrement: boolean
+    autoIncrement: bool = false
+}
+
+/// IDBTransactionOptions - generated WebIDL dictionary.
+type IDBTransactionOptions {
+    /// IDL field durability: IDBTransactionDurability
+    durability: IDBTransactionDurability = IDBTransactionDurability.Default
+}
+
 /// IdleRequestOptions - generated WebIDL dictionary.
 type IdleRequestOptions {
     /// IDL field timeout: unsigned long
@@ -312,6 +404,16 @@ type KeyframeAnimationOptions {
     timeline: any = none
 }
 
+/// MediaImage - generated WebIDL dictionary.
+type MediaImage {
+    /// IDL field src: USVString
+    src: string = ""
+    /// IDL field sizes: DOMString
+    sizes: string = ""
+    /// IDL field type: DOMString
+    type_: string = ""
+}
+
 /// MediaKeySystemConfiguration - generated WebIDL dictionary.
 type MediaKeySystemConfiguration {
     /// IDL field label: DOMString
@@ -338,6 +440,16 @@ type MediaKeySystemMediaCapability {
     encryptionScheme: option<string> = none
     /// IDL field robustness: DOMString
     robustness: string = ""
+}
+
+/// MediaPositionState - generated WebIDL dictionary.
+type MediaPositionState {
+    /// IDL field duration: unrestricted double
+    duration: float = 0
+    /// IDL field playbackRate: double
+    playbackRate: float = 0
+    /// IDL field position: double
+    position: float = 0
 }
 
 /// MIDIOptions - generated WebIDL dictionary.
@@ -387,6 +499,148 @@ type PrivateToken {
     issuers: []string = [ ]
 }
 
+/// PublicKeyCredentialCreationOptions - generated WebIDL dictionary.
+type PublicKeyCredentialCreationOptions {
+    /// IDL field rp: PublicKeyCredentialRpEntity
+    rp: option<PublicKeyCredentialRpEntity> = none
+    /// IDL field user: PublicKeyCredentialUserEntity
+    user: option<PublicKeyCredentialUserEntity> = none
+    /// IDL field challenge: BufferSource
+    challenge: any = none
+    /// IDL field pubKeyCredParams: sequence<...>
+    pubKeyCredParams: []PublicKeyCredentialParameters = [ ]
+    /// IDL field timeout: unsigned long
+    timeout: int = 0
+    /// IDL field excludeCredentials: sequence<...>
+    excludeCredentials: []PublicKeyCredentialDescriptor = [ ]
+    /// IDL field authenticatorSelection: AuthenticatorSelectionCriteria
+    authenticatorSelection: option<AuthenticatorSelectionCriteria> = none
+    /// IDL field hints: sequence<...>
+    hints: []string = [ ]
+    /// IDL field attestation: DOMString
+    attestation: string = "none"
+    /// IDL field attestationFormats: sequence<...>
+    attestationFormats: []string = [ ]
+    /// IDL field extensions: AuthenticationExtensionsClientInputs
+    extensions: option<AuthenticationExtensionsClientInputs> = none
+}
+
+/// PublicKeyCredentialCreationOptionsJSON - generated WebIDL dictionary.
+type PublicKeyCredentialCreationOptionsJSON {
+    /// IDL field rp: PublicKeyCredentialRpEntity
+    rp: option<PublicKeyCredentialRpEntity> = none
+    /// IDL field user: PublicKeyCredentialUserEntityJSON
+    user: option<PublicKeyCredentialUserEntityJSON> = none
+    /// IDL field challenge: Base64URLString
+    challenge: string = ""
+    /// IDL field pubKeyCredParams: sequence<...>
+    pubKeyCredParams: []PublicKeyCredentialParameters = [ ]
+    /// IDL field timeout: unsigned long
+    timeout: int = 0
+    /// IDL field excludeCredentials: sequence<...>
+    excludeCredentials: []PublicKeyCredentialDescriptorJSON = [ ]
+    /// IDL field authenticatorSelection: AuthenticatorSelectionCriteria
+    authenticatorSelection: option<AuthenticatorSelectionCriteria> = none
+    /// IDL field hints: sequence<...>
+    hints: []string = [ ]
+    /// IDL field attestation: DOMString
+    attestation: string = "none"
+    /// IDL field attestationFormats: sequence<...>
+    attestationFormats: []string = [ ]
+    /// IDL field extensions: AuthenticationExtensionsClientInputsJSON
+    extensions: option<AuthenticationExtensionsClientInputsJSON> = none
+}
+
+/// PublicKeyCredentialDescriptor - generated WebIDL dictionary.
+type PublicKeyCredentialDescriptor {
+    /// IDL field type: DOMString
+    type_: string = ""
+    /// IDL field id: BufferSource
+    id: any = none
+    /// IDL field transports: sequence<...>
+    transports: []string = [ ]
+}
+
+/// PublicKeyCredentialDescriptorJSON - generated WebIDL dictionary.
+type PublicKeyCredentialDescriptorJSON {
+    /// IDL field type: DOMString
+    type_: string = ""
+    /// IDL field id: Base64URLString
+    id: string = ""
+    /// IDL field transports: sequence<...>
+    transports: []string = [ ]
+}
+
+/// PublicKeyCredentialParameters - generated WebIDL dictionary.
+type PublicKeyCredentialParameters {
+    /// IDL field type: DOMString
+    type_: string = ""
+    /// IDL field alg: COSEAlgorithmIdentifier
+    alg: int = 0
+}
+
+/// PublicKeyCredentialRequestOptions - generated WebIDL dictionary.
+type PublicKeyCredentialRequestOptions {
+    /// IDL field challenge: BufferSource
+    challenge: any = none
+    /// IDL field timeout: unsigned long
+    timeout: int = 0
+    /// IDL field rpId: DOMString
+    rpId: string = ""
+    /// IDL field allowCredentials: sequence<...>
+    allowCredentials: []PublicKeyCredentialDescriptor = [ ]
+    /// IDL field userVerification: DOMString
+    userVerification: string = "preferred"
+    /// IDL field hints: sequence<...>
+    hints: []string = [ ]
+    /// IDL field extensions: AuthenticationExtensionsClientInputs
+    extensions: option<AuthenticationExtensionsClientInputs> = none
+}
+
+/// PublicKeyCredentialRequestOptionsJSON - generated WebIDL dictionary.
+type PublicKeyCredentialRequestOptionsJSON {
+    /// IDL field challenge: Base64URLString
+    challenge: string = ""
+    /// IDL field timeout: unsigned long
+    timeout: int = 0
+    /// IDL field rpId: DOMString
+    rpId: string = ""
+    /// IDL field allowCredentials: sequence<...>
+    allowCredentials: []PublicKeyCredentialDescriptorJSON = [ ]
+    /// IDL field userVerification: DOMString
+    userVerification: string = "preferred"
+    /// IDL field hints: sequence<...>
+    hints: []string = [ ]
+    /// IDL field extensions: AuthenticationExtensionsClientInputsJSON
+    extensions: option<AuthenticationExtensionsClientInputsJSON> = none
+}
+
+/// PublicKeyCredentialRpEntity - generated WebIDL dictionary.
+/// inherits PublicKeyCredentialEntity
+type PublicKeyCredentialRpEntity {
+    /// IDL field id: DOMString
+    id: string = ""
+}
+
+/// PublicKeyCredentialUserEntity - generated WebIDL dictionary.
+/// inherits PublicKeyCredentialEntity
+type PublicKeyCredentialUserEntity {
+    /// IDL field id: BufferSource
+    id: any = none
+    /// IDL field displayName: DOMString
+    displayName: string = ""
+}
+
+/// PublicKeyCredentialUserEntityJSON - generated WebIDL dictionary.
+type PublicKeyCredentialUserEntityJSON {
+    /// IDL field id: Base64URLString
+    id: string = ""
+    /// IDL field name: DOMString
+    name: string = ""
+    /// IDL field displayName: DOMString
+    displayName: string = ""
+}
+
 /// QueryOptions - generated WebIDL dictionary.
 type QueryOptions {
     /// IDL field postscriptNames: sequence<...>
@@ -419,6 +673,217 @@ type ResponseInit {
     statusText: string = ""
     /// IDL field headers: HeadersInit
     headers: any = none
+}
+
+/// RTCAnswerOptions - generated WebIDL dictionary.
+/// inherits RTCOfferAnswerOptions
+type RTCAnswerOptions {
+}
+
+/// RTCConfiguration - generated WebIDL dictionary.
+type RTCConfiguration {
+    /// IDL field iceServers: sequence<...>
+    iceServers: []RTCIceServer = [ ]
+    /// IDL field iceTransportPolicy: RTCIceTransportPolicy
+    iceTransportPolicy: RTCIceTransportPolicy = RTCIceTransportPolicy.All
+    /// IDL field bundlePolicy: RTCBundlePolicy
+    bundlePolicy: RTCBundlePolicy = RTCBundlePolicy.Balanced
+    /// IDL field rtcpMuxPolicy: RTCRtcpMuxPolicy
+    rtcpMuxPolicy: RTCRtcpMuxPolicy = RTCRtcpMuxPolicy.Require
+    /// IDL field certificates: sequence<...>
+    certificates: []RTCCertificate = [ ]
+    /// IDL field iceCandidatePoolSize: octet
+    iceCandidatePoolSize: int = 0
+}
+
+/// RTCDataChannelInit - generated WebIDL dictionary.
+type RTCDataChannelInit {
+    /// IDL field ordered: boolean
+    ordered: bool = true
+    /// IDL field maxPacketLifeTime: unsigned short
+    maxPacketLifeTime: int = 0
+    /// IDL field maxRetransmits: unsigned short
+    maxRetransmits: int = 0
+    /// IDL field protocol: USVString
+    protocol: string = ""
+    /// IDL field negotiated: boolean
+    negotiated: bool = false
+    /// IDL field id: unsigned short
+    id: int = 0
+}
+
+/// RTCDtlsFingerprint - generated WebIDL dictionary.
+type RTCDtlsFingerprint {
+    /// IDL field algorithm: DOMString
+    algorithm: string = ""
+    /// IDL field value: DOMString
+    value: string = ""
+}
+
+/// RTCIceCandidateInit - generated WebIDL dictionary.
+type RTCIceCandidateInit {
+    /// IDL field candidate: DOMString
+    candidate: string = ""
+    /// IDL field sdpMid: DOMString
+    sdpMid: option<string> = none
+    /// IDL field sdpMLineIndex: unsigned short
+    sdpMLineIndex: option<int> = none
+    /// IDL field usernameFragment: DOMString
+    usernameFragment: option<string> = none
+}
+
+/// RTCIceGatherOptions - generated WebIDL dictionary.
+type RTCIceGatherOptions {
+    /// IDL field gatherPolicy: RTCIceTransportPolicy
+    gatherPolicy: RTCIceTransportPolicy = RTCIceTransportPolicy.All
+    /// IDL field iceServers: sequence<...>
+    iceServers: []RTCIceServer = [ ]
+}
+
+/// RTCIceParameters - generated WebIDL dictionary.
+type RTCIceParameters {
+    /// IDL field usernameFragment: DOMString
+    usernameFragment: string = ""
+    /// IDL field password: DOMString
+    password: string = ""
+}
+
+/// RTCIceServer - generated WebIDL dictionary.
+type RTCIceServer {
+    /// IDL field urls: union
+    urls: any = none
+    /// IDL field username: DOMString
+    username: string = ""
+    /// IDL field credential: DOMString
+    credential: string = ""
+}
+
+/// RTCIdentityProviderOptions - generated WebIDL dictionary.
+type RTCIdentityProviderOptions {
+    /// IDL field protocol: DOMString
+    protocol: string = "default"
+    /// IDL field usernameHint: DOMString
+    usernameHint: string = ""
+    /// IDL field peerIdentity: DOMString
+    peerIdentity: string = ""
+}
+
+/// RTCLocalSessionDescriptionInit - generated WebIDL dictionary.
+type RTCLocalSessionDescriptionInit {
+    /// IDL field type: RTCSdpType
+    type_: option<RTCSdpType> = none
+    /// IDL field sdp: DOMString
+    sdp: string = ""
+}
+
+/// RTCOfferOptions - generated WebIDL dictionary.
+type RTCOfferOptions {
+    /// IDL field offerToReceiveAudio: boolean
+    offerToReceiveAudio: bool = false
+    /// IDL field offerToReceiveVideo: boolean
+    offerToReceiveVideo: bool = false
+}
+
+/// RTCRtpCapabilities - generated WebIDL dictionary.
+type RTCRtpCapabilities {
+    /// IDL field codecs: sequence<...>
+    codecs: []RTCRtpCodec = [ ]
+    /// IDL field headerExtensions: sequence<...>
+    headerExtensions: []RTCRtpHeaderExtensionCapability = [ ]
+}
+
+/// RTCRtpCodec - generated WebIDL dictionary.
+type RTCRtpCodec {
+    /// IDL field mimeType: DOMString
+    mimeType: string = ""
+    /// IDL field clockRate: unsigned long
+    clockRate: int = 0
+    /// IDL field channels: unsigned short
+    channels: int = 0
+    /// IDL field sdpFmtpLine: DOMString
+    sdpFmtpLine: string = ""
+}
+
+/// RTCRtpContributingSource - generated WebIDL dictionary.
+type RTCRtpContributingSource {
+    /// IDL field timestamp: DOMHighResTimeStamp
+    timestamp: float = 0
+    /// IDL field source: unsigned long
+    source: int = 0
+    /// IDL field audioLevel: double
+    audioLevel: float = 0
+    /// IDL field rtpTimestamp: unsigned long
+    rtpTimestamp: int = 0
+}
+
+/// RTCRtpEncodingParameters - generated WebIDL dictionary.
+/// inherits RTCRtpCodingParameters
+type RTCRtpEncodingParameters {
+    /// IDL field active: boolean
+    active: bool = true
+    /// IDL field codec: RTCRtpCodec
+    codec: option<RTCRtpCodec> = none
+    /// IDL field maxBitrate: unsigned long
+    maxBitrate: int = 0
+    /// IDL field maxFramerate: double
+    maxFramerate: float = 0
+    /// IDL field scaleResolutionDownBy: double
+    scaleResolutionDownBy: float = 0
+}
+
+/// RTCRtpHeaderExtensionCapability - generated WebIDL dictionary.
+type RTCRtpHeaderExtensionCapability {
+    /// IDL field uri: DOMString
+    uri: string = ""
+}
+
+/// RTCRtpReceiveParameters - generated WebIDL dictionary.
+/// inherits RTCRtpParameters
+type RTCRtpReceiveParameters {
+}
+
+/// RTCRtpSendParameters - generated WebIDL dictionary.
+/// inherits RTCRtpParameters
+type RTCRtpSendParameters {
+    /// IDL field transactionId: DOMString
+    transactionId: string = ""
+    /// IDL field encodings: sequence<...>
+    encodings: []RTCRtpEncodingParameters = [ ]
+}
+
+/// RTCRtpSynchronizationSource - generated WebIDL dictionary.
+/// inherits RTCRtpContributingSource
+type RTCRtpSynchronizationSource {
+    /// IDL field timestamp: DOMHighResTimeStamp
+    timestamp: float = 0
+    /// IDL field source: unsigned long
+    source: int = 0
+    /// IDL field audioLevel: double
+    audioLevel: float = 0
+    /// IDL field rtpTimestamp: unsigned long
+    rtpTimestamp: int = 0
+}
+
+/// RTCRtpTransceiverInit - generated WebIDL dictionary.
+type RTCRtpTransceiverInit {
+    /// IDL field direction: RTCRtpTransceiverDirection
+    direction: RTCRtpTransceiverDirection = RTCRtpTransceiverDirection.Sendrecv
+    /// IDL field streams: sequence<...>
+    streams: []any = [ ]
+    /// IDL field sendEncodings: sequence<...>
+    sendEncodings: []RTCRtpEncodingParameters = [ ]
+}
+
+/// RTCSessionDescriptionInit - generated WebIDL dictionary.
+type RTCSessionDescriptionInit {
+    /// IDL field type: RTCSdpType
+    type_: option<RTCSdpType> = none
+    /// IDL field sdp: DOMString
+    sdp: string = ""
+}
+
+/// RTCSetParameterOptions - generated WebIDL dictionary.
+type RTCSetParameterOptions {
 }
 
 /// SanitizerAttributeNamespace - generated WebIDL dictionary.
@@ -600,6 +1065,20 @@ type TogglePopoverOptions {
     source: option<HTMLElement> = none
     /// IDL field force: boolean
     force: bool = false
+}
+
+/// UnknownCredentialOptions - generated WebIDL dictionary.
+type UnknownCredentialOptions {
+    /// IDL field rpId: DOMString
+    rpId: string = ""
+    /// IDL field credentialId: Base64URLString
+    credentialId: string = ""
+}
+
+/// WebGLContextAttributes - generated WebIDL dictionary.
+type WebGLContextAttributes {
+    /// IDL field xrCompatible: boolean
+    xrCompatible: bool = false
 }
 
 /// WindowPostMessageOptions - generated WebIDL dictionary.

@@ -1,0 +1,305 @@
+package browserx on frontend
+
+/// inherits AuthenticatorResponse
+/// The **`AuthenticatorAssertionResponse`** interface of the Web Authentication API contains a digital signature from the private key of a particular WebAuthn credential. The relying party's server can verify this signature to authenticate a user, for example when they sign in.
+/// Available only in secure contexts.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse)
+type AuthenticatorAssertionResponse {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute clientDataJSON: ArrayBuffer
+    func clientDataJSON(): any {
+        return __bx_AuthenticatorAssertionResponse_get_clientDataJSON(this.handle)
+    }
+
+    /// The **`authenticatorData`** property of the AuthenticatorAssertionResponse interface returns an ArrayBuffer containing information from the authenticator such as the Relying Party ID Hash (rpIdHash), a signature counter, test of user presence, user verification flags, and any extensions processed by the authenticator.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/authenticatorData)
+    func authenticatorData(): any {
+        return __bx_AuthenticatorAssertionResponse_get_authenticatorData(this.handle)
+    }
+
+    /// The **`signature`** read-only property of the AuthenticatorAssertionResponse interface is an ArrayBuffer object which is the signature of the authenticator for both AuthenticatorAssertionResponse.authenticatorData and a SHA-256 hash of the client data (AuthenticatorAssertionResponse.clientDataJSON).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/signature)
+    func signature(): any {
+        return __bx_AuthenticatorAssertionResponse_get_signature(this.handle)
+    }
+
+    /// The **`userHandle`** read-only property of the AuthenticatorAssertionResponse interface is an ArrayBuffer object providing an opaque identifier for the given user. Such an identifier can be used by the relying party's server to link the user account with its corresponding credentials and other data.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/userHandle)
+    func userHandle(): any {
+        return __bx_AuthenticatorAssertionResponse_get_userHandle(this.handle)
+    }
+}
+
+extern {
+    func __bx_AuthenticatorAssertionResponse_get_clientDataJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.clientDataJSON)"
+    }
+    func __bx_AuthenticatorAssertionResponse_get_authenticatorData(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.authenticatorData)"
+    }
+    func __bx_AuthenticatorAssertionResponse_get_signature(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.signature)"
+    }
+    func __bx_AuthenticatorAssertionResponse_get_userHandle(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.userHandle)"
+    }
+}
+
+/// inherits AuthenticatorResponse
+/// The **`AuthenticatorAttestationResponse`** interface of the Web Authentication API is the result of a WebAuthn credential registration. It contains information about the credential that the server needs to perform WebAuthn assertions, such as its credential ID and public key.
+/// Available only in secure contexts.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse)
+type AuthenticatorAttestationResponse {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute clientDataJSON: ArrayBuffer
+    func clientDataJSON(): any {
+        return __bx_AuthenticatorAttestationResponse_get_clientDataJSON(this.handle)
+    }
+
+    /// The **`attestationObject`** property of the AuthenticatorAttestationResponse interface returns an ArrayBuffer containing the new public key, as well as signature over the entire attestationObject with a private key that is stored in the authenticator when it is manufactured.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/attestationObject)
+    func attestationObject(): any {
+        return __bx_AuthenticatorAttestationResponse_get_attestationObject(this.handle)
+    }
+
+    /// The **`getTransports()`** method of the AuthenticatorAttestationResponse interface returns an array of strings describing the different transports which may be used by the authenticator.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/getTransports)
+    func getTransports(): []string {
+        return __bx_AuthenticatorAttestationResponse_getTransports(this.handle)
+    }
+
+    /// The **`getAuthenticatorData()`** method of the AuthenticatorAttestationResponse interface returns an ArrayBuffer containing the authenticator data contained within the AuthenticatorAttestationResponse.attestationObject property.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/getAuthenticatorData)
+    func getAuthenticatorData(): any {
+        return __bx_AuthenticatorAttestationResponse_getAuthenticatorData(this.handle)
+    }
+
+    /// The **`getPublicKey()`** method of the AuthenticatorAttestationResponse interface returns an ArrayBuffer containing the DER SubjectPublicKeyInfo of the new credential (see Subject Public Key Info), or null if this is not available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/getPublicKey)
+    func getPublicKey(): any {
+        return __bx_AuthenticatorAttestationResponse_getPublicKey(this.handle)
+    }
+
+    /// The **`getPublicKeyAlgorithm()`** method of the AuthenticatorAttestationResponse interface returns a number that is equal to a COSE Algorithm Identifier, representing the cryptographic algorithm used for the new credential.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/getPublicKeyAlgorithm)
+    func getPublicKeyAlgorithm(): int {
+        return __bx_AuthenticatorAttestationResponse_getPublicKeyAlgorithm(this.handle)
+    }
+}
+
+extern {
+    func __bx_AuthenticatorAttestationResponse_get_clientDataJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.clientDataJSON)"
+    }
+    func __bx_AuthenticatorAttestationResponse_get_attestationObject(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.attestationObject)"
+    }
+    func __bx_AuthenticatorAttestationResponse_getTransports(h: any): []string = {
+        frontend: "(h) => (h == null ? undefined : h.getTransports())"
+    }
+    func __bx_AuthenticatorAttestationResponse_getAuthenticatorData(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.getAuthenticatorData())"
+    }
+    func __bx_AuthenticatorAttestationResponse_getPublicKey(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.getPublicKey())"
+    }
+    func __bx_AuthenticatorAttestationResponse_getPublicKeyAlgorithm(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.getPublicKeyAlgorithm())"
+    }
+}
+
+/// The **`AuthenticatorResponse`** interface of the Web Authentication API is the base interface for interfaces that provide a cryptographic root of trust for a key pair. The child interfaces include information from the browser such as the challenge origin and either may be returned from PublicKeyCredential.response.
+/// Available only in secure contexts.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorResponse)
+type AuthenticatorResponse {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`clientDataJSON`** property of the AuthenticatorResponse interface stores a JSON string in an ArrayBuffer, representing the client data that was passed to navigator.credentials.create() or navigator.credentials.get(). This property is only accessed on one of the child objects of AuthenticatorResponse, specifically AuthenticatorAttestationResponse or AuthenticatorAssertionResponse.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorResponse/clientDataJSON)
+    func clientDataJSON(): any {
+        return __bx_AuthenticatorResponse_get_clientDataJSON(this.handle)
+    }
+}
+
+extern {
+    func __bx_AuthenticatorResponse_get_clientDataJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.clientDataJSON)"
+    }
+}
+
+/// inherits Credential
+/// The **`PublicKeyCredential`** interface provides information about a public key / private key pair, which is a credential for logging in to a service using an un-phishable and data-breach resistant asymmetric key pair instead of a password. It inherits from Credential, and is part of the Web Authentication API extension to the Credential Management API.
+/// Available only in secure contexts.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential)
+type PublicKeyCredential {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute id: USVString
+    func id(): string {
+        return __bx_PublicKeyCredential_get_id(this.handle)
+    }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_PublicKeyCredential_get_type_(this.handle)
+    }
+
+    /// The **`rawId`** read-only property of the PublicKeyCredential interface is an ArrayBuffer object containing the identifier of the credentials.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/rawId)
+    func rawId(): any {
+        return __bx_PublicKeyCredential_get_rawId(this.handle)
+    }
+
+    /// The **`response`** read-only property of the PublicKeyCredential interface is an AuthenticatorResponse object which is sent from the authenticator to the user agent for the creation/fetching of credentials. The information contained in this response will be used by the relying party's server to verify the demand is legitimate.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/response)
+    func response(): AuthenticatorResponse {
+        return new AuthenticatorResponse(__bx_PublicKeyCredential_get_response(this.handle))
+    }
+
+    /// The **`authenticatorAttachment`** read-only property of the PublicKeyCredential interface is a string that indicates the general category of authenticator used during the associated navigator.credentials.create() or navigator.credentials.get() call.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/authenticatorAttachment)
+    func authenticatorAttachment(): option<string> {
+        return __bx_PublicKeyCredential_get_authenticatorAttachment(this.handle)
+    }
+
+    /// The **`getClientExtensionResults()`** method of the PublicKeyCredential interface returns an object mapping the identifiers of extensions requested during credential creation or authentication, and their results after processing by the user agent.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/getClientExtensionResults)
+    func getClientExtensionResults(): AuthenticationExtensionsClientOutputs {
+        return __bx_PublicKeyCredential_getClientExtensionResults(this.handle)
+    }
+
+    /// The **`toJSON()`** method of the PublicKeyCredential interface returns a JSON type representation of a PublicKeyCredential.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/toJSON)
+    func toJSON(): any {
+        return __bx_PublicKeyCredential_toJSON(this.handle)
+    }
+}
+
+/// The **`isConditionalMediationAvailable()`** static method of the PublicKeyCredential interface returns a Promise which resolves to true if conditional mediation is available.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/isConditionalMediationAvailable_static)
+func PublicKeyCredentialIsConditionalMediationAvailable(): bool {
+    return __bx_PublicKeyCredential_static_isConditionalMediationAvailable()
+}
+/// The **`isUserVerifyingPlatformAuthenticatorAvailable()`** static method of the PublicKeyCredential interface returns a Promise which resolves to true if a user-verifying platform authenticator is present.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/isUserVerifyingPlatformAuthenticatorAvailable_static)
+func PublicKeyCredentialIsUserVerifyingPlatformAuthenticatorAvailable(): bool {
+    return __bx_PublicKeyCredential_static_isUserVerifyingPlatformAuthenticatorAvailable()
+}
+/// The **`getClientCapabilities()`** static method of the PublicKeyCredential interface returns a Promise that resolves with an object that can be used to check whether or not particular WebAuthn client capabilities and extensions are supported.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/getClientCapabilities_static)
+func PublicKeyCredentialGetClientCapabilities(): map<string, bool> {
+    return __bx_PublicKeyCredential_static_getClientCapabilities()
+}
+/// The **`parseCreationOptionsFromJSON()`** static method of the PublicKeyCredential interface creates a PublicKeyCredentialCreationOptions object from a JSON representation of its properties.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/parseCreationOptionsFromJSON_static)
+func PublicKeyCredentialParseCreationOptionsFromJSON(options: PublicKeyCredentialCreationOptionsJSON): PublicKeyCredentialCreationOptions {
+    return __bx_PublicKeyCredential_static_parseCreationOptionsFromJSON(options)
+}
+/// The **`parseRequestOptionsFromJSON()`** static method of the PublicKeyCredential interface converts a JSON type representation into a PublicKeyCredentialRequestOptions instance.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/parseRequestOptionsFromJSON_static)
+func PublicKeyCredentialParseRequestOptionsFromJSON(options: PublicKeyCredentialRequestOptionsJSON): PublicKeyCredentialRequestOptions {
+    return __bx_PublicKeyCredential_static_parseRequestOptionsFromJSON(options)
+}
+/// The **`signalUnknownCredential()`** static method of the PublicKeyCredential interface signals to the authenticator that a credential ID was not recognized by the relying party (RP) server.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/signalUnknownCredential_static)
+func PublicKeyCredentialSignalUnknownCredential(options: UnknownCredentialOptions) {
+    __bx_PublicKeyCredential_static_signalUnknownCredential(options)
+}
+/// The **`signalAllAcceptedCredentials()`** static method of the PublicKeyCredential interface signals to the authenticator all of the valid credential IDs that the relying party (RP) server still holds for a particular user.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/signalAllAcceptedCredentials_static)
+func PublicKeyCredentialSignalAllAcceptedCredentials(options: AllAcceptedCredentialsOptions) {
+    __bx_PublicKeyCredential_static_signalAllAcceptedCredentials(options)
+}
+/// The **`signalCurrentUserDetails()`** static method of the PublicKeyCredential interface signals to the authenticator that a particular user has updated their user name and/or display name on the relying party (RP) server.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/signalCurrentUserDetails_static)
+func PublicKeyCredentialSignalCurrentUserDetails(options: CurrentUserDetailsOptions) {
+    __bx_PublicKeyCredential_static_signalCurrentUserDetails(options)
+}
+
+extern {
+    func __bx_PublicKeyCredential_get_id(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.id)"
+    }
+    func __bx_PublicKeyCredential_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_PublicKeyCredential_get_rawId(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.rawId)"
+    }
+    func __bx_PublicKeyCredential_get_response(h: any): AuthenticatorResponse = {
+        frontend: "(h) => (h == null ? undefined : h.response)"
+    }
+    func __bx_PublicKeyCredential_get_authenticatorAttachment(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.authenticatorAttachment)"
+    }
+    func __bx_PublicKeyCredential_getClientExtensionResults(h: any): AuthenticationExtensionsClientOutputs = {
+        frontend: "(h) => (h == null ? undefined : h.getClientExtensionResults())"
+    }
+    func __bx_PublicKeyCredential_toJSON(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    async func __bx_PublicKeyCredential_static_isConditionalMediationAvailable(): bool = {
+        frontend: "() => PublicKeyCredential.isConditionalMediationAvailable()"
+    }
+    async func __bx_PublicKeyCredential_static_isUserVerifyingPlatformAuthenticatorAvailable(): bool = {
+        frontend: "() => PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()"
+    }
+    async func __bx_PublicKeyCredential_static_getClientCapabilities(): map<string, bool> = {
+        frontend: "() => PublicKeyCredential.getClientCapabilities()"
+    }
+    func __bx_PublicKeyCredential_static_parseCreationOptionsFromJSON(options: PublicKeyCredentialCreationOptionsJSON): PublicKeyCredentialCreationOptions = {
+        frontend: "(options) => PublicKeyCredential.parseCreationOptionsFromJSON(options)"
+    }
+    func __bx_PublicKeyCredential_static_parseRequestOptionsFromJSON(options: PublicKeyCredentialRequestOptionsJSON): PublicKeyCredentialRequestOptions = {
+        frontend: "(options) => PublicKeyCredential.parseRequestOptionsFromJSON(options)"
+    }
+    async func __bx_PublicKeyCredential_static_signalUnknownCredential(options: UnknownCredentialOptions) = {
+        frontend: "(options) => { PublicKeyCredential.signalUnknownCredential(options); }"
+    }
+    async func __bx_PublicKeyCredential_static_signalAllAcceptedCredentials(options: AllAcceptedCredentialsOptions) = {
+        frontend: "(options) => { PublicKeyCredential.signalAllAcceptedCredentials(options); }"
+    }
+    async func __bx_PublicKeyCredential_static_signalCurrentUserDetails(options: CurrentUserDetailsOptions) = {
+        frontend: "(options) => { PublicKeyCredential.signalCurrentUserDetails(options); }"
+    }
+}

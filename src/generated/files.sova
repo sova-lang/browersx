@@ -1,38 +1,52 @@
 package browserx on frontend
 
-/// Blob - generated WebIDL binding. From FileAPI spec.
+/// The **`Blob`** interface represents a blob, which is a file-like object of immutable, raw data; they can be read as text or binary data, or converted into a ReadableStream so its methods can be used for processing the data.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob)
 type Blob {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute size: unsigned long long
+    /// The **`size`** read-only property of the Blob interface returns the size of the Blob or File in bytes.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/size)
     func size(): int {
         return __bx_Blob_get_size(this.handle)
     }
 
-    /// IDL attribute type: DOMString
+    /// The **`type`** read-only property of the Blob interface returns the MIME type of the file.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/type)
     func type_(): string {
         return __bx_Blob_get_type_(this.handle)
     }
 
-    /// IDL operation slice
+    /// The **`slice()`** method of the Blob interface creates and returns a new Blob object which contains data from a subset of the blob on which it's called.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/slice)
     func slice(start: int, end: int, contentType: string): Blob {
         return new Blob(__bx_Blob_slice(this.handle, start, end, contentType))
     }
 
-    /// IDL operation stream
+    /// The **`stream()`** method of the Blob interface returns a ReadableStream which upon reading returns the data contained within the Blob.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/stream)
     func stream(): any {
         return __bx_Blob_stream(this.handle)
     }
 
-    /// IDL operation text
+    /// The **`text()`** method of the Blob interface returns a Promise that resolves with a string containing the contents of the blob, interpreted as UTF-8.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/text)
     func text(): string {
         return __bx_Blob_text(this.handle)
     }
 
-    /// IDL operation arrayBuffer
+    /// The **`arrayBuffer()`** method of the Blob interface returns a Promise that resolves with the contents of the blob as binary data contained in an ArrayBuffer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/arrayBuffer)
     func arrayBuffer(): any {
         return __bx_Blob_arrayBuffer(this.handle)
     }
@@ -42,13 +56,19 @@ type Blob {
         return __bx_Blob_textStream(this.handle)
     }
 
-    /// IDL operation bytes
+    /// The **`bytes()`** method of the Blob interface returns a Promise that resolves with a Uint8Array containing the contents of the blob as an array of bytes.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/bytes)
     func bytes(): any {
         return __bx_Blob_bytes(this.handle)
     }
 }
 
-/// Blob factory - WebIDL constructor binding.
+/// Constructor for Blob.
+/// 
+/// The **`Blob`** interface represents a blob, which is a file-like object of immutable, raw data; they can be read as text or binary data, or converted into a ReadableStream so its methods can be used for processing the data.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob)
 func newBlob(blobParts: []any, options: any): Blob {
     return new Blob(__bx_Blob_construct(blobParts, options))
 }
@@ -84,7 +104,9 @@ extern {
 }
 
 /// inherits Blob
-/// File - generated WebIDL binding. From FileAPI spec.
+/// The **`File`** interface provides information about files and allows JavaScript in a web page to access their content.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/File)
 type File {
     handle: any = none
     private _iterCursor: int = 0
@@ -131,23 +153,33 @@ type File {
         return __bx_File_bytes(this.handle)
     }
 
-    /// IDL attribute name: DOMString
+    /// The **`name`** read-only property of the File interface returns the name of the file represented by a File object. For security reasons, the path is excluded from this property.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/File/name)
     func name(): string {
         return __bx_File_get_name(this.handle)
     }
 
-    /// IDL attribute lastModified: long long
+    /// The **`lastModified`** read-only property of the File interface provides the last modified date of the file as the number of milliseconds since the Unix epoch (January 1, 1970 at midnight). Files without a known last modified date return the current date.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/File/lastModified)
     func lastModified(): int {
         return __bx_File_get_lastModified(this.handle)
     }
 
-    /// IDL attribute webkitRelativePath: USVString
+    /// The **`webkitRelativePath`** read-only property of the File interface contains a string which specifies the file's path relative to the directory selected by the user in an <input> element with its webkitdirectory attribute set.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/File/webkitRelativePath)
     func webkitRelativePath(): string {
         return __bx_File_get_webkitRelativePath(this.handle)
     }
 }
 
-/// File factory - WebIDL constructor binding.
+/// Constructor for File.
+/// 
+/// The **`File`** interface provides information about files and allows JavaScript in a web page to access their content.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/File)
 func newFile(fileBits: []any, fileName: string, options: any): File {
     return new File(__bx_File_construct(fileBits, fileName, options))
 }
@@ -191,19 +223,25 @@ extern {
     }
 }
 
-/// FileList - generated WebIDL binding. From FileAPI spec.
+/// The **`FileList`** interface represents an object of this type returned by the files property of the HTML <input> element; this lets you access the list of files selected with the <input type="file"> element. It's also used for a list of files dropped into web content when using the drag and drop API; see the DataTransfer object for details on this usage.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileList)
 type FileList {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL operation item
+    /// The **`item()`** method of the FileList interface returns a File object representing the file at the specified index in the file list.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileList/item)
     func item(index: int): option<File> {
         return new File(__bx_FileList_item(this.handle, index))
     }
 
-    /// IDL attribute length: unsigned long
+    /// The **`length`** read-only property of the FileList interface returns the number of files in the FileList.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileList/length)
     func length(): int {
         return __bx_FileList_get_length(this.handle)
     }
@@ -231,7 +269,9 @@ extern {
 }
 
 /// inherits EventTarget
-/// FileReader - generated WebIDL binding. From FileAPI spec.
+/// The **`FileReader`** interface lets web applications asynchronously read the contents of files (or raw data buffers) stored on the user's computer, using File or Blob objects to specify the file or data to read.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader)
 type FileReader {
     handle: any = none
     private _iterCursor: int = 0
@@ -258,47 +298,64 @@ type FileReader {
         return __bx_FileReader_when_(this.handle, type_, options)
     }
 
-    /// IDL operation readAsArrayBuffer
+    /// The **`readAsArrayBuffer()`** method of the FileReader interface is used to start reading the contents of a specified Blob or File. When the read operation is finished, the readyState property becomes DONE, and the loadend event is triggered. At that time, the result property contains an ArrayBuffer representing the file's data.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/readAsArrayBuffer)
     func readAsArrayBuffer(blob: Blob) {
         __bx_FileReader_readAsArrayBuffer(this.handle, blob)
     }
 
-    /// IDL operation readAsBinaryString
+    /// The **`readAsBinaryString()`** method of the FileReader interface is used to start reading the contents of the specified Blob or File. When the read operation is finished, the readyState property becomes DONE, and the loadend event is triggered. At that time, the result property contains the raw binary data from the file.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/readAsBinaryString)
     func readAsBinaryString(blob: Blob) {
         __bx_FileReader_readAsBinaryString(this.handle, blob)
     }
 
-    /// IDL operation readAsText
+    /// The **`readAsText()`** method of the FileReader interface is used to read the contents of the specified Blob or File. When the read operation is complete, the readyState property is changed to DONE, the loadend event is triggered, and the result property contains the contents of the file as a text string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/readAsText)
     func readAsText(blob: Blob, encoding: string) {
         __bx_FileReader_readAsText(this.handle, blob, encoding)
     }
 
-    /// IDL operation readAsDataURL
+    /// The **`readAsDataURL()`** method of the FileReader interface is used to read the contents of the specified Blob or File. When the read operation is finished, the readyState property becomes DONE, and the loadend event is triggered. At that time, the result attribute contains the data as a data: URL representing the file's data as a base64 encoded string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/readAsDataURL)
     func readAsDataURL(blob: Blob) {
         __bx_FileReader_readAsDataURL(this.handle, blob)
     }
 
-    /// IDL operation abort
+    /// The **`abort()`** method of the FileReader interface aborts the read operation. Upon return, the readyState will be DONE.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/abort)
     func abort() {
         __bx_FileReader_abort(this.handle)
     }
 
-    /// IDL attribute readyState: unsigned short
+    /// The **`readyState`** read-only property of the FileReader interface provides the current state of the reading operation. This will be one of the states: EMPTY, LOADING, or DONE.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/readyState)
     func readyState(): int {
         return __bx_FileReader_get_readyState(this.handle)
     }
 
-    /// IDL attribute result: [object Object],[object Object]
+    /// The **`result`** read-only property of the FileReader interface returns the file's contents. This property is only valid after the read operation is complete, and the format of the data depends on which of the methods was used to initiate the read operation.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/result)
     func result(): any {
         return __bx_FileReader_get_result(this.handle)
     }
 
-    /// IDL attribute error: DOMException
+    /// The **`error`** read-only property of the FileReader interface returns the error that occurred while reading the file.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/error)
     func error(): option<DOMException> {
         return new DOMException(__bx_FileReader_get_error(this.handle))
     }
 
-    /// IDL attribute onloadstart: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/loadstart_event)
     func onloadstart(): option<func(event: Event): any> {
         return __bx_FileReader_get_onloadstart(this.handle)
     }
@@ -307,7 +364,7 @@ type FileReader {
         __bx_FileReader_set_onloadstart(this.handle, v)
     }
 
-    /// IDL attribute onprogress: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/progress_event)
     func onprogress(): option<func(event: Event): any> {
         return __bx_FileReader_get_onprogress(this.handle)
     }
@@ -316,7 +373,7 @@ type FileReader {
         __bx_FileReader_set_onprogress(this.handle, v)
     }
 
-    /// IDL attribute onload: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/load_event)
     func onload(): option<func(event: Event): any> {
         return __bx_FileReader_get_onload(this.handle)
     }
@@ -325,7 +382,7 @@ type FileReader {
         __bx_FileReader_set_onload(this.handle, v)
     }
 
-    /// IDL attribute onabort: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/abort_event)
     func onabort(): option<func(event: Event): any> {
         return __bx_FileReader_get_onabort(this.handle)
     }
@@ -334,7 +391,7 @@ type FileReader {
         __bx_FileReader_set_onabort(this.handle, v)
     }
 
-    /// IDL attribute onerror: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/error_event)
     func onerror(): option<func(event: ErrorEvent): any> {
         return __bx_FileReader_get_onerror(this.handle)
     }
@@ -343,7 +400,7 @@ type FileReader {
         __bx_FileReader_set_onerror(this.handle, v)
     }
 
-    /// IDL attribute onloadend: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/loadend_event)
     func onloadend(): option<func(event: Event): any> {
         return __bx_FileReader_get_onloadend(this.handle)
     }
@@ -360,7 +417,11 @@ const FileReader_LOADING: int = 1
 /// FileReader.DONE - WebIDL const
 const FileReader_DONE: int = 2
 
-/// FileReader factory - WebIDL constructor binding.
+/// Constructor for FileReader.
+/// 
+/// The **`FileReader`** interface lets web applications asynchronously read the contents of files (or raw data buffers) stored on the user's computer, using File or Blob objects to specify the file or data to read.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader)
 func newFileReader(): FileReader {
     return new FileReader(__bx_FileReader_construct())
 }

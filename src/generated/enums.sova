@@ -58,6 +58,24 @@ func AutoplayPolicyMediaTypeFromString(s: string): option<AutoplayPolicyMediaTyp
     return none
 }
 
+/// BinaryType - generated WebIDL enum.
+enum BinaryType(value: string) {
+    Blob("blob"),
+    Arraybuffer("arraybuffer")
+}
+
+/// BinaryTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func BinaryTypeFromString(s: string): option<BinaryType> {
+    if s == "blob" {
+        return BinaryType.Blob
+    }
+    if s == "arraybuffer" {
+        return BinaryType.Arraybuffer
+    }
+    return none
+}
+
 /// CanPlayTypeResult - generated WebIDL enum.
 enum CanPlayTypeResult(value: string) {
     Empty(""),
@@ -240,6 +258,94 @@ func HandwritingRecognitionTypeFromString(s: string): option<HandwritingRecognit
     return none
 }
 
+/// IDBCursorDirection - generated WebIDL enum.
+enum IDBCursorDirection(value: string) {
+    Next("next"),
+    Nextunique("nextunique"),
+    Prev("prev"),
+    Prevunique("prevunique")
+}
+
+/// IDBCursorDirectionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func IDBCursorDirectionFromString(s: string): option<IDBCursorDirection> {
+    if s == "next" {
+        return IDBCursorDirection.Next
+    }
+    if s == "nextunique" {
+        return IDBCursorDirection.Nextunique
+    }
+    if s == "prev" {
+        return IDBCursorDirection.Prev
+    }
+    if s == "prevunique" {
+        return IDBCursorDirection.Prevunique
+    }
+    return none
+}
+
+/// IDBRequestReadyState - generated WebIDL enum.
+enum IDBRequestReadyState(value: string) {
+    Pending("pending"),
+    Done("done")
+}
+
+/// IDBRequestReadyStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func IDBRequestReadyStateFromString(s: string): option<IDBRequestReadyState> {
+    if s == "pending" {
+        return IDBRequestReadyState.Pending
+    }
+    if s == "done" {
+        return IDBRequestReadyState.Done
+    }
+    return none
+}
+
+/// IDBTransactionDurability - generated WebIDL enum.
+enum IDBTransactionDurability(value: string) {
+    Default("default"),
+    Strict("strict"),
+    Relaxed("relaxed")
+}
+
+/// IDBTransactionDurabilityFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func IDBTransactionDurabilityFromString(s: string): option<IDBTransactionDurability> {
+    if s == "default" {
+        return IDBTransactionDurability.Default
+    }
+    if s == "strict" {
+        return IDBTransactionDurability.Strict
+    }
+    if s == "relaxed" {
+        return IDBTransactionDurability.Relaxed
+    }
+    return none
+}
+
+/// IDBTransactionMode - generated WebIDL enum.
+enum IDBTransactionMode(value: string) {
+    Readonly("readonly"),
+    Readwrite("readwrite"),
+    Versionchange("versionchange")
+}
+
+/// IDBTransactionModeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func IDBTransactionModeFromString(s: string): option<IDBTransactionMode> {
+    if s == "readonly" {
+        return IDBTransactionMode.Readonly
+    }
+    if s == "readwrite" {
+        return IDBTransactionMode.Readwrite
+    }
+    if s == "versionchange" {
+        return IDBTransactionMode.Versionchange
+    }
+    return none
+}
+
 /// ImageOrientation - generated WebIDL enum.
 enum ImageOrientation(value: string) {
     FromImage("from-image"),
@@ -302,6 +408,106 @@ func MediaKeysRequirementFromString(s: string): option<MediaKeysRequirement> {
     return none
 }
 
+/// MediaSessionAction - generated WebIDL enum.
+enum MediaSessionAction(value: string) {
+    Play("play"),
+    Pause("pause"),
+    Seekbackward("seekbackward"),
+    Seekforward("seekforward"),
+    Previoustrack("previoustrack"),
+    Nexttrack("nexttrack"),
+    Skipad("skipad"),
+    Stop("stop"),
+    Seekto("seekto"),
+    Togglemicrophone("togglemicrophone"),
+    Togglecamera("togglecamera"),
+    Togglescreenshare("togglescreenshare"),
+    Hangup("hangup"),
+    Previousslide("previousslide"),
+    Nextslide("nextslide"),
+    Enterpictureinpicture("enterpictureinpicture"),
+    Voiceactivity("voiceactivity")
+}
+
+/// MediaSessionActionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func MediaSessionActionFromString(s: string): option<MediaSessionAction> {
+    if s == "play" {
+        return MediaSessionAction.Play
+    }
+    if s == "pause" {
+        return MediaSessionAction.Pause
+    }
+    if s == "seekbackward" {
+        return MediaSessionAction.Seekbackward
+    }
+    if s == "seekforward" {
+        return MediaSessionAction.Seekforward
+    }
+    if s == "previoustrack" {
+        return MediaSessionAction.Previoustrack
+    }
+    if s == "nexttrack" {
+        return MediaSessionAction.Nexttrack
+    }
+    if s == "skipad" {
+        return MediaSessionAction.Skipad
+    }
+    if s == "stop" {
+        return MediaSessionAction.Stop
+    }
+    if s == "seekto" {
+        return MediaSessionAction.Seekto
+    }
+    if s == "togglemicrophone" {
+        return MediaSessionAction.Togglemicrophone
+    }
+    if s == "togglecamera" {
+        return MediaSessionAction.Togglecamera
+    }
+    if s == "togglescreenshare" {
+        return MediaSessionAction.Togglescreenshare
+    }
+    if s == "hangup" {
+        return MediaSessionAction.Hangup
+    }
+    if s == "previousslide" {
+        return MediaSessionAction.Previousslide
+    }
+    if s == "nextslide" {
+        return MediaSessionAction.Nextslide
+    }
+    if s == "enterpictureinpicture" {
+        return MediaSessionAction.Enterpictureinpicture
+    }
+    if s == "voiceactivity" {
+        return MediaSessionAction.Voiceactivity
+    }
+    return none
+}
+
+/// MediaSessionPlaybackState - generated WebIDL enum.
+enum MediaSessionPlaybackState(value: string) {
+    None("none"),
+    Paused("paused"),
+    Playing("playing")
+}
+
+/// MediaSessionPlaybackStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func MediaSessionPlaybackStateFromString(s: string): option<MediaSessionPlaybackState> {
+    if s == "none" {
+        return MediaSessionPlaybackState.None
+    }
+    if s == "paused" {
+        return MediaSessionPlaybackState.Paused
+    }
+    if s == "playing" {
+        return MediaSessionPlaybackState.Playing
+    }
+    return none
+}
+
 /// OperationType - generated WebIDL enum.
 enum OperationType(value: string) {
     TokenRequest("token-request"),
@@ -320,6 +526,32 @@ func OperationTypeFromString(s: string): option<OperationType> {
     }
     if s == "token-redemption" {
         return OperationType.TokenRedemption
+    }
+    return none
+}
+
+/// PredefinedColorSpace - generated WebIDL enum.
+enum PredefinedColorSpace(value: string) {
+    Srgb("srgb"),
+    SrgbLinear("srgb-linear"),
+    DisplayP3("display-p3"),
+    DisplayP3Linear("display-p3-linear")
+}
+
+/// PredefinedColorSpaceFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func PredefinedColorSpaceFromString(s: string): option<PredefinedColorSpace> {
+    if s == "srgb" {
+        return PredefinedColorSpace.Srgb
+    }
+    if s == "srgb-linear" {
+        return PredefinedColorSpace.SrgbLinear
+    }
+    if s == "display-p3" {
+        return PredefinedColorSpace.DisplayP3
+    }
+    if s == "display-p3-linear" {
+        return PredefinedColorSpace.DisplayP3Linear
     }
     return none
 }
@@ -682,6 +914,574 @@ func ResponseTypeFromString(s: string): option<ResponseType> {
     }
     if s == "opaqueredirect" {
         return ResponseType.Opaqueredirect
+    }
+    return none
+}
+
+/// RTCBundlePolicy - generated WebIDL enum.
+enum RTCBundlePolicy(value: string) {
+    Balanced("balanced"),
+    MaxCompat("max-compat"),
+    MaxBundle("max-bundle")
+}
+
+/// RTCBundlePolicyFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCBundlePolicyFromString(s: string): option<RTCBundlePolicy> {
+    if s == "balanced" {
+        return RTCBundlePolicy.Balanced
+    }
+    if s == "max-compat" {
+        return RTCBundlePolicy.MaxCompat
+    }
+    if s == "max-bundle" {
+        return RTCBundlePolicy.MaxBundle
+    }
+    return none
+}
+
+/// RTCDataChannelState - generated WebIDL enum.
+enum RTCDataChannelState(value: string) {
+    Connecting("connecting"),
+    Open("open"),
+    Closing("closing"),
+    Closed("closed")
+}
+
+/// RTCDataChannelStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCDataChannelStateFromString(s: string): option<RTCDataChannelState> {
+    if s == "connecting" {
+        return RTCDataChannelState.Connecting
+    }
+    if s == "open" {
+        return RTCDataChannelState.Open
+    }
+    if s == "closing" {
+        return RTCDataChannelState.Closing
+    }
+    if s == "closed" {
+        return RTCDataChannelState.Closed
+    }
+    return none
+}
+
+/// RTCDtlsTransportState - generated WebIDL enum.
+enum RTCDtlsTransportState(value: string) {
+    New("new"),
+    Connecting("connecting"),
+    Connected("connected"),
+    Closed("closed"),
+    Failed("failed")
+}
+
+/// RTCDtlsTransportStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCDtlsTransportStateFromString(s: string): option<RTCDtlsTransportState> {
+    if s == "new" {
+        return RTCDtlsTransportState.New
+    }
+    if s == "connecting" {
+        return RTCDtlsTransportState.Connecting
+    }
+    if s == "connected" {
+        return RTCDtlsTransportState.Connected
+    }
+    if s == "closed" {
+        return RTCDtlsTransportState.Closed
+    }
+    if s == "failed" {
+        return RTCDtlsTransportState.Failed
+    }
+    return none
+}
+
+/// RTCErrorDetailType - generated WebIDL enum.
+enum RTCErrorDetailType(value: string) {
+    DataChannelFailure("data-channel-failure"),
+    DtlsFailure("dtls-failure"),
+    FingerprintFailure("fingerprint-failure"),
+    SctpFailure("sctp-failure"),
+    SdpSyntaxError("sdp-syntax-error"),
+    HardwareEncoderNotAvailable("hardware-encoder-not-available"),
+    HardwareEncoderError("hardware-encoder-error")
+}
+
+/// RTCErrorDetailTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCErrorDetailTypeFromString(s: string): option<RTCErrorDetailType> {
+    if s == "data-channel-failure" {
+        return RTCErrorDetailType.DataChannelFailure
+    }
+    if s == "dtls-failure" {
+        return RTCErrorDetailType.DtlsFailure
+    }
+    if s == "fingerprint-failure" {
+        return RTCErrorDetailType.FingerprintFailure
+    }
+    if s == "sctp-failure" {
+        return RTCErrorDetailType.SctpFailure
+    }
+    if s == "sdp-syntax-error" {
+        return RTCErrorDetailType.SdpSyntaxError
+    }
+    if s == "hardware-encoder-not-available" {
+        return RTCErrorDetailType.HardwareEncoderNotAvailable
+    }
+    if s == "hardware-encoder-error" {
+        return RTCErrorDetailType.HardwareEncoderError
+    }
+    return none
+}
+
+/// RTCIceCandidateType - generated WebIDL enum.
+enum RTCIceCandidateType(value: string) {
+    Host("host"),
+    Srflx("srflx"),
+    Prflx("prflx"),
+    Relay("relay")
+}
+
+/// RTCIceCandidateTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceCandidateTypeFromString(s: string): option<RTCIceCandidateType> {
+    if s == "host" {
+        return RTCIceCandidateType.Host
+    }
+    if s == "srflx" {
+        return RTCIceCandidateType.Srflx
+    }
+    if s == "prflx" {
+        return RTCIceCandidateType.Prflx
+    }
+    if s == "relay" {
+        return RTCIceCandidateType.Relay
+    }
+    return none
+}
+
+/// RTCIceComponent - generated WebIDL enum.
+enum RTCIceComponent(value: string) {
+    Rtp("rtp"),
+    Rtcp("rtcp")
+}
+
+/// RTCIceComponentFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceComponentFromString(s: string): option<RTCIceComponent> {
+    if s == "rtp" {
+        return RTCIceComponent.Rtp
+    }
+    if s == "rtcp" {
+        return RTCIceComponent.Rtcp
+    }
+    return none
+}
+
+/// RTCIceConnectionState - generated WebIDL enum.
+enum RTCIceConnectionState(value: string) {
+    Closed("closed"),
+    Failed("failed"),
+    Disconnected("disconnected"),
+    New("new"),
+    Checking("checking"),
+    Completed("completed"),
+    Connected("connected")
+}
+
+/// RTCIceConnectionStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceConnectionStateFromString(s: string): option<RTCIceConnectionState> {
+    if s == "closed" {
+        return RTCIceConnectionState.Closed
+    }
+    if s == "failed" {
+        return RTCIceConnectionState.Failed
+    }
+    if s == "disconnected" {
+        return RTCIceConnectionState.Disconnected
+    }
+    if s == "new" {
+        return RTCIceConnectionState.New
+    }
+    if s == "checking" {
+        return RTCIceConnectionState.Checking
+    }
+    if s == "completed" {
+        return RTCIceConnectionState.Completed
+    }
+    if s == "connected" {
+        return RTCIceConnectionState.Connected
+    }
+    return none
+}
+
+/// RTCIceGathererState - generated WebIDL enum.
+enum RTCIceGathererState(value: string) {
+    New("new"),
+    Gathering("gathering"),
+    Complete("complete")
+}
+
+/// RTCIceGathererStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceGathererStateFromString(s: string): option<RTCIceGathererState> {
+    if s == "new" {
+        return RTCIceGathererState.New
+    }
+    if s == "gathering" {
+        return RTCIceGathererState.Gathering
+    }
+    if s == "complete" {
+        return RTCIceGathererState.Complete
+    }
+    return none
+}
+
+/// RTCIceGatheringState - generated WebIDL enum.
+enum RTCIceGatheringState(value: string) {
+    New("new"),
+    Gathering("gathering"),
+    Complete("complete")
+}
+
+/// RTCIceGatheringStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceGatheringStateFromString(s: string): option<RTCIceGatheringState> {
+    if s == "new" {
+        return RTCIceGatheringState.New
+    }
+    if s == "gathering" {
+        return RTCIceGatheringState.Gathering
+    }
+    if s == "complete" {
+        return RTCIceGatheringState.Complete
+    }
+    return none
+}
+
+/// RTCIceProtocol - generated WebIDL enum.
+enum RTCIceProtocol(value: string) {
+    Udp("udp"),
+    Tcp("tcp")
+}
+
+/// RTCIceProtocolFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceProtocolFromString(s: string): option<RTCIceProtocol> {
+    if s == "udp" {
+        return RTCIceProtocol.Udp
+    }
+    if s == "tcp" {
+        return RTCIceProtocol.Tcp
+    }
+    return none
+}
+
+/// RTCIceRole - generated WebIDL enum.
+enum RTCIceRole(value: string) {
+    Unknown("unknown"),
+    Controlling("controlling"),
+    Controlled("controlled")
+}
+
+/// RTCIceRoleFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceRoleFromString(s: string): option<RTCIceRole> {
+    if s == "unknown" {
+        return RTCIceRole.Unknown
+    }
+    if s == "controlling" {
+        return RTCIceRole.Controlling
+    }
+    if s == "controlled" {
+        return RTCIceRole.Controlled
+    }
+    return none
+}
+
+/// RTCIceServerTransportProtocol - generated WebIDL enum.
+enum RTCIceServerTransportProtocol(value: string) {
+    Udp("udp"),
+    Tcp("tcp"),
+    Tls("tls")
+}
+
+/// RTCIceServerTransportProtocolFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceServerTransportProtocolFromString(s: string): option<RTCIceServerTransportProtocol> {
+    if s == "udp" {
+        return RTCIceServerTransportProtocol.Udp
+    }
+    if s == "tcp" {
+        return RTCIceServerTransportProtocol.Tcp
+    }
+    if s == "tls" {
+        return RTCIceServerTransportProtocol.Tls
+    }
+    return none
+}
+
+/// RTCIceTcpCandidateType - generated WebIDL enum.
+enum RTCIceTcpCandidateType(value: string) {
+    Active("active"),
+    Passive("passive"),
+    So("so")
+}
+
+/// RTCIceTcpCandidateTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceTcpCandidateTypeFromString(s: string): option<RTCIceTcpCandidateType> {
+    if s == "active" {
+        return RTCIceTcpCandidateType.Active
+    }
+    if s == "passive" {
+        return RTCIceTcpCandidateType.Passive
+    }
+    if s == "so" {
+        return RTCIceTcpCandidateType.So
+    }
+    return none
+}
+
+/// RTCIceTransportPolicy - generated WebIDL enum.
+enum RTCIceTransportPolicy(value: string) {
+    Relay("relay"),
+    All("all")
+}
+
+/// RTCIceTransportPolicyFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceTransportPolicyFromString(s: string): option<RTCIceTransportPolicy> {
+    if s == "relay" {
+        return RTCIceTransportPolicy.Relay
+    }
+    if s == "all" {
+        return RTCIceTransportPolicy.All
+    }
+    return none
+}
+
+/// RTCIceTransportState - generated WebIDL enum.
+enum RTCIceTransportState(value: string) {
+    Closed("closed"),
+    Failed("failed"),
+    Disconnected("disconnected"),
+    New("new"),
+    Checking("checking"),
+    Completed("completed"),
+    Connected("connected")
+}
+
+/// RTCIceTransportStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCIceTransportStateFromString(s: string): option<RTCIceTransportState> {
+    if s == "closed" {
+        return RTCIceTransportState.Closed
+    }
+    if s == "failed" {
+        return RTCIceTransportState.Failed
+    }
+    if s == "disconnected" {
+        return RTCIceTransportState.Disconnected
+    }
+    if s == "new" {
+        return RTCIceTransportState.New
+    }
+    if s == "checking" {
+        return RTCIceTransportState.Checking
+    }
+    if s == "completed" {
+        return RTCIceTransportState.Completed
+    }
+    if s == "connected" {
+        return RTCIceTransportState.Connected
+    }
+    return none
+}
+
+/// RTCPeerConnectionState - generated WebIDL enum.
+enum RTCPeerConnectionState(value: string) {
+    Closed("closed"),
+    Failed("failed"),
+    Disconnected("disconnected"),
+    New("new"),
+    Connecting("connecting"),
+    Connected("connected")
+}
+
+/// RTCPeerConnectionStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCPeerConnectionStateFromString(s: string): option<RTCPeerConnectionState> {
+    if s == "closed" {
+        return RTCPeerConnectionState.Closed
+    }
+    if s == "failed" {
+        return RTCPeerConnectionState.Failed
+    }
+    if s == "disconnected" {
+        return RTCPeerConnectionState.Disconnected
+    }
+    if s == "new" {
+        return RTCPeerConnectionState.New
+    }
+    if s == "connecting" {
+        return RTCPeerConnectionState.Connecting
+    }
+    if s == "connected" {
+        return RTCPeerConnectionState.Connected
+    }
+    return none
+}
+
+/// RTCPriorityType - generated WebIDL enum.
+enum RTCPriorityType(value: string) {
+    VeryLow("very-low"),
+    Low("low"),
+    Medium("medium"),
+    High("high")
+}
+
+/// RTCPriorityTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCPriorityTypeFromString(s: string): option<RTCPriorityType> {
+    if s == "very-low" {
+        return RTCPriorityType.VeryLow
+    }
+    if s == "low" {
+        return RTCPriorityType.Low
+    }
+    if s == "medium" {
+        return RTCPriorityType.Medium
+    }
+    if s == "high" {
+        return RTCPriorityType.High
+    }
+    return none
+}
+
+/// RTCRtcpMuxPolicy - generated WebIDL enum.
+enum RTCRtcpMuxPolicy(value: string) {
+    Require("require")
+}
+
+/// RTCRtcpMuxPolicyFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCRtcpMuxPolicyFromString(s: string): option<RTCRtcpMuxPolicy> {
+    if s == "require" {
+        return RTCRtcpMuxPolicy.Require
+    }
+    return none
+}
+
+/// RTCRtpTransceiverDirection - generated WebIDL enum.
+enum RTCRtpTransceiverDirection(value: string) {
+    Sendrecv("sendrecv"),
+    Sendonly("sendonly"),
+    Recvonly("recvonly"),
+    Inactive("inactive"),
+    Stopped("stopped")
+}
+
+/// RTCRtpTransceiverDirectionFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCRtpTransceiverDirectionFromString(s: string): option<RTCRtpTransceiverDirection> {
+    if s == "sendrecv" {
+        return RTCRtpTransceiverDirection.Sendrecv
+    }
+    if s == "sendonly" {
+        return RTCRtpTransceiverDirection.Sendonly
+    }
+    if s == "recvonly" {
+        return RTCRtpTransceiverDirection.Recvonly
+    }
+    if s == "inactive" {
+        return RTCRtpTransceiverDirection.Inactive
+    }
+    if s == "stopped" {
+        return RTCRtpTransceiverDirection.Stopped
+    }
+    return none
+}
+
+/// RTCSctpTransportState - generated WebIDL enum.
+enum RTCSctpTransportState(value: string) {
+    Connecting("connecting"),
+    Connected("connected"),
+    Closed("closed")
+}
+
+/// RTCSctpTransportStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCSctpTransportStateFromString(s: string): option<RTCSctpTransportState> {
+    if s == "connecting" {
+        return RTCSctpTransportState.Connecting
+    }
+    if s == "connected" {
+        return RTCSctpTransportState.Connected
+    }
+    if s == "closed" {
+        return RTCSctpTransportState.Closed
+    }
+    return none
+}
+
+/// RTCSdpType - generated WebIDL enum.
+enum RTCSdpType(value: string) {
+    Offer("offer"),
+    Pranswer("pranswer"),
+    Answer("answer"),
+    Rollback("rollback")
+}
+
+/// RTCSdpTypeFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCSdpTypeFromString(s: string): option<RTCSdpType> {
+    if s == "offer" {
+        return RTCSdpType.Offer
+    }
+    if s == "pranswer" {
+        return RTCSdpType.Pranswer
+    }
+    if s == "answer" {
+        return RTCSdpType.Answer
+    }
+    if s == "rollback" {
+        return RTCSdpType.Rollback
+    }
+    return none
+}
+
+/// RTCSignalingState - generated WebIDL enum.
+enum RTCSignalingState(value: string) {
+    Stable("stable"),
+    HaveLocalOffer("have-local-offer"),
+    HaveRemoteOffer("have-remote-offer"),
+    HaveLocalPranswer("have-local-pranswer"),
+    HaveRemotePranswer("have-remote-pranswer"),
+    Closed("closed")
+}
+
+/// RTCSignalingStateFromString parses a raw WebIDL enum string into the Sova enum. Returns
+/// none when the input doesn't match any case.
+func RTCSignalingStateFromString(s: string): option<RTCSignalingState> {
+    if s == "stable" {
+        return RTCSignalingState.Stable
+    }
+    if s == "have-local-offer" {
+        return RTCSignalingState.HaveLocalOffer
+    }
+    if s == "have-remote-offer" {
+        return RTCSignalingState.HaveRemoteOffer
+    }
+    if s == "have-local-pranswer" {
+        return RTCSignalingState.HaveLocalPranswer
+    }
+    if s == "have-remote-pranswer" {
+        return RTCSignalingState.HaveRemotePranswer
+    }
+    if s == "closed" {
+        return RTCSignalingState.Closed
     }
     return none
 }

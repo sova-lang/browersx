@@ -1,13 +1,17 @@
 package browserx on frontend
 
-/// CSSRule - generated WebIDL binding. From cssom spec.
+/// The **`CSSRule`** interface represents a single CSS rule. There are several types of rules which inherit properties from CSSRule.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule)
 type CSSRule {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute cssText: CSSOMString
+    /// The **`cssText`** property of the CSSRule interface returns the actual text of a CSSStyleSheet style-rule.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule/cssText)
     func cssText(): string {
         return __bx_CSSRule_get_cssText(this.handle)
     }
@@ -16,17 +20,24 @@ type CSSRule {
         __bx_CSSRule_set_cssText(this.handle, v)
     }
 
-    /// IDL attribute parentRule: CSSRule
+    /// The **`parentRule`** property of the CSSRule interface returns the containing rule of the current rule if this exists, or otherwise returns null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule/parentRule)
     func parentRule(): option<CSSRule> {
         return new CSSRule(__bx_CSSRule_get_parentRule(this.handle))
     }
 
-    /// IDL attribute parentStyleSheet: CSSStyleSheet
+    /// The **`parentStyleSheet`** property of the CSSRule interface returns the StyleSheet object in which the current rule is defined.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule/parentStyleSheet)
     func parentStyleSheet(): option<CSSStyleSheet> {
         return new CSSStyleSheet(__bx_CSSRule_get_parentStyleSheet(this.handle))
     }
 
-    /// IDL attribute type: unsigned short
+    /// The read-only **`type`** property of the CSSRule interface is a deprecated property that returns an integer indicating which type of rule the CSSRule represents.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule/type)
     func type_(): int {
         return __bx_CSSRule_get_type_(this.handle)
     }
@@ -168,7 +179,9 @@ extern {
 }
 
 /// inherits StyleSheet
-/// CSSStyleSheet - generated WebIDL binding. From cssom spec.
+/// The **`CSSStyleSheet`** interface represents a single CSS stylesheet, and lets you inspect and modify the list of rules contained in the stylesheet. It inherits properties and methods from its parent, StyleSheet.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet)
 type CSSStyleSheet {
     handle: any = none
     private _iterCursor: int = 0
@@ -214,53 +227,78 @@ type CSSStyleSheet {
         __bx_CSSStyleSheet_set_disabled(this.handle, v)
     }
 
-    /// IDL attribute ownerRule: CSSRule
+    /// The read-only CSSStyleSheet property **`ownerRule`** returns the CSSImportRule corresponding to the @import at-rule which imported the stylesheet into the document. If the stylesheet wasn't imported into the document using @import, the returned value is null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/ownerRule)
     func ownerRule(): option<CSSRule> {
         return new CSSRule(__bx_CSSStyleSheet_get_ownerRule(this.handle))
     }
 
-    /// IDL attribute cssRules: CSSRuleList
+    /// The read-only CSSStyleSheet property **`cssRules`** returns a live CSSRuleList which provides a real-time, up-to-date list of every CSS rule which comprises the stylesheet. Each item in the list is a CSSRule defining a single rule.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/cssRules)
     func cssRules(): any {
         return __bx_CSSStyleSheet_get_cssRules(this.handle)
     }
 
-    /// IDL operation insertRule
+    /// The **`CSSStyleSheet.insertRule()`** method inserts a new CSS rule into the current style sheet.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/insertRule)
     func insertRule(rule: string, index: int): int {
         return __bx_CSSStyleSheet_insertRule(this.handle, rule, index)
     }
 
-    /// IDL operation deleteRule
+    /// The CSSStyleSheet method **`deleteRule()`** removes a rule from the stylesheet object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/deleteRule)
     func deleteRule(index: int) {
         __bx_CSSStyleSheet_deleteRule(this.handle, index)
     }
 
-    /// IDL operation replace
+    /// The **`replace()`** method of the CSSStyleSheet interface asynchronously replaces the content of the stylesheet with the content passed into it. The method returns a promise that resolves with the CSSStyleSheet object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/replace)
     func replace(text: string): CSSStyleSheet {
         return new CSSStyleSheet(__bx_CSSStyleSheet_replace(this.handle, text))
     }
 
-    /// IDL operation replaceSync
+    /// The **`replaceSync()`** method of the CSSStyleSheet interface synchronously replaces the content of the stylesheet with the content passed into it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/replaceSync)
     func replaceSync(text: string) {
         __bx_CSSStyleSheet_replaceSync(this.handle, text)
     }
 
-    /// IDL attribute rules: CSSRuleList
+    /// **`rules`** is a deprecated legacy property of the CSSStyleSheet interface. Functionally identical to the preferred cssRules property, it provides access to a live-updating list of the CSS rules comprising the stylesheet.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/rules)
     func rules(): any {
         return __bx_CSSStyleSheet_get_rules(this.handle)
     }
 
-    /// IDL operation addRule
+    /// The obsolete CSSStyleSheet interface's **`addRule()`** legacy method adds a new rule to the stylesheet. You should avoid using this method, and should instead use the more standard insertRule() method.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/addRule)
     func addRule(selector: string, style: string, index: int): int {
         return __bx_CSSStyleSheet_addRule(this.handle, selector, style, index)
     }
 
-    /// IDL operation removeRule
+    /// The obsolete CSSStyleSheet method **`removeRule()`** removes a rule from the stylesheet object. It is functionally identical to the standard, preferred method deleteRule().
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/removeRule)
     func removeRule(index: int) {
         __bx_CSSStyleSheet_removeRule(this.handle, index)
     }
 }
 
-/// CSSStyleSheet factory - WebIDL constructor binding.
+/// Constructor for CSSStyleSheet.
+/// 
+/// The **`CSSStyleSheet`** interface represents a single CSS stylesheet, and lets you inspect and modify the list of rules contained in the stylesheet. It inherits properties and methods from its parent, StyleSheet.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet)
 func newCSSStyleSheet(options: any): CSSStyleSheet {
     return new CSSStyleSheet(__bx_CSSStyleSheet_construct(options))
 }
@@ -322,44 +360,60 @@ extern {
     }
 }
 
-/// StyleSheet - generated WebIDL binding. From cssom spec.
+/// An object implementing the **`StyleSheet`** interface represents a single style sheet. CSS style sheets will further implement the more specialized CSSStyleSheet interface.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet)
 type StyleSheet {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute type: CSSOMString
+    /// The **`type`** property of the StyleSheet interface specifies the style sheet language for the given style sheet.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/type)
     func type_(): string {
         return __bx_StyleSheet_get_type_(this.handle)
     }
 
-    /// IDL attribute href: USVString
+    /// The **`href`** property of the StyleSheet interface returns the location of the style sheet.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/href)
     func href(): option<string> {
         return __bx_StyleSheet_get_href(this.handle)
     }
 
-    /// IDL attribute ownerNode: [object Object],[object Object]
+    /// The **`ownerNode`** property of the StyleSheet interface returns the node that associates this style sheet with the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/ownerNode)
     func ownerNode(): any {
         return __bx_StyleSheet_get_ownerNode(this.handle)
     }
 
-    /// IDL attribute parentStyleSheet: CSSStyleSheet
+    /// The **`parentStyleSheet`** property of the StyleSheet interface returns the style sheet, if any, that is including the given style sheet.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/parentStyleSheet)
     func parentStyleSheet(): option<CSSStyleSheet> {
         return new CSSStyleSheet(__bx_StyleSheet_get_parentStyleSheet(this.handle))
     }
 
-    /// IDL attribute title: DOMString
+    /// The **`title`** property of the StyleSheet interface returns the advisory title of the current style sheet.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/title)
     func title(): option<string> {
         return __bx_StyleSheet_get_title(this.handle)
     }
 
-    /// IDL attribute media: MediaList
+    /// The read-only **`media`** property of the StyleSheet interface contains a MediaList object representing the intended destination media for style information.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/media)
     func media(): any {
         return __bx_StyleSheet_get_media(this.handle)
     }
 
-    /// IDL attribute disabled: boolean
+    /// The **`disabled`** property of the StyleSheet interface determines whether the style sheet is prevented from applying to the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/disabled)
     func disabled(): bool {
         return __bx_StyleSheet_get_disabled(this.handle)
     }

@@ -1,0 +1,1560 @@
+package browserx on frontend
+
+/// The **`IDBCursor`** interface of the IndexedDB API represents a cursor for traversing or iterating over multiple records in a database.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor)
+type IDBCursor {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`source`** read-only property of the IDBCursor interface returns the IDBObjectStore or IDBIndex that the cursor is iterating over. This function never returns null or throws an exception, even if the cursor is currently being iterated, has iterated past its end, or its transaction is not active.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/source)
+    func source(): any {
+        return __bx_IDBCursor_get_source(this.handle)
+    }
+
+    /// The **`direction`** read-only property of the IDBCursor interface is a string that returns the direction of traversal of the cursor (set using IDBObjectStore.openCursor for example). See the Value section below for possible values.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/direction)
+    func direction(): IDBCursorDirection {
+        return __bx_IDBCursor_get_direction(this.handle)
+    }
+
+    /// The **`key`** read-only property of the IDBCursor interface returns the key for the record at the cursor's position. If the cursor is outside its range, this is set to undefined. The cursor's key can be any data type.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/key)
+    func key(): any {
+        return __bx_IDBCursor_get_key(this.handle)
+    }
+
+    /// The **`primaryKey`** read-only property of the IDBCursor interface returns the cursor's current effective key. If the cursor is currently being iterated or has iterated outside its range, this is set to undefined. The cursor's primary key can be any data type.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/primaryKey)
+    func primaryKey(): any {
+        return __bx_IDBCursor_get_primaryKey(this.handle)
+    }
+
+    /// The **`request`** read-only property of the IDBCursor interface returns the IDBRequest used to obtain the cursor.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/request)
+    func request(): IDBRequest {
+        return new IDBRequest(__bx_IDBCursor_get_request(this.handle))
+    }
+
+    /// The **`advance()`** method of the IDBCursor interface sets the number of times a cursor should move its position forward.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/advance)
+    func advance(count: int) {
+        __bx_IDBCursor_advance(this.handle, count)
+    }
+
+    /// The **`continue()`** method of the IDBCursor interface advances the cursor to the next position along its direction, to the item whose key matches the optional key parameter. If no key is specified, the cursor advances to the immediate next position, based on its direction.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/continue)
+    func continue_(key: any) {
+        __bx_IDBCursor_continue_(this.handle, key)
+    }
+
+    /// The **`continuePrimaryKey()`** method of the IDBCursor interface advances the cursor to the item whose key matches the key parameter as well as whose primary key matches the primary key parameter.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/continuePrimaryKey)
+    func continuePrimaryKey(key: any, primaryKey: any) {
+        __bx_IDBCursor_continuePrimaryKey(this.handle, key, primaryKey)
+    }
+
+    /// The **`update()`** method of the IDBCursor interface returns an IDBRequest object, and, in a separate thread, updates the value at the current position of the cursor in the object store. If the cursor points to a record that has just been deleted, a new record is created.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/update)
+    func update(value: any): IDBRequest {
+        return new IDBRequest(__bx_IDBCursor_update(this.handle, value))
+    }
+
+    /// The **`delete()`** method of the IDBCursor interface returns an IDBRequest object, and, in a separate thread, deletes the record at the cursor's position, without changing the cursor's position. Once the record is deleted, the cursor's value is set to null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/delete)
+    func delete(): IDBRequest {
+        return new IDBRequest(__bx_IDBCursor_delete(this.handle))
+    }
+}
+
+extern {
+    func __bx_IDBCursor_get_source(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.source)"
+    }
+    func __bx_IDBCursor_get_direction(h: any): IDBCursorDirection = {
+        frontend: "(h) => (h == null ? undefined : h.direction)"
+    }
+    func __bx_IDBCursor_get_key(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.key)"
+    }
+    func __bx_IDBCursor_get_primaryKey(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.primaryKey)"
+    }
+    func __bx_IDBCursor_get_request(h: any): IDBRequest = {
+        frontend: "(h) => (h == null ? undefined : h.request)"
+    }
+    func __bx_IDBCursor_advance(h: any, count: int) = {
+        frontend: "(h, count) => { if (h != null) h.advance(count); }"
+    }
+    func __bx_IDBCursor_continue_(h: any, key: any) = {
+        frontend: "(h, key) => { if (h != null) h.continue(key); }"
+    }
+    func __bx_IDBCursor_continuePrimaryKey(h: any, key: any, primaryKey: any) = {
+        frontend: "(h, key, primaryKey) => { if (h != null) h.continuePrimaryKey(key, primaryKey); }"
+    }
+    func __bx_IDBCursor_update(h: any, value: any): IDBRequest = {
+        frontend: "(h, value) => (h == null ? undefined : h.update(value))"
+    }
+    func __bx_IDBCursor_delete(h: any): IDBRequest = {
+        frontend: "(h) => (h == null ? undefined : h.delete())"
+    }
+}
+
+/// inherits IDBCursor
+/// The **`IDBCursorWithValue`** interface of the IndexedDB API represents a cursor for traversing or iterating over multiple records in a database. It is the same as the IDBCursor, except that it includes the value property.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursorWithValue)
+type IDBCursorWithValue {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute source: [object Object],[object Object]
+    func source(): any {
+        return __bx_IDBCursorWithValue_get_source(this.handle)
+    }
+
+    /// IDL attribute direction: IDBCursorDirection
+    func direction(): IDBCursorDirection {
+        return __bx_IDBCursorWithValue_get_direction(this.handle)
+    }
+
+    /// IDL attribute key: any
+    func key(): any {
+        return __bx_IDBCursorWithValue_get_key(this.handle)
+    }
+
+    /// IDL attribute primaryKey: any
+    func primaryKey(): any {
+        return __bx_IDBCursorWithValue_get_primaryKey(this.handle)
+    }
+
+    /// IDL attribute request: IDBRequest
+    func request(): IDBRequest {
+        return new IDBRequest(__bx_IDBCursorWithValue_get_request(this.handle))
+    }
+
+    /// IDL operation advance
+    func advance(count: int) {
+        __bx_IDBCursorWithValue_advance(this.handle, count)
+    }
+
+    /// IDL operation continue
+    func continue_(key: any) {
+        __bx_IDBCursorWithValue_continue_(this.handle, key)
+    }
+
+    /// IDL operation continuePrimaryKey
+    func continuePrimaryKey(key: any, primaryKey: any) {
+        __bx_IDBCursorWithValue_continuePrimaryKey(this.handle, key, primaryKey)
+    }
+
+    /// IDL operation update
+    func update(value: any): IDBRequest {
+        return new IDBRequest(__bx_IDBCursorWithValue_update(this.handle, value))
+    }
+
+    /// IDL operation delete
+    func delete(): IDBRequest {
+        return new IDBRequest(__bx_IDBCursorWithValue_delete(this.handle))
+    }
+
+    /// The **`value`** read-only property of the IDBCursorWithValue interface returns the value of the current cursor, whatever that is.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursorWithValue/value)
+    func value(): any {
+        return __bx_IDBCursorWithValue_get_value(this.handle)
+    }
+}
+
+extern {
+    func __bx_IDBCursorWithValue_get_source(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.source)"
+    }
+    func __bx_IDBCursorWithValue_get_direction(h: any): IDBCursorDirection = {
+        frontend: "(h) => (h == null ? undefined : h.direction)"
+    }
+    func __bx_IDBCursorWithValue_get_key(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.key)"
+    }
+    func __bx_IDBCursorWithValue_get_primaryKey(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.primaryKey)"
+    }
+    func __bx_IDBCursorWithValue_get_request(h: any): IDBRequest = {
+        frontend: "(h) => (h == null ? undefined : h.request)"
+    }
+    func __bx_IDBCursorWithValue_advance(h: any, count: int) = {
+        frontend: "(h, count) => { if (h != null) h.advance(count); }"
+    }
+    func __bx_IDBCursorWithValue_continue_(h: any, key: any) = {
+        frontend: "(h, key) => { if (h != null) h.continue(key); }"
+    }
+    func __bx_IDBCursorWithValue_continuePrimaryKey(h: any, key: any, primaryKey: any) = {
+        frontend: "(h, key, primaryKey) => { if (h != null) h.continuePrimaryKey(key, primaryKey); }"
+    }
+    func __bx_IDBCursorWithValue_update(h: any, value: any): IDBRequest = {
+        frontend: "(h, value) => (h == null ? undefined : h.update(value))"
+    }
+    func __bx_IDBCursorWithValue_delete(h: any): IDBRequest = {
+        frontend: "(h) => (h == null ? undefined : h.delete())"
+    }
+    func __bx_IDBCursorWithValue_get_value(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.value)"
+    }
+}
+
+/// inherits EventTarget
+/// The **`IDBDatabase`** interface of the IndexedDB API provides a connection to a database; you can use an IDBDatabase object to open a transaction on your database then create, manipulate, and delete objects (data) in that database. The interface provides the only way to get and manage versions of the database.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase)
+type IDBDatabase {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBDatabase_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBDatabase_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_IDBDatabase_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_IDBDatabase_when_(this.handle, type_, options)
+    }
+
+    /// The **`name`** read-only property of the IDBDatabase interface is a string that contains the name of the connected database.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/name)
+    func name(): string {
+        return __bx_IDBDatabase_get_name(this.handle)
+    }
+
+    /// The **`version`** property of the IDBDatabase interface is a 64-bit integer that contains the version of the connected database. When a database is first created, this attribute is an empty string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/version)
+    func version(): int {
+        return __bx_IDBDatabase_get_version(this.handle)
+    }
+
+    /// The **`objectStoreNames`** read-only property of the IDBDatabase interface is a DOMStringList containing a list of the names of the object stores currently in the connected database.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/objectStoreNames)
+    func objectStoreNames(): any {
+        return __bx_IDBDatabase_get_objectStoreNames(this.handle)
+    }
+
+    /// The **`transaction`** method of the IDBDatabase interface immediately returns a transaction object (IDBTransaction) containing the IDBTransaction.objectStore method, which you can use to access your object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/transaction)
+    func transaction(storeNames: any, mode: IDBTransactionMode, options: IDBTransactionOptions): IDBTransaction {
+        return new IDBTransaction(__bx_IDBDatabase_transaction(this.handle, storeNames, mode, options))
+    }
+
+    /// The **`close()`** method of the IDBDatabase interface returns immediately and closes the connection in a separate thread.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/close)
+    func close() {
+        __bx_IDBDatabase_close(this.handle)
+    }
+
+    /// The **`createObjectStore()`** method of the IDBDatabase interface creates and returns a new IDBObjectStore.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/createObjectStore)
+    func createObjectStore(name: string, options: IDBObjectStoreParameters): IDBObjectStore {
+        return new IDBObjectStore(__bx_IDBDatabase_createObjectStore(this.handle, name, options))
+    }
+
+    /// The **`deleteObjectStore()`** method of the IDBDatabase interface destroys the object store with the given name in the connected database, along with any indexes that reference it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/deleteObjectStore)
+    func deleteObjectStore(name: string) {
+        __bx_IDBDatabase_deleteObjectStore(this.handle, name)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/abort_event)
+    func onabort(): option<func(event: Event): any> {
+        return __bx_IDBDatabase_get_onabort(this.handle)
+    }
+
+    func setOnabort(v: option<func(event: Event): any>) {
+        __bx_IDBDatabase_set_onabort(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/close_event)
+    func onclose(): option<func(event: Event): any> {
+        return __bx_IDBDatabase_get_onclose(this.handle)
+    }
+
+    func setOnclose(v: option<func(event: Event): any>) {
+        __bx_IDBDatabase_set_onclose(this.handle, v)
+    }
+
+    /// IDL attribute onerror: EventHandler
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_IDBDatabase_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_IDBDatabase_set_onerror(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/versionchange_event)
+    func onversionchange(): option<func(event: Event): any> {
+        return __bx_IDBDatabase_get_onversionchange(this.handle)
+    }
+
+    func setOnversionchange(v: option<func(event: Event): any>) {
+        __bx_IDBDatabase_set_onversionchange(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_IDBDatabase_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBDatabase_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBDatabase_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_IDBDatabase_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_IDBDatabase_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+    func __bx_IDBDatabase_get_version(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.version)"
+    }
+    func __bx_IDBDatabase_get_objectStoreNames(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.objectStoreNames)"
+    }
+    func __bx_IDBDatabase_transaction(h: any, storeNames: any, mode: IDBTransactionMode, options: IDBTransactionOptions): IDBTransaction = {
+        frontend: "(h, storeNames, mode, options) => (h == null ? undefined : h.transaction(storeNames, mode, options))"
+    }
+    func __bx_IDBDatabase_close(h: any) = {
+        frontend: "(h) => { if (h != null) h.close(); }"
+    }
+    func __bx_IDBDatabase_createObjectStore(h: any, name: string, options: IDBObjectStoreParameters): IDBObjectStore = {
+        frontend: "(h, name, options) => (h == null ? undefined : h.createObjectStore(name, options))"
+    }
+    func __bx_IDBDatabase_deleteObjectStore(h: any, name: string) = {
+        frontend: "(h, name) => { if (h != null) h.deleteObjectStore(name); }"
+    }
+    func __bx_IDBDatabase_get_onabort(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onabort)"
+    }
+    func __bx_IDBDatabase_set_onabort(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onabort = v; }"
+    }
+    func __bx_IDBDatabase_get_onclose(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onclose)"
+    }
+    func __bx_IDBDatabase_set_onclose(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onclose = v; }"
+    }
+    func __bx_IDBDatabase_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_IDBDatabase_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+    func __bx_IDBDatabase_get_onversionchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onversionchange)"
+    }
+    func __bx_IDBDatabase_set_onversionchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onversionchange = v; }"
+    }
+}
+
+/// The **`IDBFactory`** interface of the IndexedDB API lets applications asynchronously access the indexed databases. The object that implements the interface is window.indexedDB. You open — that is, create and access — and delete a database with this object, and not directly with IDBFactory.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBFactory)
+type IDBFactory {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`open()`** method of the IDBFactory interface requests opening a connection to a database.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBFactory/open)
+    func open(name: string, version: int): IDBOpenDBRequest {
+        return new IDBOpenDBRequest(__bx_IDBFactory_open(this.handle, name, version))
+    }
+
+    /// The **`deleteDatabase()`** method of the IDBFactory interface requests the deletion of a database. The method returns an IDBOpenDBRequest object immediately, and performs the deletion operation asynchronously.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBFactory/deleteDatabase)
+    func deleteDatabase(name: string): IDBOpenDBRequest {
+        return new IDBOpenDBRequest(__bx_IDBFactory_deleteDatabase(this.handle, name))
+    }
+
+    /// The **`databases`** method of the IDBFactory interface returns a Promise that fulfills with an array of objects containing the name and version of all the available databases.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBFactory/databases)
+    func databases(): []IDBDatabaseInfo {
+        return __bx_IDBFactory_databases(this.handle)
+    }
+
+    /// The **`cmp()`** method of the IDBFactory interface compares two values as keys to determine equality and ordering for IndexedDB operations, such as storing and iterating.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBFactory/cmp)
+    func cmp(first: any, second: any): int {
+        return __bx_IDBFactory_cmp(this.handle, first, second)
+    }
+}
+
+extern {
+    func __bx_IDBFactory_open(h: any, name: string, version: int): IDBOpenDBRequest = {
+        frontend: "(h, name, version) => (h == null ? undefined : h.open(name, version))"
+    }
+    func __bx_IDBFactory_deleteDatabase(h: any, name: string): IDBOpenDBRequest = {
+        frontend: "(h, name) => (h == null ? undefined : h.deleteDatabase(name))"
+    }
+    async func __bx_IDBFactory_databases(h: any): []IDBDatabaseInfo = {
+        frontend: "(h) => (h == null ? undefined : h.databases())"
+    }
+    func __bx_IDBFactory_cmp(h: any, first: any, second: any): int = {
+        frontend: "(h, first, second) => (h == null ? undefined : h.cmp(first, second))"
+    }
+}
+
+/// **`IDBIndex`** interface of the IndexedDB API provides asynchronous access to an index in a database. An index is a kind of object store for looking up records in another object store, called the referenced object store. You use this interface to retrieve data.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex)
+type IDBIndex {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`name`** property of the IDBIndex interface contains a string which names the index.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/name)
+    func name(): string {
+        return __bx_IDBIndex_get_name(this.handle)
+    }
+
+    func setName(v: string) {
+        __bx_IDBIndex_set_name(this.handle, v)
+    }
+
+    /// The **`objectStore`** property of the IDBIndex interface returns the object store referenced by the current index.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/objectStore)
+    func objectStore(): IDBObjectStore {
+        return new IDBObjectStore(__bx_IDBIndex_get_objectStore(this.handle))
+    }
+
+    /// The **`keyPath`** property of the IDBIndex interface returns the key path of the current index. If null, this index is not auto-populated.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/keyPath)
+    func keyPath(): any {
+        return __bx_IDBIndex_get_keyPath(this.handle)
+    }
+
+    /// The **`multiEntry`** read-only property of the IDBIndex interface returns a boolean value that affects how the index behaves when the result of evaluating the index's key path yields an array.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/multiEntry)
+    func multiEntry(): bool {
+        return __bx_IDBIndex_get_multiEntry(this.handle)
+    }
+
+    /// The **`unique`** read-only property returns a boolean that states whether the index allows duplicate keys.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/unique)
+    func unique(): bool {
+        return __bx_IDBIndex_get_unique(this.handle)
+    }
+
+    /// The **`get()`** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the value in the referenced object store that corresponds to the given key or the first corresponding value, if key is set to an IDBKeyRange.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/get)
+    func get(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_get(this.handle, query))
+    }
+
+    /// The **`getKey()`** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the primary key that corresponds to the given key in this index or the first corresponding primary key, if key is set to an IDBKeyRange.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getKey)
+    func getKey(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_getKey(this.handle, query))
+    }
+
+    /// The **`getAll()`** method of the IDBIndex interface retrieves all objects that are inside the index.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAll)
+    func getAll(queryOrOptions: any, count: int): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_getAll(this.handle, queryOrOptions, count))
+    }
+
+    /// The **`getAllKeys()`** method of the IDBIndex interface asynchronously retrieves the primary keys of all objects inside the index, setting them as the result of the request object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAllKeys)
+    func getAllKeys(queryOrOptions: any, count: int): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_getAllKeys(this.handle, queryOrOptions, count))
+    }
+
+    /// IDL operation getAllRecords
+    func getAllRecords(options: IDBGetAllOptions): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_getAllRecords(this.handle, options))
+    }
+
+    /// The **`count()`** method of the IDBIndex interface returns an IDBRequest object, and in a separate thread, returns the number of records within a key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/count)
+    func count(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_count(this.handle, query))
+    }
+
+    /// The **`openCursor()`** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, creates a cursor over the specified key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/openCursor)
+    func openCursor(query: any, direction: IDBCursorDirection): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_openCursor(this.handle, query, direction))
+    }
+
+    /// The **`openKeyCursor()`** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, creates a cursor over the specified key range, as arranged by this index.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/openKeyCursor)
+    func openKeyCursor(query: any, direction: IDBCursorDirection): IDBRequest {
+        return new IDBRequest(__bx_IDBIndex_openKeyCursor(this.handle, query, direction))
+    }
+}
+
+extern {
+    func __bx_IDBIndex_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+    func __bx_IDBIndex_set_name(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.name = v; }"
+    }
+    func __bx_IDBIndex_get_objectStore(h: any): IDBObjectStore = {
+        frontend: "(h) => (h == null ? undefined : h.objectStore)"
+    }
+    func __bx_IDBIndex_get_keyPath(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.keyPath)"
+    }
+    func __bx_IDBIndex_get_multiEntry(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.multiEntry)"
+    }
+    func __bx_IDBIndex_get_unique(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.unique)"
+    }
+    func __bx_IDBIndex_get(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.get(query))"
+    }
+    func __bx_IDBIndex_getKey(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.getKey(query))"
+    }
+    func __bx_IDBIndex_getAll(h: any, queryOrOptions: any, count: int): IDBRequest = {
+        frontend: "(h, queryOrOptions, count) => (h == null ? undefined : h.getAll(queryOrOptions, count))"
+    }
+    func __bx_IDBIndex_getAllKeys(h: any, queryOrOptions: any, count: int): IDBRequest = {
+        frontend: "(h, queryOrOptions, count) => (h == null ? undefined : h.getAllKeys(queryOrOptions, count))"
+    }
+    func __bx_IDBIndex_getAllRecords(h: any, options: IDBGetAllOptions): IDBRequest = {
+        frontend: "(h, options) => (h == null ? undefined : h.getAllRecords(options))"
+    }
+    func __bx_IDBIndex_count(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.count(query))"
+    }
+    func __bx_IDBIndex_openCursor(h: any, query: any, direction: IDBCursorDirection): IDBRequest = {
+        frontend: "(h, query, direction) => (h == null ? undefined : h.openCursor(query, direction))"
+    }
+    func __bx_IDBIndex_openKeyCursor(h: any, query: any, direction: IDBCursorDirection): IDBRequest = {
+        frontend: "(h, query, direction) => (h == null ? undefined : h.openKeyCursor(query, direction))"
+    }
+}
+
+/// The **`IDBKeyRange`** interface of the IndexedDB API represents a continuous interval over some data type that is used for keys. Records can be retrieved from IDBObjectStore and IDBIndex objects using keys or a range of keys. You can limit the range using lower and upper bounds. For example, you can iterate over all values of a key in the value range A–Z.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange)
+type IDBKeyRange {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`lower`** read-only property of the IDBKeyRange interface returns the lower bound of the key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/lower)
+    func lower(): any {
+        return __bx_IDBKeyRange_get_lower(this.handle)
+    }
+
+    /// The **`upper`** read-only property of the IDBKeyRange interface returns the upper bound of the key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/upper)
+    func upper(): any {
+        return __bx_IDBKeyRange_get_upper(this.handle)
+    }
+
+    /// The **`lowerOpen`** read-only property of the IDBKeyRange interface returns a boolean indicating whether the lower-bound value is included in the key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/lowerOpen)
+    func lowerOpen(): bool {
+        return __bx_IDBKeyRange_get_lowerOpen(this.handle)
+    }
+
+    /// The **`upperOpen`** read-only property of the IDBKeyRange interface returns a boolean indicating whether the upper-bound value is included in the key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/upperOpen)
+    func upperOpen(): bool {
+        return __bx_IDBKeyRange_get_upperOpen(this.handle)
+    }
+
+    /// The **`includes()`** method of the IDBKeyRange interface returns a boolean indicating whether a specified key is inside the key range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/includes)
+    func includes(key: any): bool {
+        return __bx_IDBKeyRange_includes(this.handle, key)
+    }
+}
+
+/// The **`only()`** static method of the IDBKeyRange interface creates a new key range containing a single value.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/only_static)
+func IDBKeyRangeOnly(value: any): IDBKeyRange {
+    return new IDBKeyRange(__bx_IDBKeyRange_static_only(value))
+}
+/// The **`lowerBound()`** static method of the IDBKeyRange interface creates a new key range with only a lower bound. By default, it includes the lower endpoint value and is closed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/lowerBound_static)
+func IDBKeyRangeLowerBound(lower: any, open: bool): IDBKeyRange {
+    return new IDBKeyRange(__bx_IDBKeyRange_static_lowerBound(lower, open))
+}
+/// The **`upperBound()`** static method of the IDBKeyRange interface creates a new upper-bound key range. By default, it includes the upper endpoint value and is closed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/upperBound_static)
+func IDBKeyRangeUpperBound(upper: any, open: bool): IDBKeyRange {
+    return new IDBKeyRange(__bx_IDBKeyRange_static_upperBound(upper, open))
+}
+/// The **`bound()`** static method of the IDBKeyRange interface creates a new key range with the specified upper and lower bounds. The bounds can be open (that is, the bounds exclude the endpoint values) or closed (that is, the bounds include the endpoint values). By default, the bounds are closed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBKeyRange/bound_static)
+func IDBKeyRangeBound(lower: any, upper: any, lowerOpen: bool, upperOpen: bool): IDBKeyRange {
+    return new IDBKeyRange(__bx_IDBKeyRange_static_bound(lower, upper, lowerOpen, upperOpen))
+}
+
+extern {
+    func __bx_IDBKeyRange_get_lower(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.lower)"
+    }
+    func __bx_IDBKeyRange_get_upper(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.upper)"
+    }
+    func __bx_IDBKeyRange_get_lowerOpen(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.lowerOpen)"
+    }
+    func __bx_IDBKeyRange_get_upperOpen(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.upperOpen)"
+    }
+    func __bx_IDBKeyRange_includes(h: any, key: any): bool = {
+        frontend: "(h, key) => (h == null ? undefined : h.includes(key))"
+    }
+    func __bx_IDBKeyRange_static_only(value: any): IDBKeyRange = {
+        frontend: "(value) => IDBKeyRange.only(value)"
+    }
+    func __bx_IDBKeyRange_static_lowerBound(lower: any, open: bool): IDBKeyRange = {
+        frontend: "(lower, open) => IDBKeyRange.lowerBound(lower, open)"
+    }
+    func __bx_IDBKeyRange_static_upperBound(upper: any, open: bool): IDBKeyRange = {
+        frontend: "(upper, open) => IDBKeyRange.upperBound(upper, open)"
+    }
+    func __bx_IDBKeyRange_static_bound(lower: any, upper: any, lowerOpen: bool, upperOpen: bool): IDBKeyRange = {
+        frontend: "(lower, upper, lowerOpen, upperOpen) => IDBKeyRange.bound(lower, upper, lowerOpen, upperOpen)"
+    }
+}
+
+/// The **`IDBObjectStore`** interface of the IndexedDB API represents an object store in a database. Records within an object store are sorted according to their keys. This sorting enables fast insertion, look-up, and ordered retrieval.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore)
+type IDBObjectStore {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`name`** property of the IDBObjectStore interface indicates the name of this object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/name)
+    func name(): string {
+        return __bx_IDBObjectStore_get_name(this.handle)
+    }
+
+    func setName(v: string) {
+        __bx_IDBObjectStore_set_name(this.handle, v)
+    }
+
+    /// The **`keyPath`** read-only property of the IDBObjectStore interface returns the key path of this object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/keyPath)
+    func keyPath(): any {
+        return __bx_IDBObjectStore_get_keyPath(this.handle)
+    }
+
+    /// The **`indexNames`** read-only property of the IDBObjectStore interface returns a list of the names of indexes on objects in this object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/indexNames)
+    func indexNames(): any {
+        return __bx_IDBObjectStore_get_indexNames(this.handle)
+    }
+
+    /// The **`transaction`** read-only property of the IDBObjectStore interface returns the transaction object to which this object store belongs.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/transaction)
+    func transaction(): IDBTransaction {
+        return new IDBTransaction(__bx_IDBObjectStore_get_transaction(this.handle))
+    }
+
+    /// The **`autoIncrement`** read-only property of the IDBObjectStore interface returns the value of the auto increment flag for this object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/autoIncrement)
+    func autoIncrement(): bool {
+        return __bx_IDBObjectStore_get_autoIncrement(this.handle)
+    }
+
+    /// The **`put()`** method of the IDBObjectStore interface updates a given record in a database, or inserts a new record if the given item does not already exist.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/put)
+    func put(value: any, key: any): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_put(this.handle, value, key))
+    }
+
+    /// The **`add()`** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, creates a structured clone of the value, and stores the cloned value in the object store. This is for adding new records to an object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/add)
+    func add(value: any, key: any): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_add(this.handle, value, key))
+    }
+
+    /// The **`delete()`** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, deletes the specified record or records.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/delete)
+    func delete(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_delete(this.handle, query))
+    }
+
+    /// The **`clear()`** method of the IDBObjectStore interface creates and immediately returns an IDBRequest object, and clears this object store in a separate thread. This is for deleting all the current data out of an object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/clear)
+    func clear(): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_clear(this.handle))
+    }
+
+    /// The **`get()`** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the object selected by the specified key. This is for retrieving specific records from an object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/get)
+    func get(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_get(this.handle, query))
+    }
+
+    /// The **`getKey()`** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the key selected by the specified query. This is for retrieving specific records from an object store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getKey)
+    func getKey(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_getKey(this.handle, query))
+    }
+
+    /// The **`getAll()`** method of the IDBObjectStore interface returns an IDBRequest object containing all objects in the object store matching the specified parameter or all objects in the store if no parameters are given.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAll)
+    func getAll(queryOrOptions: any, count: int): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_getAll(this.handle, queryOrOptions, count))
+    }
+
+    /// The **`getAllKeys()`** method of the IDBObjectStore interface returns an IDBRequest object retrieves record keys for all objects in the object store matching the specified parameter or all objects in the store if no parameters are given.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAllKeys)
+    func getAllKeys(queryOrOptions: any, count: int): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_getAllKeys(this.handle, queryOrOptions, count))
+    }
+
+    /// IDL operation getAllRecords
+    func getAllRecords(options: IDBGetAllOptions): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_getAllRecords(this.handle, options))
+    }
+
+    /// The **`count()`** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the total number of records that match the provided key or IDBKeyRange. If no arguments are provided, it returns the total number of records in the store.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/count)
+    func count(query: any): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_count(this.handle, query))
+    }
+
+    /// The **`openCursor()`** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns a new IDBCursorWithValue object. Used for iterating through an object store with a cursor.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/openCursor)
+    func openCursor(query: any, direction: IDBCursorDirection): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_openCursor(this.handle, query, direction))
+    }
+
+    /// The **`openKeyCursor()`** method of the IDBObjectStore interface returns an IDBRequest object whose result will be set to an IDBCursor that can be used to iterate through matching results. Used for iterating through the keys of an object store with a cursor.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/openKeyCursor)
+    func openKeyCursor(query: any, direction: IDBCursorDirection): IDBRequest {
+        return new IDBRequest(__bx_IDBObjectStore_openKeyCursor(this.handle, query, direction))
+    }
+
+    /// The **`index()`** method of the IDBObjectStore interface opens a named index in the current object store, after which it can be used to, for example, return a series of records sorted by that index using a cursor.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/index)
+    func index(name: string): IDBIndex {
+        return new IDBIndex(__bx_IDBObjectStore_index(this.handle, name))
+    }
+
+    /// The **`createIndex()`** method of the IDBObjectStore interface creates and returns a new IDBIndex object in the connected database. It creates a new field/column defining a new data point for each database record to contain.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/createIndex)
+    func createIndex(name: string, keyPath: any, options: IDBIndexParameters): IDBIndex {
+        return new IDBIndex(__bx_IDBObjectStore_createIndex(this.handle, name, keyPath, options))
+    }
+
+    /// The **`deleteIndex()`** method of the IDBObjectStore interface destroys the index with the specified name in the connected database, used during a version upgrade.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/deleteIndex)
+    func deleteIndex(name: string) {
+        __bx_IDBObjectStore_deleteIndex(this.handle, name)
+    }
+}
+
+extern {
+    func __bx_IDBObjectStore_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+    func __bx_IDBObjectStore_set_name(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.name = v; }"
+    }
+    func __bx_IDBObjectStore_get_keyPath(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.keyPath)"
+    }
+    func __bx_IDBObjectStore_get_indexNames(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.indexNames)"
+    }
+    func __bx_IDBObjectStore_get_transaction(h: any): IDBTransaction = {
+        frontend: "(h) => (h == null ? undefined : h.transaction)"
+    }
+    func __bx_IDBObjectStore_get_autoIncrement(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.autoIncrement)"
+    }
+    func __bx_IDBObjectStore_put(h: any, value: any, key: any): IDBRequest = {
+        frontend: "(h, value, key) => (h == null ? undefined : h.put(value, key))"
+    }
+    func __bx_IDBObjectStore_add(h: any, value: any, key: any): IDBRequest = {
+        frontend: "(h, value, key) => (h == null ? undefined : h.add(value, key))"
+    }
+    func __bx_IDBObjectStore_delete(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.delete(query))"
+    }
+    func __bx_IDBObjectStore_clear(h: any): IDBRequest = {
+        frontend: "(h) => (h == null ? undefined : h.clear())"
+    }
+    func __bx_IDBObjectStore_get(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.get(query))"
+    }
+    func __bx_IDBObjectStore_getKey(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.getKey(query))"
+    }
+    func __bx_IDBObjectStore_getAll(h: any, queryOrOptions: any, count: int): IDBRequest = {
+        frontend: "(h, queryOrOptions, count) => (h == null ? undefined : h.getAll(queryOrOptions, count))"
+    }
+    func __bx_IDBObjectStore_getAllKeys(h: any, queryOrOptions: any, count: int): IDBRequest = {
+        frontend: "(h, queryOrOptions, count) => (h == null ? undefined : h.getAllKeys(queryOrOptions, count))"
+    }
+    func __bx_IDBObjectStore_getAllRecords(h: any, options: IDBGetAllOptions): IDBRequest = {
+        frontend: "(h, options) => (h == null ? undefined : h.getAllRecords(options))"
+    }
+    func __bx_IDBObjectStore_count(h: any, query: any): IDBRequest = {
+        frontend: "(h, query) => (h == null ? undefined : h.count(query))"
+    }
+    func __bx_IDBObjectStore_openCursor(h: any, query: any, direction: IDBCursorDirection): IDBRequest = {
+        frontend: "(h, query, direction) => (h == null ? undefined : h.openCursor(query, direction))"
+    }
+    func __bx_IDBObjectStore_openKeyCursor(h: any, query: any, direction: IDBCursorDirection): IDBRequest = {
+        frontend: "(h, query, direction) => (h == null ? undefined : h.openKeyCursor(query, direction))"
+    }
+    func __bx_IDBObjectStore_index(h: any, name: string): IDBIndex = {
+        frontend: "(h, name) => (h == null ? undefined : h.index(name))"
+    }
+    func __bx_IDBObjectStore_createIndex(h: any, name: string, keyPath: any, options: IDBIndexParameters): IDBIndex = {
+        frontend: "(h, name, keyPath, options) => (h == null ? undefined : h.createIndex(name, keyPath, options))"
+    }
+    func __bx_IDBObjectStore_deleteIndex(h: any, name: string) = {
+        frontend: "(h, name) => { if (h != null) h.deleteIndex(name); }"
+    }
+}
+
+/// inherits IDBRequest
+/// The **`IDBOpenDBRequest`** interface of the IndexedDB API provides access to the results of requests to open or delete databases (performed using IDBFactory.open and IDBFactory.deleteDatabase), using specific event handler attributes.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBOpenDBRequest)
+type IDBOpenDBRequest {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBOpenDBRequest_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBOpenDBRequest_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_IDBOpenDBRequest_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_IDBOpenDBRequest_when_(this.handle, type_, options)
+    }
+
+    /// IDL attribute result: any
+    func result(): any {
+        return __bx_IDBOpenDBRequest_get_result(this.handle)
+    }
+
+    /// IDL attribute error: DOMException
+    func error(): option<DOMException> {
+        return new DOMException(__bx_IDBOpenDBRequest_get_error(this.handle))
+    }
+
+    /// IDL attribute source: [object Object],[object Object],[object Object]
+    func source(): any {
+        return __bx_IDBOpenDBRequest_get_source(this.handle)
+    }
+
+    /// IDL attribute transaction: IDBTransaction
+    func transaction(): option<IDBTransaction> {
+        return new IDBTransaction(__bx_IDBOpenDBRequest_get_transaction(this.handle))
+    }
+
+    /// IDL attribute readyState: IDBRequestReadyState
+    func readyState(): IDBRequestReadyState {
+        return __bx_IDBOpenDBRequest_get_readyState(this.handle)
+    }
+
+    /// IDL attribute onsuccess: EventHandler
+    func onsuccess(): option<func(event: Event): any> {
+        return __bx_IDBOpenDBRequest_get_onsuccess(this.handle)
+    }
+
+    func setOnsuccess(v: option<func(event: Event): any>) {
+        __bx_IDBOpenDBRequest_set_onsuccess(this.handle, v)
+    }
+
+    /// IDL attribute onerror: EventHandler
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_IDBOpenDBRequest_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_IDBOpenDBRequest_set_onerror(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBOpenDBRequest/blocked_event)
+    func onblocked(): option<func(event: Event): any> {
+        return __bx_IDBOpenDBRequest_get_onblocked(this.handle)
+    }
+
+    func setOnblocked(v: option<func(event: Event): any>) {
+        __bx_IDBOpenDBRequest_set_onblocked(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBOpenDBRequest/upgradeneeded_event)
+    func onupgradeneeded(): option<func(event: Event): any> {
+        return __bx_IDBOpenDBRequest_get_onupgradeneeded(this.handle)
+    }
+
+    func setOnupgradeneeded(v: option<func(event: Event): any>) {
+        __bx_IDBOpenDBRequest_set_onupgradeneeded(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_IDBOpenDBRequest_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBOpenDBRequest_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBOpenDBRequest_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_IDBOpenDBRequest_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_IDBOpenDBRequest_get_result(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.result)"
+    }
+    func __bx_IDBOpenDBRequest_get_error(h: any): option<DOMException> = {
+        frontend: "(h) => (h == null ? undefined : h.error)"
+    }
+    func __bx_IDBOpenDBRequest_get_source(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.source)"
+    }
+    func __bx_IDBOpenDBRequest_get_transaction(h: any): option<IDBTransaction> = {
+        frontend: "(h) => (h == null ? undefined : h.transaction)"
+    }
+    func __bx_IDBOpenDBRequest_get_readyState(h: any): IDBRequestReadyState = {
+        frontend: "(h) => (h == null ? undefined : h.readyState)"
+    }
+    func __bx_IDBOpenDBRequest_get_onsuccess(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsuccess)"
+    }
+    func __bx_IDBOpenDBRequest_set_onsuccess(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsuccess = v; }"
+    }
+    func __bx_IDBOpenDBRequest_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_IDBOpenDBRequest_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+    func __bx_IDBOpenDBRequest_get_onblocked(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onblocked)"
+    }
+    func __bx_IDBOpenDBRequest_set_onblocked(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onblocked = v; }"
+    }
+    func __bx_IDBOpenDBRequest_get_onupgradeneeded(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onupgradeneeded)"
+    }
+    func __bx_IDBOpenDBRequest_set_onupgradeneeded(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onupgradeneeded = v; }"
+    }
+}
+
+/// inherits EventTarget
+/// The **`IDBRequest`** interface of the IndexedDB API provides access to results of asynchronous requests to databases and database objects using event handler attributes. Each reading and writing operation on a database is done using a request.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest)
+type IDBRequest {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBRequest_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBRequest_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_IDBRequest_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_IDBRequest_when_(this.handle, type_, options)
+    }
+
+    /// The **`result`** read-only property of the IDBRequest interface returns the result of the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/result)
+    func result(): any {
+        return __bx_IDBRequest_get_result(this.handle)
+    }
+
+    /// The **`error`** read-only property of the IDBRequest interface returns the error in the event of an unsuccessful request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/error)
+    func error(): option<DOMException> {
+        return new DOMException(__bx_IDBRequest_get_error(this.handle))
+    }
+
+    /// The **`source`** read-only property of the IDBRequest interface returns the source of the request, such as an Index or an object store. If no source exists (such as when calling IDBFactory.open), it returns null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/source)
+    func source(): any {
+        return __bx_IDBRequest_get_source(this.handle)
+    }
+
+    /// The **`transaction`** read-only property of the IDBRequest interface returns the transaction for the request, that is, the transaction the request is being made inside.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/transaction)
+    func transaction(): option<IDBTransaction> {
+        return new IDBTransaction(__bx_IDBRequest_get_transaction(this.handle))
+    }
+
+    /// The **`readyState`** read-only property of the IDBRequest interface returns the state of the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/readyState)
+    func readyState(): IDBRequestReadyState {
+        return __bx_IDBRequest_get_readyState(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/success_event)
+    func onsuccess(): option<func(event: Event): any> {
+        return __bx_IDBRequest_get_onsuccess(this.handle)
+    }
+
+    func setOnsuccess(v: option<func(event: Event): any>) {
+        __bx_IDBRequest_set_onsuccess(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest/error_event)
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_IDBRequest_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_IDBRequest_set_onerror(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_IDBRequest_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBRequest_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBRequest_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_IDBRequest_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_IDBRequest_get_result(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.result)"
+    }
+    func __bx_IDBRequest_get_error(h: any): option<DOMException> = {
+        frontend: "(h) => (h == null ? undefined : h.error)"
+    }
+    func __bx_IDBRequest_get_source(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.source)"
+    }
+    func __bx_IDBRequest_get_transaction(h: any): option<IDBTransaction> = {
+        frontend: "(h) => (h == null ? undefined : h.transaction)"
+    }
+    func __bx_IDBRequest_get_readyState(h: any): IDBRequestReadyState = {
+        frontend: "(h) => (h == null ? undefined : h.readyState)"
+    }
+    func __bx_IDBRequest_get_onsuccess(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsuccess)"
+    }
+    func __bx_IDBRequest_set_onsuccess(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsuccess = v; }"
+    }
+    func __bx_IDBRequest_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_IDBRequest_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+}
+
+/// inherits EventTarget
+/// The **`IDBTransaction`** interface of the IndexedDB API provides a static, asynchronous transaction on a database using event handler attributes. All reading and writing of data is done within transactions. You use IDBDatabase to start transactions, IDBTransaction to set the mode of the transaction (e.g., is it readonly or readwrite), and you access an IDBObjectStore to make a request. You can also use an IDBTransaction object to abort transactions.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction)
+type IDBTransaction {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBTransaction_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_IDBTransaction_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_IDBTransaction_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_IDBTransaction_when_(this.handle, type_, options)
+    }
+
+    /// The **`objectStoreNames`** read-only property of the IDBTransaction interface returns a DOMStringList of names of IDBObjectStore objects.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/objectStoreNames)
+    func objectStoreNames(): any {
+        return __bx_IDBTransaction_get_objectStoreNames(this.handle)
+    }
+
+    /// The **`mode`** read-only property of the IDBTransaction interface returns the current mode for accessing the data in the object stores in the scope of the transaction (i.e., is the mode to be read-only, or do you want to write to the object stores?) The default value is readonly.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/mode)
+    func mode(): IDBTransactionMode {
+        return __bx_IDBTransaction_get_mode(this.handle)
+    }
+
+    /// The **`durability`** read-only property of the IDBTransaction interface returns the durability hint the transaction was created with. This is a hint to the user agent of whether to prioritize performance or durability when committing the transaction.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/durability)
+    func durability(): IDBTransactionDurability {
+        return __bx_IDBTransaction_get_durability(this.handle)
+    }
+
+    /// The **`db`** read-only property of the IDBTransaction interface returns the database connection with which this transaction is associated.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/db)
+    func db(): IDBDatabase {
+        return new IDBDatabase(__bx_IDBTransaction_get_db(this.handle))
+    }
+
+    /// The **`IDBTransaction.error`** property of the IDBTransaction interface returns the type of error when there is an unsuccessful transaction.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/error)
+    func error(): option<DOMException> {
+        return new DOMException(__bx_IDBTransaction_get_error(this.handle))
+    }
+
+    /// The **`objectStore()`** method of the IDBTransaction interface returns an object store that has already been added to the scope of this transaction.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/objectStore)
+    func objectStore(name: string): IDBObjectStore {
+        return new IDBObjectStore(__bx_IDBTransaction_objectStore(this.handle, name))
+    }
+
+    /// The **`commit()`** method of the IDBTransaction interface commits the transaction if it is called on an active transaction.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/commit)
+    func commit() {
+        __bx_IDBTransaction_commit(this.handle)
+    }
+
+    /// The **`abort()`** method of the IDBTransaction interface rolls back all the changes to objects in the database associated with this transaction.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/abort)
+    func abort() {
+        __bx_IDBTransaction_abort(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/abort_event)
+    func onabort(): option<func(event: Event): any> {
+        return __bx_IDBTransaction_get_onabort(this.handle)
+    }
+
+    func setOnabort(v: option<func(event: Event): any>) {
+        __bx_IDBTransaction_set_onabort(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/complete_event)
+    func oncomplete(): option<func(event: Event): any> {
+        return __bx_IDBTransaction_get_oncomplete(this.handle)
+    }
+
+    func setOncomplete(v: option<func(event: Event): any>) {
+        __bx_IDBTransaction_set_oncomplete(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/error_event)
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_IDBTransaction_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_IDBTransaction_set_onerror(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_IDBTransaction_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBTransaction_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_IDBTransaction_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_IDBTransaction_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_IDBTransaction_get_objectStoreNames(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.objectStoreNames)"
+    }
+    func __bx_IDBTransaction_get_mode(h: any): IDBTransactionMode = {
+        frontend: "(h) => (h == null ? undefined : h.mode)"
+    }
+    func __bx_IDBTransaction_get_durability(h: any): IDBTransactionDurability = {
+        frontend: "(h) => (h == null ? undefined : h.durability)"
+    }
+    func __bx_IDBTransaction_get_db(h: any): IDBDatabase = {
+        frontend: "(h) => (h == null ? undefined : h.db)"
+    }
+    func __bx_IDBTransaction_get_error(h: any): option<DOMException> = {
+        frontend: "(h) => (h == null ? undefined : h.error)"
+    }
+    func __bx_IDBTransaction_objectStore(h: any, name: string): IDBObjectStore = {
+        frontend: "(h, name) => (h == null ? undefined : h.objectStore(name))"
+    }
+    func __bx_IDBTransaction_commit(h: any) = {
+        frontend: "(h) => { if (h != null) h.commit(); }"
+    }
+    func __bx_IDBTransaction_abort(h: any) = {
+        frontend: "(h) => { if (h != null) h.abort(); }"
+    }
+    func __bx_IDBTransaction_get_onabort(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onabort)"
+    }
+    func __bx_IDBTransaction_set_onabort(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onabort = v; }"
+    }
+    func __bx_IDBTransaction_get_oncomplete(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oncomplete)"
+    }
+    func __bx_IDBTransaction_set_oncomplete(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oncomplete = v; }"
+    }
+    func __bx_IDBTransaction_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_IDBTransaction_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+}
+
+/// inherits Event
+/// The **`IDBVersionChangeEvent`** interface of the IndexedDB API indicates that the version of the database has changed, as the result of an onupgradeneeded event handler function.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBVersionChangeEvent)
+type IDBVersionChangeEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_IDBVersionChangeEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_IDBVersionChangeEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_IDBVersionChangeEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_IDBVersionChangeEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_IDBVersionChangeEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_IDBVersionChangeEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_IDBVersionChangeEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_IDBVersionChangeEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_IDBVersionChangeEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_IDBVersionChangeEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_IDBVersionChangeEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_IDBVersionChangeEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_IDBVersionChangeEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_IDBVersionChangeEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_IDBVersionChangeEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_IDBVersionChangeEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_IDBVersionChangeEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_IDBVersionChangeEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_IDBVersionChangeEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_IDBVersionChangeEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The **`oldVersion`** read-only property of the IDBVersionChangeEvent interface returns the old version number of the database.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBVersionChangeEvent/oldVersion)
+    func oldVersion(): int {
+        return __bx_IDBVersionChangeEvent_get_oldVersion(this.handle)
+    }
+
+    /// The **`newVersion`** read-only property of the IDBVersionChangeEvent interface returns the new version number of the database.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBVersionChangeEvent/newVersion)
+    func newVersion(): option<int> {
+        return __bx_IDBVersionChangeEvent_get_newVersion(this.handle)
+    }
+}
+
+/// Constructor for IDBVersionChangeEvent.
+/// 
+/// The **`IDBVersionChangeEvent`** interface of the IndexedDB API indicates that the version of the database has changed, as the result of an onupgradeneeded event handler function.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBVersionChangeEvent)
+func newIDBVersionChangeEvent(type_: string, eventInitDict: any): IDBVersionChangeEvent {
+    return new IDBVersionChangeEvent(__bx_IDBVersionChangeEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_IDBVersionChangeEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_IDBVersionChangeEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_IDBVersionChangeEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_IDBVersionChangeEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_IDBVersionChangeEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_IDBVersionChangeEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_IDBVersionChangeEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_IDBVersionChangeEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_IDBVersionChangeEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_IDBVersionChangeEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_IDBVersionChangeEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_IDBVersionChangeEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_IDBVersionChangeEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_IDBVersionChangeEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_IDBVersionChangeEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_IDBVersionChangeEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_IDBVersionChangeEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_IDBVersionChangeEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_IDBVersionChangeEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_IDBVersionChangeEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_IDBVersionChangeEvent_get_oldVersion(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.oldVersion)"
+    }
+    func __bx_IDBVersionChangeEvent_get_newVersion(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.newVersion)"
+    }
+    func __bx_IDBVersionChangeEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new IDBVersionChangeEvent(type_, eventInitDict)"
+    }
+}

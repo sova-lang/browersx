@@ -1,29 +1,39 @@
 package browserx on frontend
 
 /// inherits DOMPointReadOnly
-/// DOMPoint - generated WebIDL binding. From geometry spec.
+/// A **`DOMPoint`** object represents a 2D or 3D point in a coordinate system; it includes values for the coordinates in up to three dimensions, as well as an optional perspective value. DOMPoint is based on DOMPointReadOnly but allows its properties' values to be changed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint)
 type DOMPoint {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute x: unrestricted double
+    /// The DOMPoint interface's **`x`** property holds the horizontal coordinate, x, for a point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/x)
     func x(): float {
         return __bx_DOMPoint_get_x(this.handle)
     }
 
-    /// IDL attribute y: unrestricted double
+    /// The DOMPoint interface's **`y`** property holds the vertical coordinate, y, for a point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/y)
     func y(): float {
         return __bx_DOMPoint_get_y(this.handle)
     }
 
-    /// IDL attribute z: unrestricted double
+    /// The DOMPoint interface's **`z`** property specifies the depth coordinate of a point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/z)
     func z(): float {
         return __bx_DOMPoint_get_z(this.handle)
     }
 
-    /// IDL attribute w: unrestricted double
+    /// The DOMPoint interface's **`w`** property holds the point's perspective value, w, for a point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/w)
     func w(): float {
         return __bx_DOMPoint_get_w(this.handle)
     }
@@ -39,12 +49,18 @@ type DOMPoint {
     }
 }
 
-/// DOMPoint factory - WebIDL constructor binding.
+/// Constructor for DOMPoint.
+/// 
+/// A **`DOMPoint`** object represents a 2D or 3D point in a coordinate system; it includes values for the coordinates in up to three dimensions, as well as an optional perspective value. DOMPoint is based on DOMPointReadOnly but allows its properties' values to be changed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint)
 func newDOMPoint(x: float, y: float, z: float, w: float): DOMPoint {
     return new DOMPoint(__bx_DOMPoint_construct(x, y, z, w))
 }
 
-/// DOMPoint.fromPoint - WebIDL static method.
+/// The **`fromPoint()`** static method of the DOMPoint interface creates and returns a new mutable DOMPoint object given a source point.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/fromPoint_static)
 func DOMPointFromPoint(other: DOMPointInit): DOMPointReadOnly {
     return new DOMPointReadOnly(__bx_DOMPoint_static_fromPoint(other))
 }
@@ -76,50 +92,70 @@ extern {
     }
 }
 
-/// DOMPointReadOnly - generated WebIDL binding. From geometry spec.
+/// The **`DOMPointReadOnly`** interface specifies the coordinate and perspective fields used by DOMPoint to define a 2D or 3D point in a coordinate system.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly)
 type DOMPointReadOnly {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute x: unrestricted double
+    /// The DOMPointReadOnly interface's **`x`** property holds the horizontal coordinate, x, for a read-only point in space. This property cannot be changed by JavaScript code in this read-only version of the DOMPoint object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/x)
     func x(): float {
         return __bx_DOMPointReadOnly_get_x(this.handle)
     }
 
-    /// IDL attribute y: unrestricted double
+    /// The DOMPointReadOnl**`y`** interface's y property holds the vertical coordinate, y, for a read-only point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/y)
     func y(): float {
         return __bx_DOMPointReadOnly_get_y(this.handle)
     }
 
-    /// IDL attribute z: unrestricted double
+    /// The DOMPointReadOnly interface's **`z`** property holds the depth coordinate, z, for a read-only point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/z)
     func z(): float {
         return __bx_DOMPointReadOnly_get_z(this.handle)
     }
 
-    /// IDL attribute w: unrestricted double
+    /// The DOMPointReadOnly interface's **`w`** property holds the point's perspective value, w, for a read-only point in space.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/w)
     func w(): float {
         return __bx_DOMPointReadOnly_get_w(this.handle)
     }
 
-    /// IDL operation matrixTransform
+    /// The **`matrixTransform()`** method of the DOMPointReadOnly interface applies a matrix transform specified as an object to the DOMPointReadOnly object, creating and returning a new DOMPointReadOnly object. Neither the matrix nor the point are altered.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/matrixTransform)
     func matrixTransform(matrix: DOMMatrixInit): DOMPoint {
         return new DOMPoint(__bx_DOMPointReadOnly_matrixTransform(this.handle, matrix))
     }
 
-    /// IDL operation toJSON
+    /// The DOMPointReadOnly method **`toJSON()`** returns an object giving the JSON form of the point object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/toJSON)
     func toJSON(): any {
         return __bx_DOMPointReadOnly_toJSON(this.handle)
     }
 }
 
-/// DOMPointReadOnly factory - WebIDL constructor binding.
+/// Constructor for DOMPointReadOnly.
+/// 
+/// The **`DOMPointReadOnly`** interface specifies the coordinate and perspective fields used by DOMPoint to define a 2D or 3D point in a coordinate system.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly)
 func newDOMPointReadOnly(x: float, y: float, z: float, w: float): DOMPointReadOnly {
     return new DOMPointReadOnly(__bx_DOMPointReadOnly_construct(x, y, z, w))
 }
 
-/// DOMPointReadOnly.fromPoint - WebIDL static method.
+/// The static DOMPointReadOnly method **`fromPoint()`** creates and returns a new DOMPointReadOnly object given a source point.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/fromPoint_static)
 func DOMPointReadOnlyFromPoint(other: DOMPointInit): DOMPointReadOnly {
     return new DOMPointReadOnly(__bx_DOMPointReadOnly_static_fromPoint(other))
 }
@@ -152,29 +188,39 @@ extern {
 }
 
 /// inherits DOMRectReadOnly
-/// DOMRect - generated WebIDL binding. From geometry spec.
+/// A **`DOMRect`** describes the size and position of a rectangle.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect)
 type DOMRect {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute x: unrestricted double
+    /// The **`x`** property of the DOMRect interface represents the x-coordinate of the rectangle, which is the horizontal distance between the viewport's left edge and the rectangle's origin.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/x)
     func x(): float {
         return __bx_DOMRect_get_x(this.handle)
     }
 
-    /// IDL attribute y: unrestricted double
+    /// The **`y`** property of the DOMRect interface represents the y-coordinate of the rectangle, which is the vertical distance between the viewport's top edge and the rectangle's origin.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/y)
     func y(): float {
         return __bx_DOMRect_get_y(this.handle)
     }
 
-    /// IDL attribute width: unrestricted double
+    /// The **`width`** property of the DOMRect interface represents the width of the rectangle. The value can be negative.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/width)
     func width(): float {
         return __bx_DOMRect_get_width(this.handle)
     }
 
-    /// IDL attribute height: unrestricted double
+    /// The **`height`** property of the DOMRect interface represents the height of the rectangle. The value can be negative.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/height)
     func height(): float {
         return __bx_DOMRect_get_height(this.handle)
     }
@@ -205,12 +251,18 @@ type DOMRect {
     }
 }
 
-/// DOMRect factory - WebIDL constructor binding.
+/// Constructor for DOMRect.
+/// 
+/// A **`DOMRect`** describes the size and position of a rectangle.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect)
 func newDOMRect(x: float, y: float, width: float, height: float): DOMRect {
     return new DOMRect(__bx_DOMRect_construct(x, y, width, height))
 }
 
-/// DOMRect.fromRect - WebIDL static method.
+/// The **`fromRect()`** static method of the DOMRect object creates a new DOMRect object with a given location and dimensions.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/fromRect_static)
 func DOMRectFromRect(other: DOMRectInit): DOMRectReadOnly {
     return new DOMRectReadOnly(__bx_DOMRect_static_fromRect(other))
 }
@@ -251,65 +303,91 @@ extern {
     }
 }
 
-/// DOMRectReadOnly - generated WebIDL binding. From geometry spec.
+/// The **`DOMRectReadOnly`** interface specifies the standard properties (also used by DOMRect) to define a rectangle whose properties are immutable.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly)
 type DOMRectReadOnly {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute x: unrestricted double
+    /// The **`x`** read-only property of the DOMRectReadOnly interface represents the x coordinate of the DOMRect's origin.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/x)
     func x(): float {
         return __bx_DOMRectReadOnly_get_x(this.handle)
     }
 
-    /// IDL attribute y: unrestricted double
+    /// The **`y`** read-only property of the DOMRectReadOnly interface represents the y coordinate of the DOMRect's origin.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/y)
     func y(): float {
         return __bx_DOMRectReadOnly_get_y(this.handle)
     }
 
-    /// IDL attribute width: unrestricted double
+    /// The **`width`** read-only property of the DOMRectReadOnly interface represents the width of the DOMRect.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/width)
     func width(): float {
         return __bx_DOMRectReadOnly_get_width(this.handle)
     }
 
-    /// IDL attribute height: unrestricted double
+    /// The **`height`** read-only property of the DOMRectReadOnly interface represents the height of the DOMRect.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/height)
     func height(): float {
         return __bx_DOMRectReadOnly_get_height(this.handle)
     }
 
-    /// IDL attribute top: unrestricted double
+    /// The **`top`** read-only property of the DOMRectReadOnly interface returns the top coordinate value of the DOMRect. (Has the same value as y, or y + height if height is negative.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/top)
     func top(): float {
         return __bx_DOMRectReadOnly_get_top(this.handle)
     }
 
-    /// IDL attribute right: unrestricted double
+    /// The **`right`** read-only property of the DOMRectReadOnly interface returns the right coordinate value of the DOMRect. (Has the same value as x + width, or x if width is negative.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/right)
     func right(): float {
         return __bx_DOMRectReadOnly_get_right(this.handle)
     }
 
-    /// IDL attribute bottom: unrestricted double
+    /// The **`bottom`** read-only property of the DOMRectReadOnly interface returns the bottom coordinate value of the DOMRect. (Has the same value as y + height, or y if height is negative.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/bottom)
     func bottom(): float {
         return __bx_DOMRectReadOnly_get_bottom(this.handle)
     }
 
-    /// IDL attribute left: unrestricted double
+    /// The **`left`** read-only property of the DOMRectReadOnly interface returns the left coordinate value of the DOMRect. (Has the same value as x, or x + width if width is negative.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/left)
     func left(): float {
         return __bx_DOMRectReadOnly_get_left(this.handle)
     }
 
-    /// IDL operation toJSON
+    /// The DOMRectReadOnly method **`toJSON()`** returns a JSON representation of the DOMRectReadOnly object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/toJSON)
     func toJSON(): any {
         return __bx_DOMRectReadOnly_toJSON(this.handle)
     }
 }
 
-/// DOMRectReadOnly factory - WebIDL constructor binding.
+/// Constructor for DOMRectReadOnly.
+/// 
+/// The **`DOMRectReadOnly`** interface specifies the standard properties (also used by DOMRect) to define a rectangle whose properties are immutable.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly)
 func newDOMRectReadOnly(x: float, y: float, width: float, height: float): DOMRectReadOnly {
     return new DOMRectReadOnly(__bx_DOMRectReadOnly_construct(x, y, width, height))
 }
 
-/// DOMRectReadOnly.fromRect - WebIDL static method.
+/// The **`fromRect()`** static method of the DOMRectReadOnly object creates a new DOMRectReadOnly object with a given location and dimensions.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/fromRect_static)
 func DOMRectReadOnlyFromRect(other: DOMRectInit): DOMRectReadOnly {
     return new DOMRectReadOnly(__bx_DOMRectReadOnly_static_fromRect(other))
 }

@@ -1,33 +1,45 @@
 package browserx on frontend
 
-/// AbstractRange - generated WebIDL binding. From dom spec.
+/// The **`AbstractRange`** abstract interface is the base class upon which all DOM range types are defined. A range is an object that indicates the start and end points of a section of content within the document.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbstractRange)
 type AbstractRange {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute startContainer: Node
+    /// The read-only **`startContainer`** property of the AbstractRange interface returns the Node in which the start of the range is located.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbstractRange/startContainer)
     func startContainer(): Node {
         return new Node(__bx_AbstractRange_get_startContainer(this.handle))
     }
 
-    /// IDL attribute startOffset: unsigned long
+    /// The read-only **`startOffset`** property of the AbstractRange interface returns the offset into the start node of the range's start position.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbstractRange/startOffset)
     func startOffset(): int {
         return __bx_AbstractRange_get_startOffset(this.handle)
     }
 
-    /// IDL attribute endContainer: Node
+    /// The read-only **`endContainer`** property of the AbstractRange interface returns the Node in which the end of the range is located.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbstractRange/endContainer)
     func endContainer(): Node {
         return new Node(__bx_AbstractRange_get_endContainer(this.handle))
     }
 
-    /// IDL attribute endOffset: unsigned long
+    /// The **`endOffset`** property of the AbstractRange interface returns the offset into the end node of the range's end position.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbstractRange/endOffset)
     func endOffset(): int {
         return __bx_AbstractRange_get_endOffset(this.handle)
     }
 
-    /// IDL attribute collapsed: boolean
+    /// The read-only **`collapsed`** property of the AbstractRange interface returns true if the range's start position and end position are the same.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbstractRange/collapsed)
     func collapsed(): bool {
         return __bx_AbstractRange_get_collapsed(this.handle)
     }
@@ -51,8 +63,52 @@ extern {
     }
 }
 
+/// The **`Credential`** interface of the Credential Management API provides information about an entity (usually a user) normally as a prerequisite to a trust decision.
+/// Available only in secure contexts.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Credential)
+type Credential {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`id`** read-only property of the Credential interface returns a string containing the credential's identifier. This might be a GUID, username, or email address, or some other value, depending on the type of credential.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Credential/id)
+    func id(): string {
+        return __bx_Credential_get_id(this.handle)
+    }
+
+    /// The **`type`** read-only property of the Credential interface returns a string containing the credential's type. Valid values are password, federated, public-key, identity and otp.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Credential/type)
+    func type_(): string {
+        return __bx_Credential_get_type_(this.handle)
+    }
+}
+
+/// Credential.isConditionalMediationAvailable - WebIDL static method.
+func CredentialIsConditionalMediationAvailable(): bool {
+    return __bx_Credential_static_isConditionalMediationAvailable()
+}
+
+extern {
+    func __bx_Credential_get_id(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.id)"
+    }
+    func __bx_Credential_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    async func __bx_Credential_static_isConditionalMediationAvailable(): bool = {
+        frontend: "() => Credential.isConditionalMediationAvailable()"
+    }
+}
+
 /// inherits SVGGraphicsElement
-/// SVGTextContentElement - generated WebIDL binding. From SVG spec.
+/// The **`SVGTextContentElement`** interface is implemented by elements that support rendering child text content. It is inherited by various text-related interfaces, such as SVGTextElement, SVGTSpanElement, and SVGTextPathElement.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement)
 type SVGTextContentElement {
     handle: any = none
     private _iterCursor: int = 0
@@ -2310,57 +2366,77 @@ type SVGTextContentElement {
         return __bx_SVGTextContentElement_get_systemLanguage(this.handle)
     }
 
-    /// IDL attribute textLength: SVGAnimatedLength
+    /// The **`textLength`** read-only property of the SVGTextContentElement interface reflects the textLength attribute of the given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/textLength)
     func textLength(): any {
         return __bx_SVGTextContentElement_get_textLength(this.handle)
     }
 
-    /// IDL attribute lengthAdjust: SVGAnimatedEnumeration
+    /// The **`lengthAdjust`** read-only property of the SVGTextContentElement interface reflects the lengthAdjust attribute of the given element. It takes one of the LENGTHADJUST_* constants defined on this interface.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/lengthAdjust)
     func lengthAdjust(): any {
         return __bx_SVGTextContentElement_get_lengthAdjust(this.handle)
     }
 
-    /// IDL operation getNumberOfChars
+    /// The **`getNumberOfChars()`** method of the SVGTextContentElement interface represents the total number of addressable characters available for rendering within the current element, regardless of whether they will be rendered.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getNumberOfChars)
     func getNumberOfChars(): int {
         return __bx_SVGTextContentElement_getNumberOfChars(this.handle)
     }
 
-    /// IDL operation getComputedTextLength
+    /// The **`getComputedTextLength()`** method of the SVGTextContentElement interface represents the computed length for the text within the element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getComputedTextLength)
     func getComputedTextLength(): float {
         return __bx_SVGTextContentElement_getComputedTextLength(this.handle)
     }
 
-    /// IDL operation getSubStringLength
+    /// The **`getSubStringLength()`** method of the SVGTextContentElement interface represents the computed length of the formatted text advance distance for a substring of text within the element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getSubStringLength)
     func getSubStringLength(charnum: int, nchars: int): float {
         return __bx_SVGTextContentElement_getSubStringLength(this.handle, charnum, nchars)
     }
 
-    /// IDL operation getStartPositionOfChar
+    /// The **`getStartPositionOfChar()`** method of the SVGTextContentElement interface returns the position of a typographic character after text layout has been performed.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getStartPositionOfChar)
     func getStartPositionOfChar(charnum: int): DOMPoint {
         return new DOMPoint(__bx_SVGTextContentElement_getStartPositionOfChar(this.handle, charnum))
     }
 
-    /// IDL operation getEndPositionOfChar
+    /// The **`getEndPositionOfChar()`** method of the SVGTextContentElement interface returns the trailing position of a typographic character after text layout has been performed.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getEndPositionOfChar)
     func getEndPositionOfChar(charnum: int): DOMPoint {
         return new DOMPoint(__bx_SVGTextContentElement_getEndPositionOfChar(this.handle, charnum))
     }
 
-    /// IDL operation getExtentOfChar
+    /// The **`getExtentOfChar()`** method of the SVGTextContentElement interface the represents computed tight bounding box of the glyph cell that corresponds to a given typographic character.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getExtentOfChar)
     func getExtentOfChar(charnum: int): DOMRect {
         return new DOMRect(__bx_SVGTextContentElement_getExtentOfChar(this.handle, charnum))
     }
 
-    /// IDL operation getRotationOfChar
+    /// The **`getRotationOfChar()`** method of the SVGTextContentElement interface the represents the rotation of a typographic character.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getRotationOfChar)
     func getRotationOfChar(charnum: int): float {
         return __bx_SVGTextContentElement_getRotationOfChar(this.handle, charnum)
     }
 
-    /// IDL operation getCharNumAtPosition
+    /// The **`getCharNumAtPosition()`** method of the SVGTextContentElement interface represents the character which caused a text glyph to be rendered at a given position in the coordinate system. Because the relationship between characters and glyphs is not one-to-one, only the first character of the relevant typographic character is returned.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextContentElement/getCharNumAtPosition)
     func getCharNumAtPosition(point: DOMPointInit): int {
         return __bx_SVGTextContentElement_getCharNumAtPosition(this.handle, point)
     }
 
-    /// IDL operation selectSubString
+    ///  @deprecated
     func selectSubString(charnum: int, nchars: int) {
         __bx_SVGTextContentElement_selectSubString(this.handle, charnum, nchars)
     }
@@ -3865,7 +3941,9 @@ extern {
 }
 
 /// inherits SVGTextContentElement
-/// SVGTextPositioningElement - generated WebIDL binding. From SVG spec.
+/// The **`SVGTextPositioningElement`** interface is implemented by elements that support attributes that position individual text glyphs. It is inherited by SVGTextElement and SVGTSpanElement.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement)
 type SVGTextPositioningElement {
     handle: any = none
     private _iterCursor: int = 0
@@ -6178,27 +6256,37 @@ type SVGTextPositioningElement {
         __bx_SVGTextPositioningElement_selectSubString(this.handle, charnum, nchars)
     }
 
-    /// IDL attribute x: SVGAnimatedLengthList
+    /// The **`x`** read-only property of the SVGTextPositioningElement interface describes the x-axis coordinate of the SVGTextElement or SVGTSpanElement as an SVGAnimatedLengthList. It reflects the x attribute's horizontal position of the individual text glyphs in the user coordinate system.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement/x)
     func x(): any {
         return __bx_SVGTextPositioningElement_get_x(this.handle)
     }
 
-    /// IDL attribute y: SVGAnimatedLengthList
+    /// The **`y`** read-only property of the SVGTextPositioningElement interface describes the y-axis coordinate of the SVGTextElement or SVGTSpanElement as an SVGAnimatedLengthList. It reflects the y attribute's vertical position of the individual text glyphs in the user coordinate system.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement/y)
     func y(): any {
         return __bx_SVGTextPositioningElement_get_y(this.handle)
     }
 
-    /// IDL attribute dx: SVGAnimatedLengthList
+    /// The **`dx`** read-only property of the SVGTextPositioningElement interface describes the x-axis coordinate of the SVGTextElement or SVGTSpanElement as an SVGAnimatedLengthList. It reflects the dx attribute's horizontal displacement of the individual text glyphs in the user coordinate system.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement/dx)
     func dx(): any {
         return __bx_SVGTextPositioningElement_get_dx(this.handle)
     }
 
-    /// IDL attribute dy: SVGAnimatedLengthList
+    /// The **`dy`** read-only property of the SVGTextPositioningElement interface describes the y-axis coordinate of the SVGTextElement or SVGTSpanElement as an SVGAnimatedLengthList. It reflects the dy attribute's vertical displacement of the individual text glyphs in the user coordinate system.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement/dy)
     func dy(): any {
         return __bx_SVGTextPositioningElement_get_dy(this.handle)
     }
 
-    /// IDL attribute rotate: SVGAnimatedNumberList
+    /// The **`rotate`** read-only property of the SVGTextPositioningElement interface reflects the rotation of individual text glyphs, as specified by the rotate attribute of the given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement/rotate)
     func rotate(): any {
         return __bx_SVGTextPositioningElement_get_rotate(this.handle)
     }

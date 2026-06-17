@@ -1,0 +1,3406 @@
+package browserx on frontend
+
+/// The **`RTCCertificate`** interface of the WebRTC API provides an object representing a certificate that an RTCPeerConnection uses to authenticate.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCCertificate)
+type RTCCertificate {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The read-only **`expires`** property of the RTCCertificate interface returns the expiration date of the certificate.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCCertificate/expires)
+    func expires(): int {
+        return __bx_RTCCertificate_get_expires(this.handle)
+    }
+
+    /// The **`getFingerprints()`** method of the RTCCertificate interface is used to get an array of certificate fingerprints.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCCertificate/getFingerprints)
+    func getFingerprints(): []RTCDtlsFingerprint {
+        return __bx_RTCCertificate_getFingerprints(this.handle)
+    }
+}
+
+extern {
+    func __bx_RTCCertificate_get_expires(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.expires)"
+    }
+    func __bx_RTCCertificate_getFingerprints(h: any): []RTCDtlsFingerprint = {
+        frontend: "(h) => (h == null ? undefined : h.getFingerprints())"
+    }
+}
+
+/// inherits EventTarget
+/// The **`RTCDataChannel`** interface represents a network channel which can be used for bidirectional peer-to-peer transfers of arbitrary data. Every data channel is associated with an RTCPeerConnection, and each peer connection can have up to a theoretical maximum of 65,534 data channels (the actual limit may vary from browser to browser).
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel)
+type RTCDataChannel {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCDataChannel_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCDataChannel_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_RTCDataChannel_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_RTCDataChannel_when_(this.handle, type_, options)
+    }
+
+    /// The read-only RTCDataChannel property **`label`** returns a string containing a name describing the data channel. These labels are not required to be unique.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/label)
+    func label(): string {
+        return __bx_RTCDataChannel_get_label(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`ordered`** indicates whether or not the data channel guarantees in-order delivery of messages; the default is true, which indicates that the data channel is indeed ordered. This is set when the RTCDataChannel is created, by setting the ordered property on the object passed as RTCPeerConnection.createDataChannel()'s options parameter.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/ordered)
+    func ordered(): bool {
+        return __bx_RTCDataChannel_get_ordered(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`maxPacketLifeTime`** returns the amount of time, in milliseconds, the browser is allowed to take to attempt to transmit a message, as set when the data channel was created, or null. This limits how long the browser can continue to attempt to transmit and retransmit the message before giving up.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/maxPacketLifeTime)
+    func maxPacketLifeTime(): option<int> {
+        return __bx_RTCDataChannel_get_maxPacketLifeTime(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`maxRetransmits`** returns the maximum number of times the browser should try to retransmit a message before giving up, as set when the data channel was created, or null, which indicates that there is no maximum. This can only be set when the RTCDataChannel is created by calling RTCPeerConnection.createDataChannel(), using the maxRetransmits field in the specified options.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/maxRetransmits)
+    func maxRetransmits(): option<int> {
+        return __bx_RTCDataChannel_get_maxRetransmits(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`protocol`** returns a string containing the name of the subprotocol in use. If no protocol was specified when the data channel was created, then this property's value is the empty string ("").
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/protocol)
+    func protocol(): string {
+        return __bx_RTCDataChannel_get_protocol(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`negotiated`** indicates whether the RTCDataChannel's connection was negotiated by the Web app (true) or by the WebRTC layer (false). The default is false.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/negotiated)
+    func negotiated(): bool {
+        return __bx_RTCDataChannel_get_negotiated(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`id`** returns an ID number (between 0 and 65,534) which uniquely identifies the RTCDataChannel. This ID is set at the time the data channel is created, either by the user agent (if RTCDataChannel.negotiated is false) or by the site or app script (if negotiated is true).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/id)
+    func id(): option<int> {
+        return __bx_RTCDataChannel_get_id(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`readyState`** returns a string which indicates the state of the data channel's underlying data connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/readyState)
+    func readyState(): RTCDataChannelState {
+        return __bx_RTCDataChannel_get_readyState(this.handle)
+    }
+
+    /// The read-only RTCDataChannel property **`bufferedAmount`** returns the number of bytes of data currently queued to be sent over the data channel. The queue may build up as a result of calls to the send() method. This only includes data buffered by the user agent itself; it doesn't include any framing overhead or buffering done by the operating system or network hardware.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/bufferedAmount)
+    func bufferedAmount(): int {
+        return __bx_RTCDataChannel_get_bufferedAmount(this.handle)
+    }
+
+    /// The RTCDataChannel property **`bufferedAmountLowThreshold`** is used to specify the number of bytes of buffered outgoing data that is considered "low." The default value is 0. When the number of buffered outgoing bytes, as indicated by the bufferedAmount property, falls to or below this value, a bufferedamountlow event is fired. This event may be used, for example, to implement code which queues more messages to be sent whenever there's room to buffer them. Listeners may be added with onbufferedamountlow or addEventListener().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/bufferedAmountLowThreshold)
+    func bufferedAmountLowThreshold(): int {
+        return __bx_RTCDataChannel_get_bufferedAmountLowThreshold(this.handle)
+    }
+
+    func setBufferedAmountLowThreshold(v: int) {
+        __bx_RTCDataChannel_set_bufferedAmountLowThreshold(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/open_event)
+    func onopen(): option<func(event: Event): any> {
+        return __bx_RTCDataChannel_get_onopen(this.handle)
+    }
+
+    func setOnopen(v: option<func(event: Event): any>) {
+        __bx_RTCDataChannel_set_onopen(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/bufferedamountlow_event)
+    func onbufferedamountlow(): option<func(event: Event): any> {
+        return __bx_RTCDataChannel_get_onbufferedamountlow(this.handle)
+    }
+
+    func setOnbufferedamountlow(v: option<func(event: Event): any>) {
+        __bx_RTCDataChannel_set_onbufferedamountlow(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/error_event)
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_RTCDataChannel_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_RTCDataChannel_set_onerror(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/closing_event)
+    func onclosing(): option<func(event: Event): any> {
+        return __bx_RTCDataChannel_get_onclosing(this.handle)
+    }
+
+    func setOnclosing(v: option<func(event: Event): any>) {
+        __bx_RTCDataChannel_set_onclosing(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/close_event)
+    func onclose(): option<func(event: Event): any> {
+        return __bx_RTCDataChannel_get_onclose(this.handle)
+    }
+
+    func setOnclose(v: option<func(event: Event): any>) {
+        __bx_RTCDataChannel_set_onclose(this.handle, v)
+    }
+
+    /// The **`RTCDataChannel.close()`** method closes the RTCDataChannel. Either peer is permitted to call this method to initiate closure of the channel.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/close)
+    func close() {
+        __bx_RTCDataChannel_close(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/message_event)
+    func onmessage(): option<func(event: MessageEvent): any> {
+        return __bx_RTCDataChannel_get_onmessage(this.handle)
+    }
+
+    func setOnmessage(v: option<func(event: MessageEvent): any>) {
+        __bx_RTCDataChannel_set_onmessage(this.handle, v)
+    }
+
+    /// The property **`binaryType`** on the RTCDataChannel interface is a string which specifies the type of object which should be used to represent binary data received on the RTCDataChannel. Values allowed by the WebSocket.binaryType property are also permitted here: blob if Blob objects are being used or arraybuffer if ArrayBuffer objects are being used. The default is arraybuffer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/binaryType)
+    func binaryType(): BinaryType {
+        return __bx_RTCDataChannel_get_binaryType(this.handle)
+    }
+
+    func setBinaryType(v: BinaryType) {
+        __bx_RTCDataChannel_set_binaryType(this.handle, v)
+    }
+
+    /// The **`send()`** method of the RTCDataChannel interface sends data across the data channel to the remote peer. This can be done any time except during the initial process of creating the underlying transport channel. Data sent before connecting is buffered if possible (or an error occurs if it's not possible), and is also buffered if sent while the connection is closing or closed.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send)
+    func send(data: string) {
+        __bx_RTCDataChannel_send(this.handle, data)
+    }
+
+    /// IDL attribute priority: RTCPriorityType
+    func priority(): RTCPriorityType {
+        return __bx_RTCDataChannel_get_priority(this.handle)
+    }
+}
+
+extern {
+    func __bx_RTCDataChannel_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCDataChannel_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCDataChannel_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_RTCDataChannel_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_RTCDataChannel_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_RTCDataChannel_get_ordered(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.ordered)"
+    }
+    func __bx_RTCDataChannel_get_maxPacketLifeTime(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.maxPacketLifeTime)"
+    }
+    func __bx_RTCDataChannel_get_maxRetransmits(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.maxRetransmits)"
+    }
+    func __bx_RTCDataChannel_get_protocol(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.protocol)"
+    }
+    func __bx_RTCDataChannel_get_negotiated(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.negotiated)"
+    }
+    func __bx_RTCDataChannel_get_id(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.id)"
+    }
+    func __bx_RTCDataChannel_get_readyState(h: any): RTCDataChannelState = {
+        frontend: "(h) => (h == null ? undefined : h.readyState)"
+    }
+    func __bx_RTCDataChannel_get_bufferedAmount(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.bufferedAmount)"
+    }
+    func __bx_RTCDataChannel_get_bufferedAmountLowThreshold(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.bufferedAmountLowThreshold)"
+    }
+    func __bx_RTCDataChannel_set_bufferedAmountLowThreshold(h: any, v: int) = {
+        frontend: "(h, v) => { if (h != null) h.bufferedAmountLowThreshold = v; }"
+    }
+    func __bx_RTCDataChannel_get_onopen(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onopen)"
+    }
+    func __bx_RTCDataChannel_set_onopen(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onopen = v; }"
+    }
+    func __bx_RTCDataChannel_get_onbufferedamountlow(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onbufferedamountlow)"
+    }
+    func __bx_RTCDataChannel_set_onbufferedamountlow(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onbufferedamountlow = v; }"
+    }
+    func __bx_RTCDataChannel_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_RTCDataChannel_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+    func __bx_RTCDataChannel_get_onclosing(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onclosing)"
+    }
+    func __bx_RTCDataChannel_set_onclosing(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onclosing = v; }"
+    }
+    func __bx_RTCDataChannel_get_onclose(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onclose)"
+    }
+    func __bx_RTCDataChannel_set_onclose(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onclose = v; }"
+    }
+    func __bx_RTCDataChannel_close(h: any) = {
+        frontend: "(h) => { if (h != null) h.close(); }"
+    }
+    func __bx_RTCDataChannel_get_onmessage(h: any): option<func(event: MessageEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onmessage)"
+    }
+    func __bx_RTCDataChannel_set_onmessage(h: any, v: option<func(event: MessageEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onmessage = v; }"
+    }
+    func __bx_RTCDataChannel_get_binaryType(h: any): BinaryType = {
+        frontend: "(h) => (h == null ? undefined : h.binaryType)"
+    }
+    func __bx_RTCDataChannel_set_binaryType(h: any, v: BinaryType) = {
+        frontend: "(h, v) => { if (h != null) h.binaryType = v; }"
+    }
+    func __bx_RTCDataChannel_send(h: any, data: string) = {
+        frontend: "(h, data) => { if (h != null) h.send(data); }"
+    }
+    func __bx_RTCDataChannel_get_priority(h: any): RTCPriorityType = {
+        frontend: "(h) => (h == null ? undefined : h.priority)"
+    }
+}
+
+/// inherits Event
+/// The **`RTCDataChannelEvent`** interface represents an event related to a specific RTCDataChannel.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannelEvent)
+type RTCDataChannelEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_RTCDataChannelEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_RTCDataChannelEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_RTCDataChannelEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_RTCDataChannelEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_RTCDataChannelEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_RTCDataChannelEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_RTCDataChannelEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_RTCDataChannelEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_RTCDataChannelEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_RTCDataChannelEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_RTCDataChannelEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_RTCDataChannelEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_RTCDataChannelEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_RTCDataChannelEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_RTCDataChannelEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_RTCDataChannelEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_RTCDataChannelEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_RTCDataChannelEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_RTCDataChannelEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_RTCDataChannelEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The read-only property **`RTCDataChannelEvent.channel`** returns the RTCDataChannel associated with the event.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannelEvent/channel)
+    func channel(): RTCDataChannel {
+        return new RTCDataChannel(__bx_RTCDataChannelEvent_get_channel(this.handle))
+    }
+}
+
+/// Constructor for RTCDataChannelEvent.
+/// 
+/// The **`RTCDataChannelEvent`** interface represents an event related to a specific RTCDataChannel.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannelEvent)
+func newRTCDataChannelEvent(type_: string, eventInitDict: any): RTCDataChannelEvent {
+    return new RTCDataChannelEvent(__bx_RTCDataChannelEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_RTCDataChannelEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCDataChannelEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_RTCDataChannelEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_RTCDataChannelEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_RTCDataChannelEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_RTCDataChannelEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_RTCDataChannelEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_RTCDataChannelEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_RTCDataChannelEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_RTCDataChannelEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_RTCDataChannelEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_RTCDataChannelEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_RTCDataChannelEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_RTCDataChannelEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_RTCDataChannelEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_RTCDataChannelEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_RTCDataChannelEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_RTCDataChannelEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_RTCDataChannelEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_RTCDataChannelEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_RTCDataChannelEvent_get_channel(h: any): RTCDataChannel = {
+        frontend: "(h) => (h == null ? undefined : h.channel)"
+    }
+    func __bx_RTCDataChannelEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new RTCDataChannelEvent(type_, eventInitDict)"
+    }
+}
+
+/// inherits EventTarget
+/// The **`RTCDtlsTransport`** interface provides access to information about the Datagram Transport Layer Security (DTLS) transport over which a RTCPeerConnection's RTP and RTCP packets are sent and received by its RTCRtpSender and RTCRtpReceiver objects.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport)
+type RTCDtlsTransport {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCDtlsTransport_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCDtlsTransport_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_RTCDtlsTransport_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_RTCDtlsTransport_when_(this.handle, type_, options)
+    }
+
+    /// The **`iceTransport`** read-only property of the RTCDtlsTransport interface contains a reference to the underlying RTCIceTransport.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/iceTransport)
+    func iceTransport(): RTCIceTransport {
+        return new RTCIceTransport(__bx_RTCDtlsTransport_get_iceTransport(this.handle))
+    }
+
+    /// The **`state`** read-only property of the RTCDtlsTransport interface provides information which describes a Datagram Transport Layer Security (DTLS) transport state.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/state)
+    func state(): RTCDtlsTransportState {
+        return __bx_RTCDtlsTransport_get_state(this.handle)
+    }
+
+    /// IDL operation getRemoteCertificates
+    func getRemoteCertificates(): []any {
+        return __bx_RTCDtlsTransport_getRemoteCertificates(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/statechange_event)
+    func onstatechange(): option<func(event: Event): any> {
+        return __bx_RTCDtlsTransport_get_onstatechange(this.handle)
+    }
+
+    func setOnstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCDtlsTransport_set_onstatechange(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/error_event)
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_RTCDtlsTransport_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_RTCDtlsTransport_set_onerror(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_RTCDtlsTransport_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCDtlsTransport_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCDtlsTransport_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_RTCDtlsTransport_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_RTCDtlsTransport_get_iceTransport(h: any): RTCIceTransport = {
+        frontend: "(h) => (h == null ? undefined : h.iceTransport)"
+    }
+    func __bx_RTCDtlsTransport_get_state(h: any): RTCDtlsTransportState = {
+        frontend: "(h) => (h == null ? undefined : h.state)"
+    }
+    func __bx_RTCDtlsTransport_getRemoteCertificates(h: any): []any = {
+        frontend: "(h) => (h == null ? undefined : h.getRemoteCertificates())"
+    }
+    func __bx_RTCDtlsTransport_get_onstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onstatechange)"
+    }
+    func __bx_RTCDtlsTransport_set_onstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onstatechange = v; }"
+    }
+    func __bx_RTCDtlsTransport_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_RTCDtlsTransport_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+}
+
+/// inherits EventTarget
+/// The **`RTCDTMFSender`** interface provides a mechanism for transmitting DTMF codes on a WebRTC RTCPeerConnection. You gain access to the connection's RTCDTMFSender through the RTCRtpSender.dtmf property on the audio track you wish to send DTMF with.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender)
+type RTCDTMFSender {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCDTMFSender_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCDTMFSender_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_RTCDTMFSender_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_RTCDTMFSender_when_(this.handle, type_, options)
+    }
+
+    /// The **`insertDTMF()`** method of the RTCDTMFSender interface sends DTMF tones to the remote peer over the RTCPeerConnection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender/insertDTMF)
+    func insertDTMF(tones: string, duration: int, interToneGap: int) {
+        __bx_RTCDTMFSender_insertDTMF(this.handle, tones, duration, interToneGap)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender/tonechange_event)
+    func ontonechange(): option<func(event: Event): any> {
+        return __bx_RTCDTMFSender_get_ontonechange(this.handle)
+    }
+
+    func setOntonechange(v: option<func(event: Event): any>) {
+        __bx_RTCDTMFSender_set_ontonechange(this.handle, v)
+    }
+
+    /// The **`canInsertDTMF`** read-only property of the RTCDTMFSender interface returns a boolean value which indicates whether the RTCDTMFSender is capable of sending DTMF tones over the RTCPeerConnection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender/canInsertDTMF)
+    func canInsertDTMF(): bool {
+        return __bx_RTCDTMFSender_get_canInsertDTMF(this.handle)
+    }
+
+    /// The RTCDTMFSender interface's **`toneBuffer`** property returns a string containing a list of the DTMF tones currently queued for sending to the remote peer over the RTCPeerConnection. To place tones into the buffer, call insertDTMF().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender/toneBuffer)
+    func toneBuffer(): string {
+        return __bx_RTCDTMFSender_get_toneBuffer(this.handle)
+    }
+}
+
+extern {
+    func __bx_RTCDTMFSender_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCDTMFSender_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCDTMFSender_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_RTCDTMFSender_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_RTCDTMFSender_insertDTMF(h: any, tones: string, duration: int, interToneGap: int) = {
+        frontend: "(h, tones, duration, interToneGap) => { if (h != null) h.insertDTMF(tones, duration, interToneGap); }"
+    }
+    func __bx_RTCDTMFSender_get_ontonechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontonechange)"
+    }
+    func __bx_RTCDTMFSender_set_ontonechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontonechange = v; }"
+    }
+    func __bx_RTCDTMFSender_get_canInsertDTMF(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.canInsertDTMF)"
+    }
+    func __bx_RTCDTMFSender_get_toneBuffer(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.toneBuffer)"
+    }
+}
+
+/// inherits Event
+/// The **`RTCDTMFToneChangeEvent`** interface represents events sent to indicate that DTMF tones have started or finished playing. This interface is used by the tonechange event.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFToneChangeEvent)
+type RTCDTMFToneChangeEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_RTCDTMFToneChangeEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_RTCDTMFToneChangeEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_RTCDTMFToneChangeEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_RTCDTMFToneChangeEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_RTCDTMFToneChangeEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_RTCDTMFToneChangeEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_RTCDTMFToneChangeEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_RTCDTMFToneChangeEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_RTCDTMFToneChangeEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_RTCDTMFToneChangeEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_RTCDTMFToneChangeEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_RTCDTMFToneChangeEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_RTCDTMFToneChangeEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_RTCDTMFToneChangeEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The read-only property **`RTCDTMFToneChangeEvent.tone`** returns the DTMF character which has just begun to play, or an empty string (""). if all queued tones have finished playing (that is, RTCDTMFSender.toneBuffer is empty).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFToneChangeEvent/tone)
+    func tone(): string {
+        return __bx_RTCDTMFToneChangeEvent_get_tone(this.handle)
+    }
+}
+
+/// Constructor for RTCDTMFToneChangeEvent.
+/// 
+/// The **`RTCDTMFToneChangeEvent`** interface represents events sent to indicate that DTMF tones have started or finished playing. This interface is used by the tonechange event.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFToneChangeEvent)
+func newRTCDTMFToneChangeEvent(type_: string, eventInitDict: any): RTCDTMFToneChangeEvent {
+    return new RTCDTMFToneChangeEvent(__bx_RTCDTMFToneChangeEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_RTCDTMFToneChangeEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_RTCDTMFToneChangeEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_RTCDTMFToneChangeEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_RTCDTMFToneChangeEvent_get_tone(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.tone)"
+    }
+    func __bx_RTCDTMFToneChangeEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new RTCDTMFToneChangeEvent(type_, eventInitDict)"
+    }
+}
+
+/// inherits DOMException
+/// The **`RTCError`** interface describes an error which has occurred while handling WebRTC operations. It's based upon the standard DOMException interface that describes general DOM errors.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError)
+type RTCError {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute name: DOMString
+    func name(): string {
+        return __bx_RTCError_get_name(this.handle)
+    }
+
+    /// IDL attribute message: DOMString
+    func message(): string {
+        return __bx_RTCError_get_message(this.handle)
+    }
+
+    /// IDL attribute code: unsigned short
+    func code(): int {
+        return __bx_RTCError_get_code(this.handle)
+    }
+
+    /// The RTCError interface's read-only **`errorDetail`** property is a string indicating the WebRTC-specific error code that occurred.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/errorDetail)
+    func errorDetail(): RTCErrorDetailType {
+        return __bx_RTCError_get_errorDetail(this.handle)
+    }
+
+    /// The RTCError interface's read-only property **`sdpLineNumber`** specifies the line number within the SDP at which a syntax error occurred while parsing it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/sdpLineNumber)
+    func sdpLineNumber(): option<int> {
+        return __bx_RTCError_get_sdpLineNumber(this.handle)
+    }
+
+    /// The read-only **`sctpCauseCode`** property in an RTCError object provides the SCTP cause code explaining why the SCTP negotiation failed, if the RTCError represents an SCTP error.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/sctpCauseCode)
+    func sctpCauseCode(): option<int> {
+        return __bx_RTCError_get_sctpCauseCode(this.handle)
+    }
+
+    /// The RTCError read-only property **`receivedAlert`** specifies the fatal DTLS error which resulted in an alert being received from the remote peer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/receivedAlert)
+    func receivedAlert(): option<int> {
+        return __bx_RTCError_get_receivedAlert(this.handle)
+    }
+
+    /// The read-only **`sentAlert`** property in an RTCError object specifies the DTLS alert number occurred while sending data to the remote peer, if the error represents an outbound DTLS error.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/sentAlert)
+    func sentAlert(): option<int> {
+        return __bx_RTCError_get_sentAlert(this.handle)
+    }
+
+    /// IDL attribute httpRequestStatusCode: long
+    func httpRequestStatusCode(): option<int> {
+        return __bx_RTCError_get_httpRequestStatusCode(this.handle)
+    }
+}
+
+/// Constructor for RTCError.
+/// 
+/// The **`RTCError`** interface describes an error which has occurred while handling WebRTC operations. It's based upon the standard DOMException interface that describes general DOM errors.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError)
+func newRTCError(init: any, message: string): RTCError {
+    return new RTCError(__bx_RTCError_construct(init, message))
+}
+
+extern {
+    func __bx_RTCError_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+    func __bx_RTCError_get_message(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.message)"
+    }
+    func __bx_RTCError_get_code(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.code)"
+    }
+    func __bx_RTCError_get_errorDetail(h: any): RTCErrorDetailType = {
+        frontend: "(h) => (h == null ? undefined : h.errorDetail)"
+    }
+    func __bx_RTCError_get_sdpLineNumber(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.sdpLineNumber)"
+    }
+    func __bx_RTCError_get_sctpCauseCode(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.sctpCauseCode)"
+    }
+    func __bx_RTCError_get_receivedAlert(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.receivedAlert)"
+    }
+    func __bx_RTCError_get_sentAlert(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.sentAlert)"
+    }
+    func __bx_RTCError_get_httpRequestStatusCode(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.httpRequestStatusCode)"
+    }
+    func __bx_RTCError_construct(init: any, message: string): any = {
+        frontend: "(init, message) => new RTCError(init, message)"
+    }
+}
+
+/// inherits Event
+/// The WebRTC API's **`RTCErrorEvent`** interface represents an error sent to a WebRTC object. It's based on the standard Event interface, but adds RTC-specific information describing the error, as shown below.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCErrorEvent)
+type RTCErrorEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_RTCErrorEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_RTCErrorEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_RTCErrorEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_RTCErrorEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_RTCErrorEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_RTCErrorEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_RTCErrorEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_RTCErrorEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_RTCErrorEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_RTCErrorEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_RTCErrorEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_RTCErrorEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_RTCErrorEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_RTCErrorEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_RTCErrorEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_RTCErrorEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_RTCErrorEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_RTCErrorEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_RTCErrorEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_RTCErrorEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The read-only RTCErrorEvent property **`error`** contains an RTCError object describing the details of the error which the event is announcing.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCErrorEvent/error)
+    func error(): RTCError {
+        return new RTCError(__bx_RTCErrorEvent_get_error(this.handle))
+    }
+}
+
+/// Constructor for RTCErrorEvent.
+/// 
+/// The WebRTC API's **`RTCErrorEvent`** interface represents an error sent to a WebRTC object. It's based on the standard Event interface, but adds RTC-specific information describing the error, as shown below.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCErrorEvent)
+func newRTCErrorEvent(type_: string, eventInitDict: any): RTCErrorEvent {
+    return new RTCErrorEvent(__bx_RTCErrorEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_RTCErrorEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCErrorEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_RTCErrorEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_RTCErrorEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_RTCErrorEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_RTCErrorEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_RTCErrorEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_RTCErrorEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_RTCErrorEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_RTCErrorEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_RTCErrorEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_RTCErrorEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_RTCErrorEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_RTCErrorEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_RTCErrorEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_RTCErrorEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_RTCErrorEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_RTCErrorEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_RTCErrorEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_RTCErrorEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_RTCErrorEvent_get_error(h: any): RTCError = {
+        frontend: "(h) => (h == null ? undefined : h.error)"
+    }
+    func __bx_RTCErrorEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new RTCErrorEvent(type_, eventInitDict)"
+    }
+}
+
+/// The **`RTCIceCandidate`** interface—part of the WebRTC API—represents a candidate Interactive Connectivity Establishment (ICE) configuration which may be used to establish an RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate)
+type RTCIceCandidate {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The read-only property **`candidate`** on the RTCIceCandidate interface returns a string describing the candidate in detail. Most of the other properties of RTCIceCandidate are actually extracted from this string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/candidate)
+    func candidate(): string {
+        return __bx_RTCIceCandidate_get_candidate(this.handle)
+    }
+
+    /// The read-only property **`sdpMid`** on the RTCIceCandidate interface returns a string specifying the media stream identification tag of the media component with which the candidate is associated. This ID uniquely identifies a given stream for the component with which the candidate is associated.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/sdpMid)
+    func sdpMid(): option<string> {
+        return __bx_RTCIceCandidate_get_sdpMid(this.handle)
+    }
+
+    /// The read-only **`sdpMLineIndex`** property on the RTCIceCandidate interface is a zero-based index of the m-line describing the media associated with the candidate.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/sdpMLineIndex)
+    func sdpMLineIndex(): option<int> {
+        return __bx_RTCIceCandidate_get_sdpMLineIndex(this.handle)
+    }
+
+    /// The **`foundation`** read-only property of the RTCIceCandidate interface is a string that allows correlation of candidates from a common network path on multiple RTCIceTransport objects.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/foundation)
+    func foundation(): option<string> {
+        return __bx_RTCIceCandidate_get_foundation(this.handle)
+    }
+
+    /// The read-only **`component`** property on the RTCIceCandidate interface is a string which indicates whether the candidate is an RTP or an RTCP candidate.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/component)
+    func component(): option<RTCIceComponent> {
+        return __bx_RTCIceCandidate_get_component(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`priority`** property specifies the candidate's priority according to the remote peer; the higher this value is, the better the remote peer considers the candidate to be.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/priority)
+    func priority(): option<int> {
+        return __bx_RTCIceCandidate_get_priority(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`address`** property is a string providing the IP address of the device which is the source of the candidate. The address is null by default if not otherwise specified.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/address)
+    func address(): option<string> {
+        return __bx_RTCIceCandidate_get_address(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`protocol`** property is a string which indicates whether the candidate uses UDP or TCP as its transport protocol.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/protocol)
+    func protocol(): option<RTCIceProtocol> {
+        return __bx_RTCIceCandidate_get_protocol(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`port`** property contains the port number on the device at the address given by RTCIceCandidate.address at which the candidate's peer can be reached.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/port)
+    func port(): option<int> {
+        return __bx_RTCIceCandidate_get_port(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`type`** specifies the type of candidate the object represents.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/type)
+    func type_(): option<RTCIceCandidateType> {
+        return __bx_RTCIceCandidate_get_type_(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`tcpType`** property is included on TCP candidates to provide additional details about the candidate type.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/tcpType)
+    func tcpType(): option<RTCIceTcpCandidateType> {
+        return __bx_RTCIceCandidate_get_tcpType(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`relatedAddress`** property is a string indicating the related address of a relay or reflexive candidate.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/relatedAddress)
+    func relatedAddress(): option<string> {
+        return __bx_RTCIceCandidate_get_relatedAddress(this.handle)
+    }
+
+    /// The RTCIceCandidate interface's read-only **`relatedPort`** property indicates the port number of reflexive or relay candidates.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/relatedPort)
+    func relatedPort(): option<int> {
+        return __bx_RTCIceCandidate_get_relatedPort(this.handle)
+    }
+
+    /// The read-only **`usernameFragment`** property on the RTCIceCandidate interface is a string indicating the username fragment ("ufrag") that uniquely identifies a single ICE interaction session.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/usernameFragment)
+    func usernameFragment(): option<string> {
+        return __bx_RTCIceCandidate_get_usernameFragment(this.handle)
+    }
+
+    /// IDL attribute relayProtocol: RTCIceServerTransportProtocol
+    func relayProtocol(): option<RTCIceServerTransportProtocol> {
+        return __bx_RTCIceCandidate_get_relayProtocol(this.handle)
+    }
+
+    /// IDL attribute url: USVString
+    func url(): option<string> {
+        return __bx_RTCIceCandidate_get_url(this.handle)
+    }
+
+    /// The RTCIceCandidate method **`toJSON()`** converts the RTCIceCandidate on which it's called into JSON.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/toJSON)
+    func toJSON(): RTCIceCandidateInit {
+        return __bx_RTCIceCandidate_toJSON(this.handle)
+    }
+}
+
+/// Constructor for RTCIceCandidate.
+/// 
+/// The **`RTCIceCandidate`** interface—part of the WebRTC API—represents a candidate Interactive Connectivity Establishment (ICE) configuration which may be used to establish an RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate)
+func newRTCIceCandidate(candidateInitDict: any): RTCIceCandidate {
+    return new RTCIceCandidate(__bx_RTCIceCandidate_construct(candidateInitDict))
+}
+
+extern {
+    func __bx_RTCIceCandidate_get_candidate(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.candidate)"
+    }
+    func __bx_RTCIceCandidate_get_sdpMid(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.sdpMid)"
+    }
+    func __bx_RTCIceCandidate_get_sdpMLineIndex(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.sdpMLineIndex)"
+    }
+    func __bx_RTCIceCandidate_get_foundation(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.foundation)"
+    }
+    func __bx_RTCIceCandidate_get_component(h: any): option<RTCIceComponent> = {
+        frontend: "(h) => (h == null ? undefined : h.component)"
+    }
+    func __bx_RTCIceCandidate_get_priority(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.priority)"
+    }
+    func __bx_RTCIceCandidate_get_address(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.address)"
+    }
+    func __bx_RTCIceCandidate_get_protocol(h: any): option<RTCIceProtocol> = {
+        frontend: "(h) => (h == null ? undefined : h.protocol)"
+    }
+    func __bx_RTCIceCandidate_get_port(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.port)"
+    }
+    func __bx_RTCIceCandidate_get_type_(h: any): option<RTCIceCandidateType> = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCIceCandidate_get_tcpType(h: any): option<RTCIceTcpCandidateType> = {
+        frontend: "(h) => (h == null ? undefined : h.tcpType)"
+    }
+    func __bx_RTCIceCandidate_get_relatedAddress(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.relatedAddress)"
+    }
+    func __bx_RTCIceCandidate_get_relatedPort(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.relatedPort)"
+    }
+    func __bx_RTCIceCandidate_get_usernameFragment(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.usernameFragment)"
+    }
+    func __bx_RTCIceCandidate_get_relayProtocol(h: any): option<RTCIceServerTransportProtocol> = {
+        frontend: "(h) => (h == null ? undefined : h.relayProtocol)"
+    }
+    func __bx_RTCIceCandidate_get_url(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.url)"
+    }
+    func __bx_RTCIceCandidate_toJSON(h: any): RTCIceCandidateInit = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    func __bx_RTCIceCandidate_construct(candidateInitDict: any): any = {
+        frontend: "(candidateInitDict) => new RTCIceCandidate(candidateInitDict)"
+    }
+}
+
+///  The **`RTCIceCandidatePair`** dictionary describes a pair of ICE candidates which together comprise a description of a viable connection between two WebRTC endpoints. It is used as the return value from RTCIceTransport.getSelectedCandidatePair() to identify the currently-selected candidate pair identified by the ICE agent.
+type RTCIceCandidatePair {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    ///  The **`local`** property of the RTCIceCandidatePair dictionary specifies the RTCIceCandidate which describes the configuration of the local end of a viable WebRTC connection.
+    func local(): RTCIceCandidate {
+        return new RTCIceCandidate(__bx_RTCIceCandidatePair_get_local(this.handle))
+    }
+
+    ///  The **`remote`** property of the RTCIceCandidatePair dictionary specifies the RTCIceCandidate describing the configuration of the remote end of a viable WebRTC connection.
+    func remote(): RTCIceCandidate {
+        return new RTCIceCandidate(__bx_RTCIceCandidatePair_get_remote(this.handle))
+    }
+}
+
+extern {
+    func __bx_RTCIceCandidatePair_get_local(h: any): RTCIceCandidate = {
+        frontend: "(h) => (h == null ? undefined : h.local)"
+    }
+    func __bx_RTCIceCandidatePair_get_remote(h: any): RTCIceCandidate = {
+        frontend: "(h) => (h == null ? undefined : h.remote)"
+    }
+}
+
+/// inherits EventTarget
+/// The **`RTCIceTransport`** interface provides access to information about the ICE transport layer over which the data is being sent and received. This is particularly useful if you need to access state information about the connection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport)
+type RTCIceTransport {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCIceTransport_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCIceTransport_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_RTCIceTransport_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_RTCIceTransport_when_(this.handle, type_, options)
+    }
+
+    /// IDL attribute role: RTCIceRole
+    func role(): RTCIceRole {
+        return __bx_RTCIceTransport_get_role(this.handle)
+    }
+
+    /// IDL attribute component: RTCIceComponent
+    func component(): RTCIceComponent {
+        return __bx_RTCIceTransport_get_component(this.handle)
+    }
+
+    /// The **`state`** read-only property of the RTCIceTransport interface returns the current state of the ICE transport, so you can determine the state of ICE gathering in which the ICE agent currently is operating.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/state)
+    func state(): RTCIceTransportState {
+        return __bx_RTCIceTransport_get_state(this.handle)
+    }
+
+    /// The **`gatheringState`** read-only property of the RTCIceTransport interface returns a string that indicates the current gathering state of the ICE agent for this transport: "new", "gathering", or "complete".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/gatheringState)
+    func gatheringState(): RTCIceGathererState {
+        return __bx_RTCIceTransport_get_gatheringState(this.handle)
+    }
+
+    /// IDL operation getLocalCandidates
+    func getLocalCandidates(): []RTCIceCandidate {
+        return __bx_RTCIceTransport_getLocalCandidates(this.handle)
+    }
+
+    /// IDL operation getRemoteCandidates
+    func getRemoteCandidates(): []RTCIceCandidate {
+        return __bx_RTCIceTransport_getRemoteCandidates(this.handle)
+    }
+
+    /// The **`getSelectedCandidatePair()`** method of the RTCIceTransport interface returns an RTCIceCandidatePair object containing the current best-choice pair of ICE candidates describing the configuration of the endpoints of the transport.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/getSelectedCandidatePair)
+    func getSelectedCandidatePair(): option<RTCIceCandidatePair> {
+        return new RTCIceCandidatePair(__bx_RTCIceTransport_getSelectedCandidatePair(this.handle))
+    }
+
+    /// IDL operation getLocalParameters
+    func getLocalParameters(): option<RTCIceParameters> {
+        return __bx_RTCIceTransport_getLocalParameters(this.handle)
+    }
+
+    /// IDL operation getRemoteParameters
+    func getRemoteParameters(): option<RTCIceParameters> {
+        return __bx_RTCIceTransport_getRemoteParameters(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/statechange_event)
+    func onstatechange(): option<func(event: Event): any> {
+        return __bx_RTCIceTransport_get_onstatechange(this.handle)
+    }
+
+    func setOnstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCIceTransport_set_onstatechange(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/gatheringstatechange_event)
+    func ongatheringstatechange(): option<func(event: Event): any> {
+        return __bx_RTCIceTransport_get_ongatheringstatechange(this.handle)
+    }
+
+    func setOngatheringstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCIceTransport_set_ongatheringstatechange(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/selectedcandidatepairchange_event)
+    func onselectedcandidatepairchange(): option<func(event: Event): any> {
+        return __bx_RTCIceTransport_get_onselectedcandidatepairchange(this.handle)
+    }
+
+    func setOnselectedcandidatepairchange(v: option<func(event: Event): any>) {
+        __bx_RTCIceTransport_set_onselectedcandidatepairchange(this.handle, v)
+    }
+
+    /// IDL operation gather
+    func gather(options: RTCIceGatherOptions) {
+        __bx_RTCIceTransport_gather(this.handle, options)
+    }
+
+    /// IDL operation start
+    func start(remoteParameters: RTCIceParameters, role: RTCIceRole) {
+        __bx_RTCIceTransport_start(this.handle, remoteParameters, role)
+    }
+
+    /// IDL operation stop
+    func stop() {
+        __bx_RTCIceTransport_stop(this.handle)
+    }
+
+    /// IDL operation addRemoteCandidate
+    func addRemoteCandidate(remoteCandidate: RTCIceCandidateInit) {
+        __bx_RTCIceTransport_addRemoteCandidate(this.handle, remoteCandidate)
+    }
+
+    /// IDL attribute onerror: EventHandler
+    func onerror(): option<func(event: ErrorEvent): any> {
+        return __bx_RTCIceTransport_get_onerror(this.handle)
+    }
+
+    func setOnerror(v: option<func(event: ErrorEvent): any>) {
+        __bx_RTCIceTransport_set_onerror(this.handle, v)
+    }
+
+    /// IDL attribute onicecandidate: EventHandler
+    func onicecandidate(): option<func(event: Event): any> {
+        return __bx_RTCIceTransport_get_onicecandidate(this.handle)
+    }
+
+    func setOnicecandidate(v: option<func(event: Event): any>) {
+        __bx_RTCIceTransport_set_onicecandidate(this.handle, v)
+    }
+}
+
+/// Constructor for RTCIceTransport.
+/// 
+/// The **`RTCIceTransport`** interface provides access to information about the ICE transport layer over which the data is being sent and received. This is particularly useful if you need to access state information about the connection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport)
+func newRTCIceTransport(): RTCIceTransport {
+    return new RTCIceTransport(__bx_RTCIceTransport_construct())
+}
+
+extern {
+    func __bx_RTCIceTransport_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCIceTransport_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCIceTransport_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_RTCIceTransport_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_RTCIceTransport_get_role(h: any): RTCIceRole = {
+        frontend: "(h) => (h == null ? undefined : h.role)"
+    }
+    func __bx_RTCIceTransport_get_component(h: any): RTCIceComponent = {
+        frontend: "(h) => (h == null ? undefined : h.component)"
+    }
+    func __bx_RTCIceTransport_get_state(h: any): RTCIceTransportState = {
+        frontend: "(h) => (h == null ? undefined : h.state)"
+    }
+    func __bx_RTCIceTransport_get_gatheringState(h: any): RTCIceGathererState = {
+        frontend: "(h) => (h == null ? undefined : h.gatheringState)"
+    }
+    func __bx_RTCIceTransport_getLocalCandidates(h: any): []RTCIceCandidate = {
+        frontend: "(h) => (h == null ? undefined : h.getLocalCandidates())"
+    }
+    func __bx_RTCIceTransport_getRemoteCandidates(h: any): []RTCIceCandidate = {
+        frontend: "(h) => (h == null ? undefined : h.getRemoteCandidates())"
+    }
+    func __bx_RTCIceTransport_getSelectedCandidatePair(h: any): option<RTCIceCandidatePair> = {
+        frontend: "(h) => (h == null ? undefined : h.getSelectedCandidatePair())"
+    }
+    func __bx_RTCIceTransport_getLocalParameters(h: any): option<RTCIceParameters> = {
+        frontend: "(h) => (h == null ? undefined : h.getLocalParameters())"
+    }
+    func __bx_RTCIceTransport_getRemoteParameters(h: any): option<RTCIceParameters> = {
+        frontend: "(h) => (h == null ? undefined : h.getRemoteParameters())"
+    }
+    func __bx_RTCIceTransport_get_onstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onstatechange)"
+    }
+    func __bx_RTCIceTransport_set_onstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onstatechange = v; }"
+    }
+    func __bx_RTCIceTransport_get_ongatheringstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ongatheringstatechange)"
+    }
+    func __bx_RTCIceTransport_set_ongatheringstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ongatheringstatechange = v; }"
+    }
+    func __bx_RTCIceTransport_get_onselectedcandidatepairchange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onselectedcandidatepairchange)"
+    }
+    func __bx_RTCIceTransport_set_onselectedcandidatepairchange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onselectedcandidatepairchange = v; }"
+    }
+    func __bx_RTCIceTransport_gather(h: any, options: RTCIceGatherOptions) = {
+        frontend: "(h, options) => { if (h != null) h.gather(options); }"
+    }
+    func __bx_RTCIceTransport_start(h: any, remoteParameters: RTCIceParameters, role: RTCIceRole) = {
+        frontend: "(h, remoteParameters, role) => { if (h != null) h.start(remoteParameters, role); }"
+    }
+    func __bx_RTCIceTransport_stop(h: any) = {
+        frontend: "(h) => { if (h != null) h.stop(); }"
+    }
+    func __bx_RTCIceTransport_addRemoteCandidate(h: any, remoteCandidate: RTCIceCandidateInit) = {
+        frontend: "(h, remoteCandidate) => { if (h != null) h.addRemoteCandidate(remoteCandidate); }"
+    }
+    func __bx_RTCIceTransport_get_onerror(h: any): option<func(event: ErrorEvent): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onerror)"
+    }
+    func __bx_RTCIceTransport_set_onerror(h: any, v: option<func(event: ErrorEvent): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onerror = v; }"
+    }
+    func __bx_RTCIceTransport_get_onicecandidate(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onicecandidate)"
+    }
+    func __bx_RTCIceTransport_set_onicecandidate(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onicecandidate = v; }"
+    }
+    func __bx_RTCIceTransport_construct(): any = {
+        frontend: "() => new RTCIceTransport()"
+    }
+}
+
+/// inherits EventTarget
+/// The **`RTCPeerConnection`** interface represents a WebRTC connection between the local computer and a remote peer. It provides methods to connect to a remote peer, maintain and monitor the connection, and close the connection once it's no longer needed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection)
+type RTCPeerConnection {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCPeerConnection_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCPeerConnection_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_RTCPeerConnection_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_RTCPeerConnection_when_(this.handle, type_, options)
+    }
+
+    /// The **`createOffer()`** method of the RTCPeerConnection interface initiates the creation of an SDP offer for the purpose of starting a new WebRTC connection to a remote peer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createOffer)
+    func createOffer(options: RTCOfferOptions): RTCSessionDescriptionInit {
+        return __bx_RTCPeerConnection_createOffer(this.handle, options)
+    }
+
+    /// The **`createAnswer()`** method of the RTCPeerConnection interface creates an SDP answer to an offer received from a remote peer during the offer/answer negotiation of a WebRTC connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createAnswer)
+    func createAnswer(options: RTCAnswerOptions): RTCSessionDescriptionInit {
+        return __bx_RTCPeerConnection_createAnswer(this.handle, options)
+    }
+
+    /// The **`setLocalDescription()`** method of the RTCPeerConnection interface changes the local description associated with the connection. This description specifies the properties of the local end of the connection, including the media format. The method takes a single parameter—the session description—and it returns a Promise which is fulfilled once the description has been changed, asynchronously.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setLocalDescription)
+    func setLocalDescription(description: RTCLocalSessionDescriptionInit) {
+        __bx_RTCPeerConnection_setLocalDescription(this.handle, description)
+    }
+
+    /// The **`localDescription`** read-only property of the RTCPeerConnection interface returns an RTCSessionDescription describing the session for the local end of the connection. If it has not yet been set, this is null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/localDescription)
+    func localDescription(): option<RTCSessionDescription> {
+        return new RTCSessionDescription(__bx_RTCPeerConnection_get_localDescription(this.handle))
+    }
+
+    /// The **`currentLocalDescription`** read-only property of the RTCPeerConnection interface returns an RTCSessionDescription object describing the local end of the connection as it was most recently successfully negotiated since the last time the RTCPeerConnection finished negotiating and connecting to a remote peer. Also included is a list of any ICE candidates that may already have been generated by the ICE agent since the offer or answer represented by the description was first instantiated.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/currentLocalDescription)
+    func currentLocalDescription(): option<RTCSessionDescription> {
+        return new RTCSessionDescription(__bx_RTCPeerConnection_get_currentLocalDescription(this.handle))
+    }
+
+    /// The **`pendingLocalDescription`** read-only property of the RTCPeerConnection interface returns an RTCSessionDescription object describing a pending configuration change for the local end of the connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/pendingLocalDescription)
+    func pendingLocalDescription(): option<RTCSessionDescription> {
+        return new RTCSessionDescription(__bx_RTCPeerConnection_get_pendingLocalDescription(this.handle))
+    }
+
+    /// The **`setRemoteDescription()`** method of the RTCPeerConnection interface sets the specified session description as the remote peer's current offer or answer. The description specifies the properties of the remote end of the connection, including the media format. The method takes a single parameter—the session description—and it returns a Promise which is fulfilled once the description has been changed, asynchronously.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setRemoteDescription)
+    func setRemoteDescription(description: RTCSessionDescriptionInit) {
+        __bx_RTCPeerConnection_setRemoteDescription(this.handle, description)
+    }
+
+    /// The **`remoteDescription`** read-only property of the RTCPeerConnection interface returns a RTCSessionDescription describing the session (which includes configuration and media information) for the remote end of the connection. If this hasn't been set yet, this is null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/remoteDescription)
+    func remoteDescription(): option<RTCSessionDescription> {
+        return new RTCSessionDescription(__bx_RTCPeerConnection_get_remoteDescription(this.handle))
+    }
+
+    /// The **`currentRemoteDescription`** read-only property of the RTCPeerConnection interface returns an RTCSessionDescription object describing the remote end of the connection as it was most recently successfully negotiated since the last time the RTCPeerConnection finished negotiating and connecting to a remote peer. Also included is a list of any ICE candidates that may already have been generated by the ICE agent since the offer or answer represented by the description was first instantiated.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/currentRemoteDescription)
+    func currentRemoteDescription(): option<RTCSessionDescription> {
+        return new RTCSessionDescription(__bx_RTCPeerConnection_get_currentRemoteDescription(this.handle))
+    }
+
+    /// The **`pendingRemoteDescription`** read-only property of the RTCPeerConnection interface returns an RTCSessionDescription object describing a pending configuration change for the remote end of the connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/pendingRemoteDescription)
+    func pendingRemoteDescription(): option<RTCSessionDescription> {
+        return new RTCSessionDescription(__bx_RTCPeerConnection_get_pendingRemoteDescription(this.handle))
+    }
+
+    /// The **`addIceCandidate()`** method of the RTCPeerConnection interface adds a new remote candidate to the connection's remote description, which describes the state of the remote end of the connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addIceCandidate)
+    func addIceCandidate(candidate: RTCIceCandidateInit) {
+        __bx_RTCPeerConnection_addIceCandidate(this.handle, candidate)
+    }
+
+    /// The **`signalingState`** read-only property of the RTCPeerConnection interface returns a string value describing the state of the signaling process on the local end of the connection while connecting or reconnecting to another peer. See Signaling in our WebRTC session lifetime page.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/signalingState)
+    func signalingState(): RTCSignalingState {
+        return __bx_RTCPeerConnection_get_signalingState(this.handle)
+    }
+
+    /// The **`iceGatheringState`** read-only property of the RTCPeerConnection interface returns a string that describes the overall ICE gathering state for this connection. This lets you detect, for example, when collection of ICE candidates has finished.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/iceGatheringState)
+    func iceGatheringState(): RTCIceGatheringState {
+        return __bx_RTCPeerConnection_get_iceGatheringState(this.handle)
+    }
+
+    /// The **`iceConnectionState`** read-only property of the RTCPeerConnection interface returns a string which state of the ICE agent associated with the RTCPeerConnection: new, checking, connected, completed, failed, disconnected, and closed.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/iceConnectionState)
+    func iceConnectionState(): RTCIceConnectionState {
+        return __bx_RTCPeerConnection_get_iceConnectionState(this.handle)
+    }
+
+    /// The **`connectionState`** read-only property of the RTCPeerConnection interface indicates the current state of the peer connection by returning one of the following string values: new, connecting, connected, disconnected, failed, or closed.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/connectionState)
+    func connectionState(): RTCPeerConnectionState {
+        return __bx_RTCPeerConnection_get_connectionState(this.handle)
+    }
+
+    /// The **`canTrickleIceCandidates`** read-only property of the RTCPeerConnection interface returns a boolean value which indicates whether or not the remote peer can accept trickled ICE candidates.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/canTrickleIceCandidates)
+    func canTrickleIceCandidates(): option<bool> {
+        return __bx_RTCPeerConnection_get_canTrickleIceCandidates(this.handle)
+    }
+
+    /// The **`restartIce()`** method of the RTCPeerConnection interface allows a web application to request that ICE candidate gathering be redone on both ends of the connection. This simplifies the process by allowing the same method to be used by either the caller or the receiver to trigger an ICE restart.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/restartIce)
+    func restartIce() {
+        __bx_RTCPeerConnection_restartIce(this.handle)
+    }
+
+    /// The **`getConfiguration()`** method of the RTCPeerConnection interface returns an object which indicates the current configuration of the RTCPeerConnection on which the method is called.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/getConfiguration)
+    func getConfiguration(): RTCConfiguration {
+        return __bx_RTCPeerConnection_getConfiguration(this.handle)
+    }
+
+    /// The **`setConfiguration()`** method of the RTCPeerConnection interface sets the current configuration of the connection based on the values included in the specified object. This lets you change the ICE servers used by the connection and which transport policies to use.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setConfiguration)
+    func setConfiguration(configuration: RTCConfiguration) {
+        __bx_RTCPeerConnection_setConfiguration(this.handle, configuration)
+    }
+
+    /// The **`close()`** method of the RTCPeerConnection interface closes the current peer connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/close)
+    func close() {
+        __bx_RTCPeerConnection_close(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/negotiationneeded_event)
+    func onnegotiationneeded(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_onnegotiationneeded(this.handle)
+    }
+
+    func setOnnegotiationneeded(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_onnegotiationneeded(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/icecandidate_event)
+    func onicecandidate(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_onicecandidate(this.handle)
+    }
+
+    func setOnicecandidate(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_onicecandidate(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/icecandidateerror_event)
+    func onicecandidateerror(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_onicecandidateerror(this.handle)
+    }
+
+    func setOnicecandidateerror(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_onicecandidateerror(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/signalingstatechange_event)
+    func onsignalingstatechange(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_onsignalingstatechange(this.handle)
+    }
+
+    func setOnsignalingstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_onsignalingstatechange(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/iceconnectionstatechange_event)
+    func oniceconnectionstatechange(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_oniceconnectionstatechange(this.handle)
+    }
+
+    func setOniceconnectionstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_oniceconnectionstatechange(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/icegatheringstatechange_event)
+    func onicegatheringstatechange(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_onicegatheringstatechange(this.handle)
+    }
+
+    func setOnicegatheringstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_onicegatheringstatechange(this.handle, v)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/connectionstatechange_event)
+    func onconnectionstatechange(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_onconnectionstatechange(this.handle)
+    }
+
+    func setOnconnectionstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_onconnectionstatechange(this.handle, v)
+    }
+
+    /// The **`createOffer()`** method of the RTCPeerConnection interface initiates the creation of an SDP offer for the purpose of starting a new WebRTC connection to a remote peer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createOffer)
+    func createOffer(successCallback: func(description: RTCSessionDescriptionInit), failureCallback: func(error: DOMException), options: RTCOfferOptions) {
+        __bx_RTCPeerConnection_createOffer(this.handle, successCallback, failureCallback, options)
+    }
+
+    /// The **`setLocalDescription()`** method of the RTCPeerConnection interface changes the local description associated with the connection. This description specifies the properties of the local end of the connection, including the media format. The method takes a single parameter—the session description—and it returns a Promise which is fulfilled once the description has been changed, asynchronously.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setLocalDescription)
+    func setLocalDescription(description: RTCLocalSessionDescriptionInit, successCallback: func(), failureCallback: func(error: DOMException)) {
+        __bx_RTCPeerConnection_setLocalDescription(this.handle, description, successCallback, failureCallback)
+    }
+
+    /// The **`createAnswer()`** method of the RTCPeerConnection interface creates an SDP answer to an offer received from a remote peer during the offer/answer negotiation of a WebRTC connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createAnswer)
+    func createAnswer(successCallback: func(description: RTCSessionDescriptionInit), failureCallback: func(error: DOMException)) {
+        __bx_RTCPeerConnection_createAnswer(this.handle, successCallback, failureCallback)
+    }
+
+    /// The **`setRemoteDescription()`** method of the RTCPeerConnection interface sets the specified session description as the remote peer's current offer or answer. The description specifies the properties of the remote end of the connection, including the media format. The method takes a single parameter—the session description—and it returns a Promise which is fulfilled once the description has been changed, asynchronously.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/setRemoteDescription)
+    func setRemoteDescription(description: RTCSessionDescriptionInit, successCallback: func(), failureCallback: func(error: DOMException)) {
+        __bx_RTCPeerConnection_setRemoteDescription(this.handle, description, successCallback, failureCallback)
+    }
+
+    /// The **`addIceCandidate()`** method of the RTCPeerConnection interface adds a new remote candidate to the connection's remote description, which describes the state of the remote end of the connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addIceCandidate)
+    func addIceCandidate(candidate: RTCIceCandidateInit, successCallback: func(), failureCallback: func(error: DOMException)) {
+        __bx_RTCPeerConnection_addIceCandidate(this.handle, candidate, successCallback, failureCallback)
+    }
+
+    /// The **`getSenders()`** method of the RTCPeerConnection interface returns an array of RTCRtpSender objects, each of which represents the RTP sender responsible for transmitting one track's data. A sender object provides methods and properties for examining and controlling the encoding and transmission of the track's data.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/getSenders)
+    func getSenders(): []RTCRtpSender {
+        return __bx_RTCPeerConnection_getSenders(this.handle)
+    }
+
+    /// The **`getReceivers()`** method of the RTCPeerConnection interface returns an array of RTCRtpReceiver objects, each of which represents one RTP receiver. Each RTP receiver manages the reception and decoding of data for a MediaStreamTrack on an RTCPeerConnection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/getReceivers)
+    func getReceivers(): []RTCRtpReceiver {
+        return __bx_RTCPeerConnection_getReceivers(this.handle)
+    }
+
+    /// The **`getTransceivers()`** method of the RTCPeerConnection interface returns a list of the RTCRtpTransceiver objects being used to send and receive data on the connection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/getTransceivers)
+    func getTransceivers(): []RTCRtpTransceiver {
+        return __bx_RTCPeerConnection_getTransceivers(this.handle)
+    }
+
+    /// The **`addTrack()`** method of the RTCPeerConnection interface adds a new media track to the set of tracks which will be transmitted to the other peer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addTrack)
+    func addTrack(track: any, streams: any): RTCRtpSender {
+        return new RTCRtpSender(__bx_RTCPeerConnection_addTrack(this.handle, track, streams))
+    }
+
+    /// The **`removeTrack()`** method of the RTCPeerConnection interface tells the local end of the connection to stop sending media from the specified track, without actually removing the corresponding RTCRtpSender from the list of senders as reported by RTCPeerConnection.getSenders(). If the track is already stopped, or is not in the connection's senders list, this method has no effect.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/removeTrack)
+    func removeTrack(sender: RTCRtpSender) {
+        __bx_RTCPeerConnection_removeTrack(this.handle, sender)
+    }
+
+    /// The **`addTransceiver()`** method of the RTCPeerConnection interface creates a new RTCRtpTransceiver and adds it to the set of transceivers associated with the RTCPeerConnection. Each transceiver represents a bidirectional stream, with both an RTCRtpSender and an RTCRtpReceiver associated with it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/addTransceiver)
+    func addTransceiver(trackOrKind: any, init: RTCRtpTransceiverInit): RTCRtpTransceiver {
+        return new RTCRtpTransceiver(__bx_RTCPeerConnection_addTransceiver(this.handle, trackOrKind, init))
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/track_event)
+    func ontrack(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_ontrack(this.handle)
+    }
+
+    func setOntrack(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_ontrack(this.handle, v)
+    }
+
+    /// The **`sctp`** read-only property of the RTCPeerConnection interface returns an RTCSctpTransport describing the SCTP transport over which SCTP data is being sent and received. If SCTP hasn't been negotiated, this value is null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/sctp)
+    func sctp(): option<RTCSctpTransport> {
+        return new RTCSctpTransport(__bx_RTCPeerConnection_get_sctp(this.handle))
+    }
+
+    /// The **`createDataChannel()`** method of the RTCPeerConnection interface creates a new channel linked with the remote peer, over which any kind of data may be transmitted. This can be useful for back-channel content, such as images, file transfer, text chat, game update packets, and so forth.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/createDataChannel)
+    func createDataChannel(label: string, dataChannelDict: RTCDataChannelInit): RTCDataChannel {
+        return new RTCDataChannel(__bx_RTCPeerConnection_createDataChannel(this.handle, label, dataChannelDict))
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/datachannel_event)
+    func ondatachannel(): option<func(event: Event): any> {
+        return __bx_RTCPeerConnection_get_ondatachannel(this.handle)
+    }
+
+    func setOndatachannel(v: option<func(event: Event): any>) {
+        __bx_RTCPeerConnection_set_ondatachannel(this.handle, v)
+    }
+
+    /// The **`getStats()`** method of the RTCPeerConnection interface returns a promise which resolves with data providing statistics about either the overall connection or about the specified MediaStreamTrack.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/getStats)
+    func getStats(selector: any): RTCStatsReport {
+        return new RTCStatsReport(__bx_RTCPeerConnection_getStats(this.handle, selector))
+    }
+
+    /// IDL operation setIdentityProvider
+    func setIdentityProvider(provider: string, options: RTCIdentityProviderOptions) {
+        __bx_RTCPeerConnection_setIdentityProvider(this.handle, provider, options)
+    }
+
+    /// IDL operation getIdentityAssertion
+    func getIdentityAssertion(): string {
+        return __bx_RTCPeerConnection_getIdentityAssertion(this.handle)
+    }
+
+    /// IDL attribute peerIdentity: [object Object]
+    func peerIdentity(): any {
+        return __bx_RTCPeerConnection_get_peerIdentity(this.handle)
+    }
+
+    /// IDL attribute idpLoginUrl: DOMString
+    func idpLoginUrl(): option<string> {
+        return __bx_RTCPeerConnection_get_idpLoginUrl(this.handle)
+    }
+
+    /// IDL attribute idpErrorInfo: DOMString
+    func idpErrorInfo(): option<string> {
+        return __bx_RTCPeerConnection_get_idpErrorInfo(this.handle)
+    }
+}
+
+/// Constructor for RTCPeerConnection.
+/// 
+/// The **`RTCPeerConnection`** interface represents a WebRTC connection between the local computer and a remote peer. It provides methods to connect to a remote peer, maintain and monitor the connection, and close the connection once it's no longer needed.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection)
+func newRTCPeerConnection(configuration: RTCConfiguration): RTCPeerConnection {
+    return new RTCPeerConnection(__bx_RTCPeerConnection_construct(configuration))
+}
+
+/// The **`generateCertificate()`** static function of the RTCPeerConnection interface creates an X.509 certificate and corresponding private key, returning a promise that resolves with the new RTCCertificate once it's generated.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection/generateCertificate_static)
+func RTCPeerConnectionGenerateCertificate(keygenAlgorithm: any): RTCCertificate {
+    return new RTCCertificate(__bx_RTCPeerConnection_static_generateCertificate(keygenAlgorithm))
+}
+
+extern {
+    func __bx_RTCPeerConnection_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCPeerConnection_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCPeerConnection_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_RTCPeerConnection_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    async func __bx_RTCPeerConnection_createOffer(h: any, options: RTCOfferOptions): RTCSessionDescriptionInit = {
+        frontend: "(h, options) => (h == null ? undefined : h.createOffer(options))"
+    }
+    async func __bx_RTCPeerConnection_createAnswer(h: any, options: RTCAnswerOptions): RTCSessionDescriptionInit = {
+        frontend: "(h, options) => (h == null ? undefined : h.createAnswer(options))"
+    }
+    async func __bx_RTCPeerConnection_setLocalDescription(h: any, description: RTCLocalSessionDescriptionInit) = {
+        frontend: "(h, description) => { if (h != null) h.setLocalDescription(description); }"
+    }
+    func __bx_RTCPeerConnection_get_localDescription(h: any): option<RTCSessionDescription> = {
+        frontend: "(h) => (h == null ? undefined : h.localDescription)"
+    }
+    func __bx_RTCPeerConnection_get_currentLocalDescription(h: any): option<RTCSessionDescription> = {
+        frontend: "(h) => (h == null ? undefined : h.currentLocalDescription)"
+    }
+    func __bx_RTCPeerConnection_get_pendingLocalDescription(h: any): option<RTCSessionDescription> = {
+        frontend: "(h) => (h == null ? undefined : h.pendingLocalDescription)"
+    }
+    async func __bx_RTCPeerConnection_setRemoteDescription(h: any, description: RTCSessionDescriptionInit) = {
+        frontend: "(h, description) => { if (h != null) h.setRemoteDescription(description); }"
+    }
+    func __bx_RTCPeerConnection_get_remoteDescription(h: any): option<RTCSessionDescription> = {
+        frontend: "(h) => (h == null ? undefined : h.remoteDescription)"
+    }
+    func __bx_RTCPeerConnection_get_currentRemoteDescription(h: any): option<RTCSessionDescription> = {
+        frontend: "(h) => (h == null ? undefined : h.currentRemoteDescription)"
+    }
+    func __bx_RTCPeerConnection_get_pendingRemoteDescription(h: any): option<RTCSessionDescription> = {
+        frontend: "(h) => (h == null ? undefined : h.pendingRemoteDescription)"
+    }
+    async func __bx_RTCPeerConnection_addIceCandidate(h: any, candidate: RTCIceCandidateInit) = {
+        frontend: "(h, candidate) => { if (h != null) h.addIceCandidate(candidate); }"
+    }
+    func __bx_RTCPeerConnection_get_signalingState(h: any): RTCSignalingState = {
+        frontend: "(h) => (h == null ? undefined : h.signalingState)"
+    }
+    func __bx_RTCPeerConnection_get_iceGatheringState(h: any): RTCIceGatheringState = {
+        frontend: "(h) => (h == null ? undefined : h.iceGatheringState)"
+    }
+    func __bx_RTCPeerConnection_get_iceConnectionState(h: any): RTCIceConnectionState = {
+        frontend: "(h) => (h == null ? undefined : h.iceConnectionState)"
+    }
+    func __bx_RTCPeerConnection_get_connectionState(h: any): RTCPeerConnectionState = {
+        frontend: "(h) => (h == null ? undefined : h.connectionState)"
+    }
+    func __bx_RTCPeerConnection_get_canTrickleIceCandidates(h: any): option<bool> = {
+        frontend: "(h) => (h == null ? undefined : h.canTrickleIceCandidates)"
+    }
+    func __bx_RTCPeerConnection_restartIce(h: any) = {
+        frontend: "(h) => { if (h != null) h.restartIce(); }"
+    }
+    func __bx_RTCPeerConnection_getConfiguration(h: any): RTCConfiguration = {
+        frontend: "(h) => (h == null ? undefined : h.getConfiguration())"
+    }
+    func __bx_RTCPeerConnection_setConfiguration(h: any, configuration: RTCConfiguration) = {
+        frontend: "(h, configuration) => { if (h != null) h.setConfiguration(configuration); }"
+    }
+    func __bx_RTCPeerConnection_close(h: any) = {
+        frontend: "(h) => { if (h != null) h.close(); }"
+    }
+    func __bx_RTCPeerConnection_get_onnegotiationneeded(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onnegotiationneeded)"
+    }
+    func __bx_RTCPeerConnection_set_onnegotiationneeded(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onnegotiationneeded = v; }"
+    }
+    func __bx_RTCPeerConnection_get_onicecandidate(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onicecandidate)"
+    }
+    func __bx_RTCPeerConnection_set_onicecandidate(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onicecandidate = v; }"
+    }
+    func __bx_RTCPeerConnection_get_onicecandidateerror(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onicecandidateerror)"
+    }
+    func __bx_RTCPeerConnection_set_onicecandidateerror(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onicecandidateerror = v; }"
+    }
+    func __bx_RTCPeerConnection_get_onsignalingstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onsignalingstatechange)"
+    }
+    func __bx_RTCPeerConnection_set_onsignalingstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onsignalingstatechange = v; }"
+    }
+    func __bx_RTCPeerConnection_get_oniceconnectionstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.oniceconnectionstatechange)"
+    }
+    func __bx_RTCPeerConnection_set_oniceconnectionstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.oniceconnectionstatechange = v; }"
+    }
+    func __bx_RTCPeerConnection_get_onicegatheringstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onicegatheringstatechange)"
+    }
+    func __bx_RTCPeerConnection_set_onicegatheringstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onicegatheringstatechange = v; }"
+    }
+    func __bx_RTCPeerConnection_get_onconnectionstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onconnectionstatechange)"
+    }
+    func __bx_RTCPeerConnection_set_onconnectionstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onconnectionstatechange = v; }"
+    }
+    async func __bx_RTCPeerConnection_createOffer(h: any, successCallback: func(description: RTCSessionDescriptionInit), failureCallback: func(error: DOMException), options: RTCOfferOptions) = {
+        frontend: "(h, successCallback, failureCallback, options) => { if (h != null) h.createOffer(successCallback, failureCallback, options); }"
+    }
+    async func __bx_RTCPeerConnection_setLocalDescription(h: any, description: RTCLocalSessionDescriptionInit, successCallback: func(), failureCallback: func(error: DOMException)) = {
+        frontend: "(h, description, successCallback, failureCallback) => { if (h != null) h.setLocalDescription(description, successCallback, failureCallback); }"
+    }
+    async func __bx_RTCPeerConnection_createAnswer(h: any, successCallback: func(description: RTCSessionDescriptionInit), failureCallback: func(error: DOMException)) = {
+        frontend: "(h, successCallback, failureCallback) => { if (h != null) h.createAnswer(successCallback, failureCallback); }"
+    }
+    async func __bx_RTCPeerConnection_setRemoteDescription(h: any, description: RTCSessionDescriptionInit, successCallback: func(), failureCallback: func(error: DOMException)) = {
+        frontend: "(h, description, successCallback, failureCallback) => { if (h != null) h.setRemoteDescription(description, successCallback, failureCallback); }"
+    }
+    async func __bx_RTCPeerConnection_addIceCandidate(h: any, candidate: RTCIceCandidateInit, successCallback: func(), failureCallback: func(error: DOMException)) = {
+        frontend: "(h, candidate, successCallback, failureCallback) => { if (h != null) h.addIceCandidate(candidate, successCallback, failureCallback); }"
+    }
+    func __bx_RTCPeerConnection_getSenders(h: any): []RTCRtpSender = {
+        frontend: "(h) => (h == null ? undefined : h.getSenders())"
+    }
+    func __bx_RTCPeerConnection_getReceivers(h: any): []RTCRtpReceiver = {
+        frontend: "(h) => (h == null ? undefined : h.getReceivers())"
+    }
+    func __bx_RTCPeerConnection_getTransceivers(h: any): []RTCRtpTransceiver = {
+        frontend: "(h) => (h == null ? undefined : h.getTransceivers())"
+    }
+    func __bx_RTCPeerConnection_addTrack(h: any, track: any, streams: any): RTCRtpSender = {
+        frontend: "(h, track, streams) => (h == null ? undefined : h.addTrack(track, streams))"
+    }
+    func __bx_RTCPeerConnection_removeTrack(h: any, sender: RTCRtpSender) = {
+        frontend: "(h, sender) => { if (h != null) h.removeTrack(sender.handle); }"
+    }
+    func __bx_RTCPeerConnection_addTransceiver(h: any, trackOrKind: any, init: RTCRtpTransceiverInit): RTCRtpTransceiver = {
+        frontend: "(h, trackOrKind, init) => (h == null ? undefined : h.addTransceiver(trackOrKind, init))"
+    }
+    func __bx_RTCPeerConnection_get_ontrack(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ontrack)"
+    }
+    func __bx_RTCPeerConnection_set_ontrack(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ontrack = v; }"
+    }
+    func __bx_RTCPeerConnection_get_sctp(h: any): option<RTCSctpTransport> = {
+        frontend: "(h) => (h == null ? undefined : h.sctp)"
+    }
+    func __bx_RTCPeerConnection_createDataChannel(h: any, label: string, dataChannelDict: RTCDataChannelInit): RTCDataChannel = {
+        frontend: "(h, label, dataChannelDict) => (h == null ? undefined : h.createDataChannel(label, dataChannelDict))"
+    }
+    func __bx_RTCPeerConnection_get_ondatachannel(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.ondatachannel)"
+    }
+    func __bx_RTCPeerConnection_set_ondatachannel(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.ondatachannel = v; }"
+    }
+    async func __bx_RTCPeerConnection_getStats(h: any, selector: any): RTCStatsReport = {
+        frontend: "(h, selector) => (h == null ? undefined : h.getStats(selector))"
+    }
+    func __bx_RTCPeerConnection_setIdentityProvider(h: any, provider: string, options: RTCIdentityProviderOptions) = {
+        frontend: "(h, provider, options) => { if (h != null) h.setIdentityProvider(provider, options); }"
+    }
+    async func __bx_RTCPeerConnection_getIdentityAssertion(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.getIdentityAssertion())"
+    }
+    async func __bx_RTCPeerConnection_get_peerIdentity(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.peerIdentity)"
+    }
+    func __bx_RTCPeerConnection_get_idpLoginUrl(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.idpLoginUrl)"
+    }
+    func __bx_RTCPeerConnection_get_idpErrorInfo(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.idpErrorInfo)"
+    }
+    func __bx_RTCPeerConnection_construct(configuration: RTCConfiguration): any = {
+        frontend: "(configuration) => new RTCPeerConnection(configuration)"
+    }
+    async func __bx_RTCPeerConnection_static_generateCertificate(keygenAlgorithm: any): RTCCertificate = {
+        frontend: "(keygenAlgorithm) => RTCPeerConnection.generateCertificate(keygenAlgorithm)"
+    }
+}
+
+/// inherits Event
+/// The **`RTCPeerConnectionIceErrorEvent`** interface—based upon the Event interface—provides details pertaining to an ICE error announced by sending an icecandidateerror event to the RTCPeerConnection object.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent)
+type RTCPeerConnectionIceErrorEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_RTCPeerConnectionIceErrorEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_RTCPeerConnectionIceErrorEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_RTCPeerConnectionIceErrorEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_RTCPeerConnectionIceErrorEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_RTCPeerConnectionIceErrorEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_RTCPeerConnectionIceErrorEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_RTCPeerConnectionIceErrorEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_RTCPeerConnectionIceErrorEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_RTCPeerConnectionIceErrorEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_RTCPeerConnectionIceErrorEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The RTCPeerConnectionIceErrorEvent property **`address`** is a string which indicates the local IP address being used to communicate with the STUN or TURN server during negotiations. The error which occurred involved this address.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent/address)
+    func address(): option<string> {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_address(this.handle)
+    }
+
+    /// IDL attribute port: unsigned short
+    func port(): option<int> {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_port(this.handle)
+    }
+
+    /// IDL attribute url: USVString
+    func url(): string {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_url(this.handle)
+    }
+
+    /// IDL attribute errorCode: unsigned short
+    func errorCode(): int {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_errorCode(this.handle)
+    }
+
+    /// IDL attribute errorText: USVString
+    func errorText(): string {
+        return __bx_RTCPeerConnectionIceErrorEvent_get_errorText(this.handle)
+    }
+}
+
+/// Constructor for RTCPeerConnectionIceErrorEvent.
+/// 
+/// The **`RTCPeerConnectionIceErrorEvent`** interface—based upon the Event interface—provides details pertaining to an ICE error announced by sending an icecandidateerror event to the RTCPeerConnection object.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent)
+func newRTCPeerConnectionIceErrorEvent(type_: string, eventInitDict: any): RTCPeerConnectionIceErrorEvent {
+    return new RTCPeerConnectionIceErrorEvent(__bx_RTCPeerConnectionIceErrorEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_RTCPeerConnectionIceErrorEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_address(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.address)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_port(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.port)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_url(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.url)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_errorCode(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.errorCode)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_get_errorText(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.errorText)"
+    }
+    func __bx_RTCPeerConnectionIceErrorEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new RTCPeerConnectionIceErrorEvent(type_, eventInitDict)"
+    }
+}
+
+/// inherits Event
+/// The **`RTCPeerConnectionIceEvent`** interface represents events that occur in relation to ICE candidates with the target, usually an RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceEvent)
+type RTCPeerConnectionIceEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_RTCPeerConnectionIceEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_RTCPeerConnectionIceEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_RTCPeerConnectionIceEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_RTCPeerConnectionIceEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_RTCPeerConnectionIceEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_RTCPeerConnectionIceEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_RTCPeerConnectionIceEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_RTCPeerConnectionIceEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_RTCPeerConnectionIceEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_RTCPeerConnectionIceEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_RTCPeerConnectionIceEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_RTCPeerConnectionIceEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_RTCPeerConnectionIceEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_RTCPeerConnectionIceEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The read-only **`candidate`** property of the RTCPeerConnectionIceEvent interface returns the RTCIceCandidate associated with the event.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceEvent/candidate)
+    func candidate(): option<RTCIceCandidate> {
+        return new RTCIceCandidate(__bx_RTCPeerConnectionIceEvent_get_candidate(this.handle))
+    }
+
+    /// IDL attribute url: USVString
+    func url(): option<string> {
+        return __bx_RTCPeerConnectionIceEvent_get_url(this.handle)
+    }
+}
+
+/// Constructor for RTCPeerConnectionIceEvent.
+/// 
+/// The **`RTCPeerConnectionIceEvent`** interface represents events that occur in relation to ICE candidates with the target, usually an RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceEvent)
+func newRTCPeerConnectionIceEvent(type_: string, eventInitDict: any): RTCPeerConnectionIceEvent {
+    return new RTCPeerConnectionIceEvent(__bx_RTCPeerConnectionIceEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_RTCPeerConnectionIceEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_RTCPeerConnectionIceEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_RTCPeerConnectionIceEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_candidate(h: any): option<RTCIceCandidate> = {
+        frontend: "(h) => (h == null ? undefined : h.candidate)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_get_url(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.url)"
+    }
+    func __bx_RTCPeerConnectionIceEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new RTCPeerConnectionIceEvent(type_, eventInitDict)"
+    }
+}
+
+/// The **`RTCRtpReceiver`** interface of the WebRTC API manages the reception and decoding of data for a MediaStreamTrack on an RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver)
+type RTCRtpReceiver {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`track`** read-only property of the RTCRtpReceiver interface returns the MediaStreamTrack associated with the current RTCRtpReceiver instance.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/track)
+    func track(): any {
+        return __bx_RTCRtpReceiver_get_track(this.handle)
+    }
+
+    /// The read-only **`transport`** property of an RTCRtpReceiver object provides the RTCDtlsTransport object used to interact with the underlying transport over which the receiver is exchanging Real-time Transport Control Protocol (RTCP) packets.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/transport)
+    func transport(): option<RTCDtlsTransport> {
+        return new RTCDtlsTransport(__bx_RTCRtpReceiver_get_transport(this.handle))
+    }
+
+    /// The **`getParameters()`** method of the RTCRtpReceiver interface returns an object describing the current configuration for how the receiver's track is decoded.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/getParameters)
+    func getParameters(): RTCRtpReceiveParameters {
+        return __bx_RTCRtpReceiver_getParameters(this.handle)
+    }
+
+    /// The **`getContributingSources()`** method of the RTCRtpReceiver interface returns an array of objects, each corresponding to one CSRC (contributing source) identifier received by the current RTCRtpReceiver in the last ten seconds.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/getContributingSources)
+    func getContributingSources(): []RTCRtpContributingSource {
+        return __bx_RTCRtpReceiver_getContributingSources(this.handle)
+    }
+
+    /// The **`getSynchronizationSources()`** method of the RTCRtpReceiver interface returns an array of objects, each corresponding to one SSRC (synchronization source) identifier received by the current RTCRtpReceiver in the last ten seconds.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/getSynchronizationSources)
+    func getSynchronizationSources(): []RTCRtpSynchronizationSource {
+        return __bx_RTCRtpReceiver_getSynchronizationSources(this.handle)
+    }
+
+    /// The RTCRtpReceiver method **`getStats()`** asynchronously requests an RTCStatsReport object which provides statistics about incoming traffic on the owning RTCPeerConnection, returning a Promise whose fulfillment handler will be called once the results are available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/getStats)
+    func getStats(): RTCStatsReport {
+        return new RTCStatsReport(__bx_RTCRtpReceiver_getStats(this.handle))
+    }
+
+    /// The **`jitterBufferTarget`** property of the RTCRtpReceiver interface is a DOMHighResTimeStamp that indicates the application's preferred duration, in milliseconds, for which the jitter buffer should hold media before playing it out.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/jitterBufferTarget)
+    func jitterBufferTarget(): float {
+        return __bx_RTCRtpReceiver_get_jitterBufferTarget(this.handle)
+    }
+
+    func setJitterBufferTarget(v: float) {
+        __bx_RTCRtpReceiver_set_jitterBufferTarget(this.handle, v)
+    }
+
+    /// The **`transform`** property of the RTCRtpReceiver object is used to insert a transform stream (TransformStream) running in a worker thread into the receiver pipeline. This allows stream transforms to be applied to encoded video and audio frames as they arrive from the packetizer (before they are played/rendered).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/transform)
+    func transform(): any {
+        return __bx_RTCRtpReceiver_get_transform(this.handle)
+    }
+
+    func setTransform(v: any) {
+        __bx_RTCRtpReceiver_set_transform(this.handle, v)
+    }
+}
+
+/// The static method **`RTCRtpReceiver.getCapabilities()`** returns an object describing the codec and header extension capabilities supported by RTCRtpReceiver objects on the current device.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver/getCapabilities_static)
+func RTCRtpReceiverGetCapabilities(kind: string): option<RTCRtpCapabilities> {
+    return __bx_RTCRtpReceiver_static_getCapabilities(kind)
+}
+
+extern {
+    func __bx_RTCRtpReceiver_get_track(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.track)"
+    }
+    func __bx_RTCRtpReceiver_get_transport(h: any): option<RTCDtlsTransport> = {
+        frontend: "(h) => (h == null ? undefined : h.transport)"
+    }
+    func __bx_RTCRtpReceiver_getParameters(h: any): RTCRtpReceiveParameters = {
+        frontend: "(h) => (h == null ? undefined : h.getParameters())"
+    }
+    func __bx_RTCRtpReceiver_getContributingSources(h: any): []RTCRtpContributingSource = {
+        frontend: "(h) => (h == null ? undefined : h.getContributingSources())"
+    }
+    func __bx_RTCRtpReceiver_getSynchronizationSources(h: any): []RTCRtpSynchronizationSource = {
+        frontend: "(h) => (h == null ? undefined : h.getSynchronizationSources())"
+    }
+    async func __bx_RTCRtpReceiver_getStats(h: any): RTCStatsReport = {
+        frontend: "(h) => (h == null ? undefined : h.getStats())"
+    }
+    func __bx_RTCRtpReceiver_get_jitterBufferTarget(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.jitterBufferTarget)"
+    }
+    func __bx_RTCRtpReceiver_set_jitterBufferTarget(h: any, v: float) = {
+        frontend: "(h, v) => { if (h != null) h.jitterBufferTarget = v; }"
+    }
+    func __bx_RTCRtpReceiver_get_transform(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.transform)"
+    }
+    func __bx_RTCRtpReceiver_set_transform(h: any, v: any) = {
+        frontend: "(h, v) => { if (h != null) h.transform = v; }"
+    }
+    func __bx_RTCRtpReceiver_static_getCapabilities(kind: string): option<RTCRtpCapabilities> = {
+        frontend: "(kind) => RTCRtpReceiver.getCapabilities(kind)"
+    }
+}
+
+/// The **`RTCRtpSender`** interface provides the ability to control and obtain details about how a particular MediaStreamTrack is encoded and sent to a remote peer.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender)
+type RTCRtpSender {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The **`track`** read-only property of the RTCRtpSender interface returns the MediaStreamTrack which is being handled by the RTCRtpSender.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/track)
+    func track(): any {
+        return __bx_RTCRtpSender_get_track(this.handle)
+    }
+
+    /// The read-only **`transport`** property of an RTCRtpSender object provides the RTCDtlsTransport object used to interact with the underlying transport over which the sender is exchanging Real-time Transport Control Protocol (RTCP) packets.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/transport)
+    func transport(): option<RTCDtlsTransport> {
+        return new RTCDtlsTransport(__bx_RTCRtpSender_get_transport(this.handle))
+    }
+
+    /// The **`setParameters()`** method of the RTCRtpSender interface applies changes the configuration of sender's track, which is the MediaStreamTrack for which the RTCRtpSender is responsible.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/setParameters)
+    func setParameters(parameters: RTCRtpSendParameters, setParameterOptions: RTCSetParameterOptions) {
+        __bx_RTCRtpSender_setParameters(this.handle, parameters, setParameterOptions)
+    }
+
+    /// The **`getParameters()`** method of the RTCRtpSender interface returns an object describing the current configuration for how the sender's track will be encoded and transmitted to a remote RTCRtpReceiver.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/getParameters)
+    func getParameters(): RTCRtpSendParameters {
+        return __bx_RTCRtpSender_getParameters(this.handle)
+    }
+
+    /// The RTCRtpSender method **`replaceTrack()`** replaces the track currently being used as the sender's source with a new MediaStreamTrack.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/replaceTrack)
+    func replaceTrack(withTrack: any) {
+        __bx_RTCRtpSender_replaceTrack(this.handle, withTrack)
+    }
+
+    /// The RTCRtpSender method **`setStreams()`** associates the sender's track with the specified MediaStream objects.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/setStreams)
+    func setStreams(streams: any) {
+        __bx_RTCRtpSender_setStreams(this.handle, streams)
+    }
+
+    /// The RTCRtpSender method **`getStats()`** asynchronously requests an RTCStatsReport object which provides statistics about outgoing traffic on the RTCPeerConnection which owns the sender, returning a Promise which is fulfilled when the results are available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/getStats)
+    func getStats(): RTCStatsReport {
+        return new RTCStatsReport(__bx_RTCRtpSender_getStats(this.handle))
+    }
+
+    /// The read-only **`dtmf`** property on the RTCRtpSender interface returns a RTCDTMFSender object which can be used to send DTMF tones over the RTCPeerConnection. See Using DTMF for details on how to make use of the returned RTCDTMFSender object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/dtmf)
+    func dtmf(): option<RTCDTMFSender> {
+        return new RTCDTMFSender(__bx_RTCRtpSender_get_dtmf(this.handle))
+    }
+
+    /// The **`transform`** property of the RTCRtpSender object is used to insert a transform stream (TransformStream) running in a worker thread into the sender pipeline. This allows stream transforms to be applied to encoded video and audio frames after they are output by a codec, and before they are sent.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/transform)
+    func transform(): any {
+        return __bx_RTCRtpSender_get_transform(this.handle)
+    }
+
+    func setTransform(v: any) {
+        __bx_RTCRtpSender_set_transform(this.handle, v)
+    }
+}
+
+/// The static method **`RTCRtpSender.getCapabilities()`** returns an object describing the codec and header extension capabilities supported by the RTCRtpSender.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/getCapabilities_static)
+func RTCRtpSenderGetCapabilities(kind: string): option<RTCRtpCapabilities> {
+    return __bx_RTCRtpSender_static_getCapabilities(kind)
+}
+
+extern {
+    func __bx_RTCRtpSender_get_track(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.track)"
+    }
+    func __bx_RTCRtpSender_get_transport(h: any): option<RTCDtlsTransport> = {
+        frontend: "(h) => (h == null ? undefined : h.transport)"
+    }
+    async func __bx_RTCRtpSender_setParameters(h: any, parameters: RTCRtpSendParameters, setParameterOptions: RTCSetParameterOptions) = {
+        frontend: "(h, parameters, setParameterOptions) => { if (h != null) h.setParameters(parameters, setParameterOptions); }"
+    }
+    func __bx_RTCRtpSender_getParameters(h: any): RTCRtpSendParameters = {
+        frontend: "(h) => (h == null ? undefined : h.getParameters())"
+    }
+    async func __bx_RTCRtpSender_replaceTrack(h: any, withTrack: any) = {
+        frontend: "(h, withTrack) => { if (h != null) h.replaceTrack(withTrack); }"
+    }
+    func __bx_RTCRtpSender_setStreams(h: any, streams: any) = {
+        frontend: "(h, streams) => { if (h != null) h.setStreams(streams); }"
+    }
+    async func __bx_RTCRtpSender_getStats(h: any): RTCStatsReport = {
+        frontend: "(h) => (h == null ? undefined : h.getStats())"
+    }
+    func __bx_RTCRtpSender_get_dtmf(h: any): option<RTCDTMFSender> = {
+        frontend: "(h) => (h == null ? undefined : h.dtmf)"
+    }
+    func __bx_RTCRtpSender_get_transform(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.transform)"
+    }
+    func __bx_RTCRtpSender_set_transform(h: any, v: any) = {
+        frontend: "(h, v) => { if (h != null) h.transform = v; }"
+    }
+    func __bx_RTCRtpSender_static_getCapabilities(kind: string): option<RTCRtpCapabilities> = {
+        frontend: "(kind) => RTCRtpSender.getCapabilities(kind)"
+    }
+}
+
+/// The WebRTC interface **`RTCRtpTransceiver`** describes a permanent pairing of an RTCRtpSender and an RTCRtpReceiver, along with some shared state.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver)
+type RTCRtpTransceiver {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The read-only RTCRtpTransceiver interface's **`mid`** property specifies the negotiated media ID (mid) which the local and remote peers have agreed upon to uniquely identify the stream's pairing of sender and receiver.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/mid)
+    func mid(): option<string> {
+        return __bx_RTCRtpTransceiver_get_mid(this.handle)
+    }
+
+    /// The read-only **`sender`** property of WebRTC's RTCRtpTransceiver interface indicates the RTCRtpSender responsible for encoding and sending outgoing media data for the transceiver's stream.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/sender)
+    func sender(): RTCRtpSender {
+        return new RTCRtpSender(__bx_RTCRtpTransceiver_get_sender(this.handle))
+    }
+
+    /// The read-only **`receiver`** property of WebRTC's RTCRtpTransceiver interface indicates the RTCRtpReceiver responsible for receiving and decoding incoming media data for the transceiver's stream.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/receiver)
+    func receiver(): RTCRtpReceiver {
+        return new RTCRtpReceiver(__bx_RTCRtpTransceiver_get_receiver(this.handle))
+    }
+
+    /// The RTCRtpTransceiver property **`direction`** is a string that indicates the transceiver's preferred directionality.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/direction)
+    func direction(): RTCRtpTransceiverDirection {
+        return __bx_RTCRtpTransceiver_get_direction(this.handle)
+    }
+
+    func setDirection(v: RTCRtpTransceiverDirection) {
+        __bx_RTCRtpTransceiver_set_direction(this.handle, v)
+    }
+
+    /// The read-only RTCRtpTransceiver property **`currentDirection`** is a string which indicates the current negotiated directionality of the transceiver.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/currentDirection)
+    func currentDirection(): option<RTCRtpTransceiverDirection> {
+        return __bx_RTCRtpTransceiver_get_currentDirection(this.handle)
+    }
+
+    /// The **`stop()`** method in the RTCRtpTransceiver interface permanently stops the transceiver by stopping both the associated RTCRtpSender and RTCRtpReceiver.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/stop)
+    func stop() {
+        __bx_RTCRtpTransceiver_stop(this.handle)
+    }
+
+    /// The **`setCodecPreferences()`** method of the RTCRtpTransceiver interface is used to set the codecs that the transceiver allows for decoding received data, in order of decreasing preference.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/setCodecPreferences)
+    func setCodecPreferences(codecs: []RTCRtpCodec) {
+        __bx_RTCRtpTransceiver_setCodecPreferences(this.handle, codecs)
+    }
+}
+
+extern {
+    func __bx_RTCRtpTransceiver_get_mid(h: any): option<string> = {
+        frontend: "(h) => (h == null ? undefined : h.mid)"
+    }
+    func __bx_RTCRtpTransceiver_get_sender(h: any): RTCRtpSender = {
+        frontend: "(h) => (h == null ? undefined : h.sender)"
+    }
+    func __bx_RTCRtpTransceiver_get_receiver(h: any): RTCRtpReceiver = {
+        frontend: "(h) => (h == null ? undefined : h.receiver)"
+    }
+    func __bx_RTCRtpTransceiver_get_direction(h: any): RTCRtpTransceiverDirection = {
+        frontend: "(h) => (h == null ? undefined : h.direction)"
+    }
+    func __bx_RTCRtpTransceiver_set_direction(h: any, v: RTCRtpTransceiverDirection) = {
+        frontend: "(h, v) => { if (h != null) h.direction = v; }"
+    }
+    func __bx_RTCRtpTransceiver_get_currentDirection(h: any): option<RTCRtpTransceiverDirection> = {
+        frontend: "(h) => (h == null ? undefined : h.currentDirection)"
+    }
+    func __bx_RTCRtpTransceiver_stop(h: any) = {
+        frontend: "(h) => { if (h != null) h.stop(); }"
+    }
+    func __bx_RTCRtpTransceiver_setCodecPreferences(h: any, codecs: []RTCRtpCodec) = {
+        frontend: "(h, codecs) => { if (h != null) h.setCodecPreferences(codecs); }"
+    }
+}
+
+/// inherits EventTarget
+/// The **`RTCSctpTransport`** interface provides information which describes a Stream Control Transmission Protocol (SCTP) transport. This provides information about limitations of the transport, but also provides a way to access the underlying Datagram Transport Layer Security (DTLS) transport over which SCTP packets for all of an RTCPeerConnection's data channels are sent and received.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSctpTransport)
+type RTCSctpTransport {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL operation addEventListener
+    func addEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCSctpTransport_addEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation removeEventListener
+    func removeEventListener(type_: string, callback: any, options: any) {
+        __bx_RTCSctpTransport_removeEventListener(this.handle, type_, callback, options)
+    }
+
+    /// IDL operation dispatchEvent
+    func dispatchEvent(event: Event): bool {
+        return __bx_RTCSctpTransport_dispatchEvent(this.handle, event)
+    }
+
+    /// IDL operation when
+    func when_(type_: string, options: ObservableEventListenerOptions): any {
+        return __bx_RTCSctpTransport_when_(this.handle, type_, options)
+    }
+
+    /// The **`transport`** read-only property of the RTCSctpTransport interface returns a RTCDtlsTransport object representing the DTLS transport used for the transmission and receipt of data packets.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSctpTransport/transport)
+    func transport(): RTCDtlsTransport {
+        return new RTCDtlsTransport(__bx_RTCSctpTransport_get_transport(this.handle))
+    }
+
+    /// The **`state`** read-only property of the RTCSctpTransport interface provides information which describes a Stream Control Transmission Protocol (SCTP) transport state.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSctpTransport/state)
+    func state(): RTCSctpTransportState {
+        return __bx_RTCSctpTransport_get_state(this.handle)
+    }
+
+    /// The **`maxMessageSize`** read-only property of the RTCSctpTransport interface indicates the maximum size of a message that can be sent using the RTCDataChannel.send() method.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSctpTransport/maxMessageSize)
+    func maxMessageSize(): option<float> {
+        return __bx_RTCSctpTransport_get_maxMessageSize(this.handle)
+    }
+
+    /// The **`maxChannels`** read-only property of the RTCSctpTransport interface indicates the maximum number of RTCDataChannel objects that can be opened simultaneously.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSctpTransport/maxChannels)
+    func maxChannels(): option<int> {
+        return __bx_RTCSctpTransport_get_maxChannels(this.handle)
+    }
+
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSctpTransport/statechange_event)
+    func onstatechange(): option<func(event: Event): any> {
+        return __bx_RTCSctpTransport_get_onstatechange(this.handle)
+    }
+
+    func setOnstatechange(v: option<func(event: Event): any>) {
+        __bx_RTCSctpTransport_set_onstatechange(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_RTCSctpTransport_addEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.addEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCSctpTransport_removeEventListener(h: any, type_: string, callback: any, options: any) = {
+        frontend: "(h, type_, callback, options) => { if (h != null) h.removeEventListener(type_, callback, options); }"
+    }
+    func __bx_RTCSctpTransport_dispatchEvent(h: any, event: Event): bool = {
+        frontend: "(h, event) => (h == null ? undefined : h.dispatchEvent(event.handle))"
+    }
+    func __bx_RTCSctpTransport_when_(h: any, type_: string, options: ObservableEventListenerOptions): any = {
+        frontend: "(h, type_, options) => (h == null ? undefined : h.when(type_, options))"
+    }
+    func __bx_RTCSctpTransport_get_transport(h: any): RTCDtlsTransport = {
+        frontend: "(h) => (h == null ? undefined : h.transport)"
+    }
+    func __bx_RTCSctpTransport_get_state(h: any): RTCSctpTransportState = {
+        frontend: "(h) => (h == null ? undefined : h.state)"
+    }
+    func __bx_RTCSctpTransport_get_maxMessageSize(h: any): option<float> = {
+        frontend: "(h) => (h == null ? undefined : h.maxMessageSize)"
+    }
+    func __bx_RTCSctpTransport_get_maxChannels(h: any): option<int> = {
+        frontend: "(h) => (h == null ? undefined : h.maxChannels)"
+    }
+    func __bx_RTCSctpTransport_get_onstatechange(h: any): option<func(event: Event): any> = {
+        frontend: "(h) => (h == null ? undefined : h.onstatechange)"
+    }
+    func __bx_RTCSctpTransport_set_onstatechange(h: any, v: option<func(event: Event): any>) = {
+        frontend: "(h, v) => { if (h != null) h.onstatechange = v; }"
+    }
+}
+
+/// The **`RTCSessionDescription`** interface describes one end of a connection—or potential connection—and how it's configured. Each RTCSessionDescription consists of a description type indicating which part of the offer/answer negotiation process it describes and of the SDP descriptor of the session.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSessionDescription)
+type RTCSessionDescription {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The property **`RTCSessionDescription.type`** is a read-only string value which describes the description's type.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSessionDescription/type)
+    func type_(): RTCSdpType {
+        return __bx_RTCSessionDescription_get_type_(this.handle)
+    }
+
+    /// The property **`RTCSessionDescription.sdp`** is a read-only string containing the SDP which describes the session.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSessionDescription/sdp)
+    func sdp(): string {
+        return __bx_RTCSessionDescription_get_sdp(this.handle)
+    }
+
+    /// The **`RTCSessionDescription.toJSON()`** method generates a JSON description of the object. Both properties, type and sdp, are contained in the generated JSON.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSessionDescription/toJSON)
+    func toJSON(): RTCSessionDescriptionInit {
+        return __bx_RTCSessionDescription_toJSON(this.handle)
+    }
+}
+
+/// Constructor for RTCSessionDescription.
+/// 
+/// The **`RTCSessionDescription`** interface describes one end of a connection—or potential connection—and how it's configured. Each RTCSessionDescription consists of a description type indicating which part of the offer/answer negotiation process it describes and of the SDP descriptor of the session.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSessionDescription)
+func newRTCSessionDescription(descriptionInitDict: RTCSessionDescriptionInit): RTCSessionDescription {
+    return new RTCSessionDescription(__bx_RTCSessionDescription_construct(descriptionInitDict))
+}
+
+extern {
+    func __bx_RTCSessionDescription_get_type_(h: any): RTCSdpType = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCSessionDescription_get_sdp(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.sdp)"
+    }
+    func __bx_RTCSessionDescription_toJSON(h: any): RTCSessionDescriptionInit = {
+        frontend: "(h) => (h == null ? undefined : h.toJSON())"
+    }
+    func __bx_RTCSessionDescription_construct(descriptionInitDict: RTCSessionDescriptionInit): any = {
+        frontend: "(descriptionInitDict) => new RTCSessionDescription(descriptionInitDict)"
+    }
+}
+
+/// The **`RTCStatsReport`** interface of the WebRTC API provides a statistics report for a RTCPeerConnection, RTCRtpSender, or RTCRtpReceiver.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCStatsReport)
+type RTCStatsReport {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    func size(): int { return __bx_RTCStatsReport_maplike_size(this.handle) }
+    func has(key: string): bool { return __bx_RTCStatsReport_maplike_has(this.handle, key) }
+    func get(key: string): option<any> { return __bx_RTCStatsReport_maplike_get(this.handle, key) }
+}
+
+extern {
+    func __bx_RTCStatsReport_maplike_size(h: any): int = { frontend: "(h) => (h == null ? 0 : h.size)" }
+    func __bx_RTCStatsReport_maplike_has(h: any, k: string): bool = { frontend: "(h, k) => (h == null ? false : h.has(k))" }
+    func __bx_RTCStatsReport_maplike_get(h: any, k: string): any = { frontend: "(h, k) => (h == null ? undefined : h.get(k))" }
+}
+
+/// inherits Event
+/// The WebRTC API interface **`RTCTrackEvent`** represents the track event, which is sent when a new MediaStreamTrack is added to an RTCRtpReceiver which is part of the RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCTrackEvent)
+type RTCTrackEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_RTCTrackEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_RTCTrackEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_RTCTrackEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_RTCTrackEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_RTCTrackEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_RTCTrackEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_RTCTrackEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_RTCTrackEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_RTCTrackEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_RTCTrackEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_RTCTrackEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_RTCTrackEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_RTCTrackEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_RTCTrackEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_RTCTrackEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_RTCTrackEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_RTCTrackEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_RTCTrackEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_RTCTrackEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_RTCTrackEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The read-only **`receiver`** property of the RTCTrackEvent interface indicates the RTCRtpReceiver which is used to receive data containing media for the track to which the event refers.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCTrackEvent/receiver)
+    func receiver(): RTCRtpReceiver {
+        return new RTCRtpReceiver(__bx_RTCTrackEvent_get_receiver(this.handle))
+    }
+
+    /// The WebRTC API interface RTCTrackEvent's read-only **`track`** property specifies the MediaStreamTrack that has been added to the RTCPeerConnection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCTrackEvent/track)
+    func track(): any {
+        return __bx_RTCTrackEvent_get_track(this.handle)
+    }
+
+    /// The WebRTC API interface RTCTrackEvent's read-only **`streams`** property specifies an array of MediaStream objects, one for each of the streams that comprise the track being added to the RTCPeerConnection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCTrackEvent/streams)
+    func streams(): []any {
+        return __bx_RTCTrackEvent_get_streams(this.handle)
+    }
+
+    /// The WebRTC API interface RTCTrackEvent's read-only **`transceiver`** property indicates the RTCRtpTransceiver affiliated with the event's track.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCTrackEvent/transceiver)
+    func transceiver(): RTCRtpTransceiver {
+        return new RTCRtpTransceiver(__bx_RTCTrackEvent_get_transceiver(this.handle))
+    }
+}
+
+/// Constructor for RTCTrackEvent.
+/// 
+/// The WebRTC API interface **`RTCTrackEvent`** represents the track event, which is sent when a new MediaStreamTrack is added to an RTCRtpReceiver which is part of the RTCPeerConnection.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCTrackEvent)
+func newRTCTrackEvent(type_: string, eventInitDict: any): RTCTrackEvent {
+    return new RTCTrackEvent(__bx_RTCTrackEvent_construct(type_, eventInitDict))
+}
+
+extern {
+    func __bx_RTCTrackEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_RTCTrackEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_RTCTrackEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_RTCTrackEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_RTCTrackEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_RTCTrackEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_RTCTrackEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_RTCTrackEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_RTCTrackEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_RTCTrackEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_RTCTrackEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_RTCTrackEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_RTCTrackEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_RTCTrackEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_RTCTrackEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_RTCTrackEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_RTCTrackEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_RTCTrackEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_RTCTrackEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_RTCTrackEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_RTCTrackEvent_get_receiver(h: any): RTCRtpReceiver = {
+        frontend: "(h) => (h == null ? undefined : h.receiver)"
+    }
+    func __bx_RTCTrackEvent_get_track(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.track)"
+    }
+    func __bx_RTCTrackEvent_get_streams(h: any): []any = {
+        frontend: "(h) => (h == null ? undefined : h.streams)"
+    }
+    func __bx_RTCTrackEvent_get_transceiver(h: any): RTCRtpTransceiver = {
+        frontend: "(h) => (h == null ? undefined : h.transceiver)"
+    }
+    func __bx_RTCTrackEvent_construct(type_: string, eventInitDict: any): any = {
+        frontend: "(type_, eventInitDict) => new RTCTrackEvent(type_, eventInitDict)"
+    }
+}

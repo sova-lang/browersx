@@ -1,0 +1,3818 @@
+package browserx on frontend
+
+/// The **`WebGL2RenderingContext`** interface provides the OpenGL ES 3.0 rendering context for the drawing surface of an HTML <canvas> element.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext)
+type WebGL2RenderingContext {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute canvas: [object Object],[object Object]
+    func canvas(): any {
+        return __bx_WebGL2RenderingContext_get_canvas(this.handle)
+    }
+
+    /// IDL attribute drawingBufferWidth: GLsizei
+    func drawingBufferWidth(): int {
+        return __bx_WebGL2RenderingContext_get_drawingBufferWidth(this.handle)
+    }
+
+    /// IDL attribute drawingBufferHeight: GLsizei
+    func drawingBufferHeight(): int {
+        return __bx_WebGL2RenderingContext_get_drawingBufferHeight(this.handle)
+    }
+
+    /// IDL attribute drawingBufferFormat: GLenum
+    func drawingBufferFormat(): int {
+        return __bx_WebGL2RenderingContext_get_drawingBufferFormat(this.handle)
+    }
+
+    /// IDL attribute drawingBufferColorSpace: PredefinedColorSpace
+    func drawingBufferColorSpace(): PredefinedColorSpace {
+        return __bx_WebGL2RenderingContext_get_drawingBufferColorSpace(this.handle)
+    }
+
+    func setDrawingBufferColorSpace(v: PredefinedColorSpace) {
+        __bx_WebGL2RenderingContext_set_drawingBufferColorSpace(this.handle, v)
+    }
+
+    /// IDL attribute unpackColorSpace: PredefinedColorSpace
+    func unpackColorSpace(): PredefinedColorSpace {
+        return __bx_WebGL2RenderingContext_get_unpackColorSpace(this.handle)
+    }
+
+    func setUnpackColorSpace(v: PredefinedColorSpace) {
+        __bx_WebGL2RenderingContext_set_unpackColorSpace(this.handle, v)
+    }
+
+    /// IDL operation getContextAttributes
+    func getContextAttributes(): option<WebGLContextAttributes> {
+        return __bx_WebGL2RenderingContext_getContextAttributes(this.handle)
+    }
+
+    /// IDL operation isContextLost
+    func isContextLost(): bool {
+        return __bx_WebGL2RenderingContext_isContextLost(this.handle)
+    }
+
+    /// IDL operation getSupportedExtensions
+    func getSupportedExtensions(): option<[]string> {
+        return __bx_WebGL2RenderingContext_getSupportedExtensions(this.handle)
+    }
+
+    /// IDL operation getExtension
+    func getExtension(name: string): option<any> {
+        return __bx_WebGL2RenderingContext_getExtension(this.handle, name)
+    }
+
+    /// IDL operation drawingBufferStorage
+    func drawingBufferStorage(sizedFormat: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_drawingBufferStorage(this.handle, sizedFormat, width, height)
+    }
+
+    /// IDL operation activeTexture
+    func activeTexture(texture: int) {
+        __bx_WebGL2RenderingContext_activeTexture(this.handle, texture)
+    }
+
+    /// IDL operation attachShader
+    func attachShader(program: WebGLProgram, shader: WebGLShader) {
+        __bx_WebGL2RenderingContext_attachShader(this.handle, program, shader)
+    }
+
+    /// IDL operation bindAttribLocation
+    func bindAttribLocation(program: WebGLProgram, index: int, name: string) {
+        __bx_WebGL2RenderingContext_bindAttribLocation(this.handle, program, index, name)
+    }
+
+    /// IDL operation bindBuffer
+    func bindBuffer(target: int, buffer: option<WebGLBuffer>) {
+        __bx_WebGL2RenderingContext_bindBuffer(this.handle, target, buffer)
+    }
+
+    /// IDL operation bindFramebuffer
+    func bindFramebuffer(target: int, framebuffer: option<WebGLFramebuffer>) {
+        __bx_WebGL2RenderingContext_bindFramebuffer(this.handle, target, framebuffer)
+    }
+
+    /// IDL operation bindRenderbuffer
+    func bindRenderbuffer(target: int, renderbuffer: option<WebGLRenderbuffer>) {
+        __bx_WebGL2RenderingContext_bindRenderbuffer(this.handle, target, renderbuffer)
+    }
+
+    /// IDL operation bindTexture
+    func bindTexture(target: int, texture: option<WebGLTexture>) {
+        __bx_WebGL2RenderingContext_bindTexture(this.handle, target, texture)
+    }
+
+    /// IDL operation blendColor
+    func blendColor(red: float, green: float, blue: float, alpha: float) {
+        __bx_WebGL2RenderingContext_blendColor(this.handle, red, green, blue, alpha)
+    }
+
+    /// IDL operation blendEquation
+    func blendEquation(mode: int) {
+        __bx_WebGL2RenderingContext_blendEquation(this.handle, mode)
+    }
+
+    /// IDL operation blendEquationSeparate
+    func blendEquationSeparate(modeRGB: int, modeAlpha: int) {
+        __bx_WebGL2RenderingContext_blendEquationSeparate(this.handle, modeRGB, modeAlpha)
+    }
+
+    /// IDL operation blendFunc
+    func blendFunc(sfactor: int, dfactor: int) {
+        __bx_WebGL2RenderingContext_blendFunc(this.handle, sfactor, dfactor)
+    }
+
+    /// IDL operation blendFuncSeparate
+    func blendFuncSeparate(srcRGB: int, dstRGB: int, srcAlpha: int, dstAlpha: int) {
+        __bx_WebGL2RenderingContext_blendFuncSeparate(this.handle, srcRGB, dstRGB, srcAlpha, dstAlpha)
+    }
+
+    /// IDL operation checkFramebufferStatus
+    func checkFramebufferStatus(target: int): int {
+        return __bx_WebGL2RenderingContext_checkFramebufferStatus(this.handle, target)
+    }
+
+    /// IDL operation clear
+    func clear(mask: int) {
+        __bx_WebGL2RenderingContext_clear(this.handle, mask)
+    }
+
+    /// IDL operation clearColor
+    func clearColor(red: float, green: float, blue: float, alpha: float) {
+        __bx_WebGL2RenderingContext_clearColor(this.handle, red, green, blue, alpha)
+    }
+
+    /// IDL operation clearDepth
+    func clearDepth(depth: float) {
+        __bx_WebGL2RenderingContext_clearDepth(this.handle, depth)
+    }
+
+    /// IDL operation clearStencil
+    func clearStencil(s: int) {
+        __bx_WebGL2RenderingContext_clearStencil(this.handle, s)
+    }
+
+    /// IDL operation colorMask
+    func colorMask(red: bool, green: bool, blue: bool, alpha: bool) {
+        __bx_WebGL2RenderingContext_colorMask(this.handle, red, green, blue, alpha)
+    }
+
+    /// IDL operation compileShader
+    func compileShader(shader: WebGLShader) {
+        __bx_WebGL2RenderingContext_compileShader(this.handle, shader)
+    }
+
+    /// IDL operation copyTexImage2D
+    func copyTexImage2D(target: int, level: int, internalformat: int, x: int, y: int, width: int, height: int, border: int) {
+        __bx_WebGL2RenderingContext_copyTexImage2D(this.handle, target, level, internalformat, x, y, width, height, border)
+    }
+
+    /// IDL operation copyTexSubImage2D
+    func copyTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, x: int, y: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_copyTexSubImage2D(this.handle, target, level, xoffset, yoffset, x, y, width, height)
+    }
+
+    /// IDL operation createBuffer
+    func createBuffer(): WebGLBuffer {
+        return new WebGLBuffer(__bx_WebGL2RenderingContext_createBuffer(this.handle))
+    }
+
+    /// IDL operation createFramebuffer
+    func createFramebuffer(): WebGLFramebuffer {
+        return new WebGLFramebuffer(__bx_WebGL2RenderingContext_createFramebuffer(this.handle))
+    }
+
+    /// IDL operation createProgram
+    func createProgram(): WebGLProgram {
+        return new WebGLProgram(__bx_WebGL2RenderingContext_createProgram(this.handle))
+    }
+
+    /// IDL operation createRenderbuffer
+    func createRenderbuffer(): WebGLRenderbuffer {
+        return new WebGLRenderbuffer(__bx_WebGL2RenderingContext_createRenderbuffer(this.handle))
+    }
+
+    /// IDL operation createShader
+    func createShader(type_: int): option<WebGLShader> {
+        return new WebGLShader(__bx_WebGL2RenderingContext_createShader(this.handle, type_))
+    }
+
+    /// IDL operation createTexture
+    func createTexture(): WebGLTexture {
+        return new WebGLTexture(__bx_WebGL2RenderingContext_createTexture(this.handle))
+    }
+
+    /// IDL operation cullFace
+    func cullFace(mode: int) {
+        __bx_WebGL2RenderingContext_cullFace(this.handle, mode)
+    }
+
+    /// IDL operation deleteBuffer
+    func deleteBuffer(buffer: option<WebGLBuffer>) {
+        __bx_WebGL2RenderingContext_deleteBuffer(this.handle, buffer)
+    }
+
+    /// IDL operation deleteFramebuffer
+    func deleteFramebuffer(framebuffer: option<WebGLFramebuffer>) {
+        __bx_WebGL2RenderingContext_deleteFramebuffer(this.handle, framebuffer)
+    }
+
+    /// IDL operation deleteProgram
+    func deleteProgram(program: option<WebGLProgram>) {
+        __bx_WebGL2RenderingContext_deleteProgram(this.handle, program)
+    }
+
+    /// IDL operation deleteRenderbuffer
+    func deleteRenderbuffer(renderbuffer: option<WebGLRenderbuffer>) {
+        __bx_WebGL2RenderingContext_deleteRenderbuffer(this.handle, renderbuffer)
+    }
+
+    /// IDL operation deleteShader
+    func deleteShader(shader: option<WebGLShader>) {
+        __bx_WebGL2RenderingContext_deleteShader(this.handle, shader)
+    }
+
+    /// IDL operation deleteTexture
+    func deleteTexture(texture: option<WebGLTexture>) {
+        __bx_WebGL2RenderingContext_deleteTexture(this.handle, texture)
+    }
+
+    /// IDL operation depthFunc
+    func depthFunc(func_: int) {
+        __bx_WebGL2RenderingContext_depthFunc(this.handle, func_)
+    }
+
+    /// IDL operation depthMask
+    func depthMask(flag: bool) {
+        __bx_WebGL2RenderingContext_depthMask(this.handle, flag)
+    }
+
+    /// IDL operation depthRange
+    func depthRange(zNear: float, zFar: float) {
+        __bx_WebGL2RenderingContext_depthRange(this.handle, zNear, zFar)
+    }
+
+    /// IDL operation detachShader
+    func detachShader(program: WebGLProgram, shader: WebGLShader) {
+        __bx_WebGL2RenderingContext_detachShader(this.handle, program, shader)
+    }
+
+    /// IDL operation disable
+    func disable(cap: int) {
+        __bx_WebGL2RenderingContext_disable(this.handle, cap)
+    }
+
+    /// IDL operation disableVertexAttribArray
+    func disableVertexAttribArray(index: int) {
+        __bx_WebGL2RenderingContext_disableVertexAttribArray(this.handle, index)
+    }
+
+    /// IDL operation drawArrays
+    func drawArrays(mode: int, first: int, count: int) {
+        __bx_WebGL2RenderingContext_drawArrays(this.handle, mode, first, count)
+    }
+
+    /// IDL operation drawElements
+    func drawElements(mode: int, count: int, type_: int, offset: int) {
+        __bx_WebGL2RenderingContext_drawElements(this.handle, mode, count, type_, offset)
+    }
+
+    /// IDL operation enable
+    func enable(cap: int) {
+        __bx_WebGL2RenderingContext_enable(this.handle, cap)
+    }
+
+    /// IDL operation enableVertexAttribArray
+    func enableVertexAttribArray(index: int) {
+        __bx_WebGL2RenderingContext_enableVertexAttribArray(this.handle, index)
+    }
+
+    /// IDL operation finish
+    func finish() {
+        __bx_WebGL2RenderingContext_finish(this.handle)
+    }
+
+    /// IDL operation flush
+    func flush() {
+        __bx_WebGL2RenderingContext_flush(this.handle)
+    }
+
+    /// IDL operation framebufferRenderbuffer
+    func framebufferRenderbuffer(target: int, attachment: int, renderbuffertarget: int, renderbuffer: option<WebGLRenderbuffer>) {
+        __bx_WebGL2RenderingContext_framebufferRenderbuffer(this.handle, target, attachment, renderbuffertarget, renderbuffer)
+    }
+
+    /// IDL operation framebufferTexture2D
+    func framebufferTexture2D(target: int, attachment: int, textarget: int, texture: option<WebGLTexture>, level: int) {
+        __bx_WebGL2RenderingContext_framebufferTexture2D(this.handle, target, attachment, textarget, texture, level)
+    }
+
+    /// IDL operation frontFace
+    func frontFace(mode: int) {
+        __bx_WebGL2RenderingContext_frontFace(this.handle, mode)
+    }
+
+    /// IDL operation generateMipmap
+    func generateMipmap(target: int) {
+        __bx_WebGL2RenderingContext_generateMipmap(this.handle, target)
+    }
+
+    /// IDL operation getActiveAttrib
+    func getActiveAttrib(program: WebGLProgram, index: int): option<WebGLActiveInfo> {
+        return new WebGLActiveInfo(__bx_WebGL2RenderingContext_getActiveAttrib(this.handle, program, index))
+    }
+
+    /// IDL operation getActiveUniform
+    func getActiveUniform(program: WebGLProgram, index: int): option<WebGLActiveInfo> {
+        return new WebGLActiveInfo(__bx_WebGL2RenderingContext_getActiveUniform(this.handle, program, index))
+    }
+
+    /// IDL operation getAttachedShaders
+    func getAttachedShaders(program: WebGLProgram): option<[]WebGLShader> {
+        return __bx_WebGL2RenderingContext_getAttachedShaders(this.handle, program)
+    }
+
+    /// IDL operation getAttribLocation
+    func getAttribLocation(program: WebGLProgram, name: string): int {
+        return __bx_WebGL2RenderingContext_getAttribLocation(this.handle, program, name)
+    }
+
+    /// IDL operation getBufferParameter
+    func getBufferParameter(target: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getBufferParameter(this.handle, target, pname)
+    }
+
+    /// IDL operation getParameter
+    func getParameter(pname: int): any {
+        return __bx_WebGL2RenderingContext_getParameter(this.handle, pname)
+    }
+
+    /// IDL operation getError
+    func getError(): int {
+        return __bx_WebGL2RenderingContext_getError(this.handle)
+    }
+
+    /// IDL operation getFramebufferAttachmentParameter
+    func getFramebufferAttachmentParameter(target: int, attachment: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getFramebufferAttachmentParameter(this.handle, target, attachment, pname)
+    }
+
+    /// IDL operation getProgramParameter
+    func getProgramParameter(program: WebGLProgram, pname: int): any {
+        return __bx_WebGL2RenderingContext_getProgramParameter(this.handle, program, pname)
+    }
+
+    /// IDL operation getProgramInfoLog
+    func getProgramInfoLog(program: WebGLProgram): option<string> {
+        return __bx_WebGL2RenderingContext_getProgramInfoLog(this.handle, program)
+    }
+
+    /// IDL operation getRenderbufferParameter
+    func getRenderbufferParameter(target: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getRenderbufferParameter(this.handle, target, pname)
+    }
+
+    /// IDL operation getShaderParameter
+    func getShaderParameter(shader: WebGLShader, pname: int): any {
+        return __bx_WebGL2RenderingContext_getShaderParameter(this.handle, shader, pname)
+    }
+
+    /// IDL operation getShaderPrecisionFormat
+    func getShaderPrecisionFormat(shadertype: int, precisiontype: int): option<WebGLShaderPrecisionFormat> {
+        return new WebGLShaderPrecisionFormat(__bx_WebGL2RenderingContext_getShaderPrecisionFormat(this.handle, shadertype, precisiontype))
+    }
+
+    /// IDL operation getShaderInfoLog
+    func getShaderInfoLog(shader: WebGLShader): option<string> {
+        return __bx_WebGL2RenderingContext_getShaderInfoLog(this.handle, shader)
+    }
+
+    /// IDL operation getShaderSource
+    func getShaderSource(shader: WebGLShader): option<string> {
+        return __bx_WebGL2RenderingContext_getShaderSource(this.handle, shader)
+    }
+
+    /// IDL operation getTexParameter
+    func getTexParameter(target: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getTexParameter(this.handle, target, pname)
+    }
+
+    /// IDL operation getUniform
+    func getUniform(program: WebGLProgram, location: WebGLUniformLocation): any {
+        return __bx_WebGL2RenderingContext_getUniform(this.handle, program, location)
+    }
+
+    /// IDL operation getUniformLocation
+    func getUniformLocation(program: WebGLProgram, name: string): option<WebGLUniformLocation> {
+        return new WebGLUniformLocation(__bx_WebGL2RenderingContext_getUniformLocation(this.handle, program, name))
+    }
+
+    /// IDL operation getVertexAttrib
+    func getVertexAttrib(index: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getVertexAttrib(this.handle, index, pname)
+    }
+
+    /// IDL operation getVertexAttribOffset
+    func getVertexAttribOffset(index: int, pname: int): int {
+        return __bx_WebGL2RenderingContext_getVertexAttribOffset(this.handle, index, pname)
+    }
+
+    /// IDL operation hint
+    func hint(target: int, mode: int) {
+        __bx_WebGL2RenderingContext_hint(this.handle, target, mode)
+    }
+
+    /// IDL operation isBuffer
+    func isBuffer(buffer: option<WebGLBuffer>): bool {
+        return __bx_WebGL2RenderingContext_isBuffer(this.handle, buffer)
+    }
+
+    /// IDL operation isEnabled
+    func isEnabled(cap: int): bool {
+        return __bx_WebGL2RenderingContext_isEnabled(this.handle, cap)
+    }
+
+    /// IDL operation isFramebuffer
+    func isFramebuffer(framebuffer: option<WebGLFramebuffer>): bool {
+        return __bx_WebGL2RenderingContext_isFramebuffer(this.handle, framebuffer)
+    }
+
+    /// IDL operation isProgram
+    func isProgram(program: option<WebGLProgram>): bool {
+        return __bx_WebGL2RenderingContext_isProgram(this.handle, program)
+    }
+
+    /// IDL operation isRenderbuffer
+    func isRenderbuffer(renderbuffer: option<WebGLRenderbuffer>): bool {
+        return __bx_WebGL2RenderingContext_isRenderbuffer(this.handle, renderbuffer)
+    }
+
+    /// IDL operation isShader
+    func isShader(shader: option<WebGLShader>): bool {
+        return __bx_WebGL2RenderingContext_isShader(this.handle, shader)
+    }
+
+    /// IDL operation isTexture
+    func isTexture(texture: option<WebGLTexture>): bool {
+        return __bx_WebGL2RenderingContext_isTexture(this.handle, texture)
+    }
+
+    /// IDL operation lineWidth
+    func lineWidth(width: float) {
+        __bx_WebGL2RenderingContext_lineWidth(this.handle, width)
+    }
+
+    /// IDL operation linkProgram
+    func linkProgram(program: WebGLProgram) {
+        __bx_WebGL2RenderingContext_linkProgram(this.handle, program)
+    }
+
+    /// IDL operation pixelStorei
+    func pixelStorei(pname: int, param: int) {
+        __bx_WebGL2RenderingContext_pixelStorei(this.handle, pname, param)
+    }
+
+    /// IDL operation polygonOffset
+    func polygonOffset(factor: float, units: float) {
+        __bx_WebGL2RenderingContext_polygonOffset(this.handle, factor, units)
+    }
+
+    /// IDL operation renderbufferStorage
+    func renderbufferStorage(target: int, internalformat: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_renderbufferStorage(this.handle, target, internalformat, width, height)
+    }
+
+    /// IDL operation sampleCoverage
+    func sampleCoverage(value: float, invert: bool) {
+        __bx_WebGL2RenderingContext_sampleCoverage(this.handle, value, invert)
+    }
+
+    /// IDL operation scissor
+    func scissor(x: int, y: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_scissor(this.handle, x, y, width, height)
+    }
+
+    /// IDL operation shaderSource
+    func shaderSource(shader: WebGLShader, source: string) {
+        __bx_WebGL2RenderingContext_shaderSource(this.handle, shader, source)
+    }
+
+    /// IDL operation stencilFunc
+    func stencilFunc(func_: int, ref: int, mask: int) {
+        __bx_WebGL2RenderingContext_stencilFunc(this.handle, func_, ref, mask)
+    }
+
+    /// IDL operation stencilFuncSeparate
+    func stencilFuncSeparate(face: int, func_: int, ref: int, mask: int) {
+        __bx_WebGL2RenderingContext_stencilFuncSeparate(this.handle, face, func_, ref, mask)
+    }
+
+    /// IDL operation stencilMask
+    func stencilMask(mask: int) {
+        __bx_WebGL2RenderingContext_stencilMask(this.handle, mask)
+    }
+
+    /// IDL operation stencilMaskSeparate
+    func stencilMaskSeparate(face: int, mask: int) {
+        __bx_WebGL2RenderingContext_stencilMaskSeparate(this.handle, face, mask)
+    }
+
+    /// IDL operation stencilOp
+    func stencilOp(fail: int, zfail: int, zpass: int) {
+        __bx_WebGL2RenderingContext_stencilOp(this.handle, fail, zfail, zpass)
+    }
+
+    /// IDL operation stencilOpSeparate
+    func stencilOpSeparate(face: int, fail: int, zfail: int, zpass: int) {
+        __bx_WebGL2RenderingContext_stencilOpSeparate(this.handle, face, fail, zfail, zpass)
+    }
+
+    /// IDL operation texParameterf
+    func texParameterf(target: int, pname: int, param: float) {
+        __bx_WebGL2RenderingContext_texParameterf(this.handle, target, pname, param)
+    }
+
+    /// IDL operation texParameteri
+    func texParameteri(target: int, pname: int, param: int) {
+        __bx_WebGL2RenderingContext_texParameteri(this.handle, target, pname, param)
+    }
+
+    /// IDL operation uniform1f
+    func uniform1f(location: option<WebGLUniformLocation>, x: float) {
+        __bx_WebGL2RenderingContext_uniform1f(this.handle, location, x)
+    }
+
+    /// IDL operation uniform2f
+    func uniform2f(location: option<WebGLUniformLocation>, x: float, y: float) {
+        __bx_WebGL2RenderingContext_uniform2f(this.handle, location, x, y)
+    }
+
+    /// IDL operation uniform3f
+    func uniform3f(location: option<WebGLUniformLocation>, x: float, y: float, z: float) {
+        __bx_WebGL2RenderingContext_uniform3f(this.handle, location, x, y, z)
+    }
+
+    /// IDL operation uniform4f
+    func uniform4f(location: option<WebGLUniformLocation>, x: float, y: float, z: float, w: float) {
+        __bx_WebGL2RenderingContext_uniform4f(this.handle, location, x, y, z, w)
+    }
+
+    /// IDL operation uniform1i
+    func uniform1i(location: option<WebGLUniformLocation>, x: int) {
+        __bx_WebGL2RenderingContext_uniform1i(this.handle, location, x)
+    }
+
+    /// IDL operation uniform2i
+    func uniform2i(location: option<WebGLUniformLocation>, x: int, y: int) {
+        __bx_WebGL2RenderingContext_uniform2i(this.handle, location, x, y)
+    }
+
+    /// IDL operation uniform3i
+    func uniform3i(location: option<WebGLUniformLocation>, x: int, y: int, z: int) {
+        __bx_WebGL2RenderingContext_uniform3i(this.handle, location, x, y, z)
+    }
+
+    /// IDL operation uniform4i
+    func uniform4i(location: option<WebGLUniformLocation>, x: int, y: int, z: int, w: int) {
+        __bx_WebGL2RenderingContext_uniform4i(this.handle, location, x, y, z, w)
+    }
+
+    /// IDL operation useProgram
+    func useProgram(program: option<WebGLProgram>) {
+        __bx_WebGL2RenderingContext_useProgram(this.handle, program)
+    }
+
+    /// IDL operation validateProgram
+    func validateProgram(program: WebGLProgram) {
+        __bx_WebGL2RenderingContext_validateProgram(this.handle, program)
+    }
+
+    /// IDL operation vertexAttrib1f
+    func vertexAttrib1f(index: int, x: float) {
+        __bx_WebGL2RenderingContext_vertexAttrib1f(this.handle, index, x)
+    }
+
+    /// IDL operation vertexAttrib2f
+    func vertexAttrib2f(index: int, x: float, y: float) {
+        __bx_WebGL2RenderingContext_vertexAttrib2f(this.handle, index, x, y)
+    }
+
+    /// IDL operation vertexAttrib3f
+    func vertexAttrib3f(index: int, x: float, y: float, z: float) {
+        __bx_WebGL2RenderingContext_vertexAttrib3f(this.handle, index, x, y, z)
+    }
+
+    /// IDL operation vertexAttrib4f
+    func vertexAttrib4f(index: int, x: float, y: float, z: float, w: float) {
+        __bx_WebGL2RenderingContext_vertexAttrib4f(this.handle, index, x, y, z, w)
+    }
+
+    /// IDL operation vertexAttrib1fv
+    func vertexAttrib1fv(index: int, values: any) {
+        __bx_WebGL2RenderingContext_vertexAttrib1fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttrib2fv
+    func vertexAttrib2fv(index: int, values: any) {
+        __bx_WebGL2RenderingContext_vertexAttrib2fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttrib3fv
+    func vertexAttrib3fv(index: int, values: any) {
+        __bx_WebGL2RenderingContext_vertexAttrib3fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttrib4fv
+    func vertexAttrib4fv(index: int, values: any) {
+        __bx_WebGL2RenderingContext_vertexAttrib4fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttribPointer
+    func vertexAttribPointer(index: int, size: int, type_: int, normalized: bool, stride: int, offset: int) {
+        __bx_WebGL2RenderingContext_vertexAttribPointer(this.handle, index, size, type_, normalized, stride, offset)
+    }
+
+    /// IDL operation viewport
+    func viewport(x: int, y: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_viewport(this.handle, x, y, width, height)
+    }
+
+    /// IDL operation makeXRCompatible
+    func makeXRCompatible() {
+        __bx_WebGL2RenderingContext_makeXRCompatible(this.handle)
+    }
+
+    /// IDL operation copyBufferSubData
+    func copyBufferSubData(readTarget: int, writeTarget: int, readOffset: int, writeOffset: int, size: int) {
+        __bx_WebGL2RenderingContext_copyBufferSubData(this.handle, readTarget, writeTarget, readOffset, writeOffset, size)
+    }
+
+    /// IDL operation getBufferSubData
+    func getBufferSubData(target: int, srcByteOffset: int, dstBuffer: any, dstOffset: int, length: int) {
+        __bx_WebGL2RenderingContext_getBufferSubData(this.handle, target, srcByteOffset, dstBuffer, dstOffset, length)
+    }
+
+    /// IDL operation blitFramebuffer
+    func blitFramebuffer(srcX0: int, srcY0: int, srcX1: int, srcY1: int, dstX0: int, dstY0: int, dstX1: int, dstY1: int, mask: int, filter: int) {
+        __bx_WebGL2RenderingContext_blitFramebuffer(this.handle, srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter)
+    }
+
+    /// IDL operation framebufferTextureLayer
+    func framebufferTextureLayer(target: int, attachment: int, texture: option<WebGLTexture>, level: int, layer: int) {
+        __bx_WebGL2RenderingContext_framebufferTextureLayer(this.handle, target, attachment, texture, level, layer)
+    }
+
+    /// IDL operation invalidateFramebuffer
+    func invalidateFramebuffer(target: int, attachments: []int) {
+        __bx_WebGL2RenderingContext_invalidateFramebuffer(this.handle, target, attachments)
+    }
+
+    /// IDL operation invalidateSubFramebuffer
+    func invalidateSubFramebuffer(target: int, attachments: []int, x: int, y: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_invalidateSubFramebuffer(this.handle, target, attachments, x, y, width, height)
+    }
+
+    /// IDL operation readBuffer
+    func readBuffer(src: int) {
+        __bx_WebGL2RenderingContext_readBuffer(this.handle, src)
+    }
+
+    /// IDL operation getInternalformatParameter
+    func getInternalformatParameter(target: int, internalformat: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getInternalformatParameter(this.handle, target, internalformat, pname)
+    }
+
+    /// IDL operation renderbufferStorageMultisample
+    func renderbufferStorageMultisample(target: int, samples: int, internalformat: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_renderbufferStorageMultisample(this.handle, target, samples, internalformat, width, height)
+    }
+
+    /// IDL operation texStorage2D
+    func texStorage2D(target: int, levels: int, internalformat: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_texStorage2D(this.handle, target, levels, internalformat, width, height)
+    }
+
+    /// IDL operation texStorage3D
+    func texStorage3D(target: int, levels: int, internalformat: int, width: int, height: int, depth: int) {
+        __bx_WebGL2RenderingContext_texStorage3D(this.handle, target, levels, internalformat, width, height, depth)
+    }
+
+    /// IDL operation texImage3D
+    func texImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, pboOffset: int) {
+        __bx_WebGL2RenderingContext_texImage3D(this.handle, target, level, internalformat, width, height, depth, border, format, type_, pboOffset)
+    }
+
+    /// IDL operation texImage3D
+    func texImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_texImage3D(this.handle, target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset)
+    }
+
+    /// IDL operation texSubImage3D
+    func texSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, pboOffset: int) {
+        __bx_WebGL2RenderingContext_texSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pboOffset)
+    }
+
+    /// IDL operation texSubImage3D
+    func texSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, srcData: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_texSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset)
+    }
+
+    /// IDL operation copyTexSubImage3D
+    func copyTexSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, x: int, y: int, width: int, height: int) {
+        __bx_WebGL2RenderingContext_copyTexSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, x, y, width, height)
+    }
+
+    /// IDL operation compressedTexImage3D
+    func compressedTexImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, imageSize: int, offset: int) {
+        __bx_WebGL2RenderingContext_compressedTexImage3D(this.handle, target, level, internalformat, width, height, depth, border, imageSize, offset)
+    }
+
+    /// IDL operation compressedTexImage3D
+    func compressedTexImage3D(target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+        __bx_WebGL2RenderingContext_compressedTexImage3D(this.handle, target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride)
+    }
+
+    /// IDL operation compressedTexSubImage3D
+    func compressedTexSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, imageSize: int, offset: int) {
+        __bx_WebGL2RenderingContext_compressedTexSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, offset)
+    }
+
+    /// IDL operation compressedTexSubImage3D
+    func compressedTexSubImage3D(target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+        __bx_WebGL2RenderingContext_compressedTexSubImage3D(this.handle, target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride)
+    }
+
+    /// IDL operation getFragDataLocation
+    func getFragDataLocation(program: WebGLProgram, name: string): int {
+        return __bx_WebGL2RenderingContext_getFragDataLocation(this.handle, program, name)
+    }
+
+    /// IDL operation uniform1ui
+    func uniform1ui(location: option<WebGLUniformLocation>, v0: int) {
+        __bx_WebGL2RenderingContext_uniform1ui(this.handle, location, v0)
+    }
+
+    /// IDL operation uniform2ui
+    func uniform2ui(location: option<WebGLUniformLocation>, v0: int, v1: int) {
+        __bx_WebGL2RenderingContext_uniform2ui(this.handle, location, v0, v1)
+    }
+
+    /// IDL operation uniform3ui
+    func uniform3ui(location: option<WebGLUniformLocation>, v0: int, v1: int, v2: int) {
+        __bx_WebGL2RenderingContext_uniform3ui(this.handle, location, v0, v1, v2)
+    }
+
+    /// IDL operation uniform4ui
+    func uniform4ui(location: option<WebGLUniformLocation>, v0: int, v1: int, v2: int, v3: int) {
+        __bx_WebGL2RenderingContext_uniform4ui(this.handle, location, v0, v1, v2, v3)
+    }
+
+    /// IDL operation uniform1uiv
+    func uniform1uiv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform1uiv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform2uiv
+    func uniform2uiv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform2uiv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform3uiv
+    func uniform3uiv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform3uiv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform4uiv
+    func uniform4uiv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform4uiv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix3x2fv
+    func uniformMatrix3x2fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix3x2fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix4x2fv
+    func uniformMatrix4x2fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix4x2fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix2x3fv
+    func uniformMatrix2x3fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix2x3fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix4x3fv
+    func uniformMatrix4x3fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix4x3fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix2x4fv
+    func uniformMatrix2x4fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix2x4fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix3x4fv
+    func uniformMatrix3x4fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix3x4fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation vertexAttribI4i
+    func vertexAttribI4i(index: int, x: int, y: int, z: int, w: int) {
+        __bx_WebGL2RenderingContext_vertexAttribI4i(this.handle, index, x, y, z, w)
+    }
+
+    /// IDL operation vertexAttribI4iv
+    func vertexAttribI4iv(index: int, values: any) {
+        __bx_WebGL2RenderingContext_vertexAttribI4iv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttribI4ui
+    func vertexAttribI4ui(index: int, x: int, y: int, z: int, w: int) {
+        __bx_WebGL2RenderingContext_vertexAttribI4ui(this.handle, index, x, y, z, w)
+    }
+
+    /// IDL operation vertexAttribI4uiv
+    func vertexAttribI4uiv(index: int, values: any) {
+        __bx_WebGL2RenderingContext_vertexAttribI4uiv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttribIPointer
+    func vertexAttribIPointer(index: int, size: int, type_: int, stride: int, offset: int) {
+        __bx_WebGL2RenderingContext_vertexAttribIPointer(this.handle, index, size, type_, stride, offset)
+    }
+
+    /// IDL operation vertexAttribDivisor
+    func vertexAttribDivisor(index: int, divisor: int) {
+        __bx_WebGL2RenderingContext_vertexAttribDivisor(this.handle, index, divisor)
+    }
+
+    /// IDL operation drawArraysInstanced
+    func drawArraysInstanced(mode: int, first: int, count: int, instanceCount: int) {
+        __bx_WebGL2RenderingContext_drawArraysInstanced(this.handle, mode, first, count, instanceCount)
+    }
+
+    /// IDL operation drawElementsInstanced
+    func drawElementsInstanced(mode: int, count: int, type_: int, offset: int, instanceCount: int) {
+        __bx_WebGL2RenderingContext_drawElementsInstanced(this.handle, mode, count, type_, offset, instanceCount)
+    }
+
+    /// IDL operation drawRangeElements
+    func drawRangeElements(mode: int, start: int, end: int, count: int, type_: int, offset: int) {
+        __bx_WebGL2RenderingContext_drawRangeElements(this.handle, mode, start, end, count, type_, offset)
+    }
+
+    /// IDL operation drawBuffers
+    func drawBuffers(buffers: []int) {
+        __bx_WebGL2RenderingContext_drawBuffers(this.handle, buffers)
+    }
+
+    /// IDL operation clearBufferfv
+    func clearBufferfv(buffer: int, drawbuffer: int, values: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_clearBufferfv(this.handle, buffer, drawbuffer, values, srcOffset)
+    }
+
+    /// IDL operation clearBufferiv
+    func clearBufferiv(buffer: int, drawbuffer: int, values: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_clearBufferiv(this.handle, buffer, drawbuffer, values, srcOffset)
+    }
+
+    /// IDL operation clearBufferuiv
+    func clearBufferuiv(buffer: int, drawbuffer: int, values: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_clearBufferuiv(this.handle, buffer, drawbuffer, values, srcOffset)
+    }
+
+    /// IDL operation clearBufferfi
+    func clearBufferfi(buffer: int, drawbuffer: int, depth: float, stencil: int) {
+        __bx_WebGL2RenderingContext_clearBufferfi(this.handle, buffer, drawbuffer, depth, stencil)
+    }
+
+    /// IDL operation createQuery
+    func createQuery(): WebGLQuery {
+        return new WebGLQuery(__bx_WebGL2RenderingContext_createQuery(this.handle))
+    }
+
+    /// IDL operation deleteQuery
+    func deleteQuery(query: option<WebGLQuery>) {
+        __bx_WebGL2RenderingContext_deleteQuery(this.handle, query)
+    }
+
+    /// IDL operation isQuery
+    func isQuery(query: option<WebGLQuery>): bool {
+        return __bx_WebGL2RenderingContext_isQuery(this.handle, query)
+    }
+
+    /// IDL operation beginQuery
+    func beginQuery(target: int, query: WebGLQuery) {
+        __bx_WebGL2RenderingContext_beginQuery(this.handle, target, query)
+    }
+
+    /// IDL operation endQuery
+    func endQuery(target: int) {
+        __bx_WebGL2RenderingContext_endQuery(this.handle, target)
+    }
+
+    /// IDL operation getQuery
+    func getQuery(target: int, pname: int): option<WebGLQuery> {
+        return new WebGLQuery(__bx_WebGL2RenderingContext_getQuery(this.handle, target, pname))
+    }
+
+    /// IDL operation getQueryParameter
+    func getQueryParameter(query: WebGLQuery, pname: int): any {
+        return __bx_WebGL2RenderingContext_getQueryParameter(this.handle, query, pname)
+    }
+
+    /// IDL operation createSampler
+    func createSampler(): WebGLSampler {
+        return new WebGLSampler(__bx_WebGL2RenderingContext_createSampler(this.handle))
+    }
+
+    /// IDL operation deleteSampler
+    func deleteSampler(sampler: option<WebGLSampler>) {
+        __bx_WebGL2RenderingContext_deleteSampler(this.handle, sampler)
+    }
+
+    /// IDL operation isSampler
+    func isSampler(sampler: option<WebGLSampler>): bool {
+        return __bx_WebGL2RenderingContext_isSampler(this.handle, sampler)
+    }
+
+    /// IDL operation bindSampler
+    func bindSampler(unit: int, sampler: option<WebGLSampler>) {
+        __bx_WebGL2RenderingContext_bindSampler(this.handle, unit, sampler)
+    }
+
+    /// IDL operation samplerParameteri
+    func samplerParameteri(sampler: WebGLSampler, pname: int, param: int) {
+        __bx_WebGL2RenderingContext_samplerParameteri(this.handle, sampler, pname, param)
+    }
+
+    /// IDL operation samplerParameterf
+    func samplerParameterf(sampler: WebGLSampler, pname: int, param: float) {
+        __bx_WebGL2RenderingContext_samplerParameterf(this.handle, sampler, pname, param)
+    }
+
+    /// IDL operation getSamplerParameter
+    func getSamplerParameter(sampler: WebGLSampler, pname: int): any {
+        return __bx_WebGL2RenderingContext_getSamplerParameter(this.handle, sampler, pname)
+    }
+
+    /// IDL operation fenceSync
+    func fenceSync(condition: int, flags: int): option<WebGLSync> {
+        return new WebGLSync(__bx_WebGL2RenderingContext_fenceSync(this.handle, condition, flags))
+    }
+
+    /// IDL operation isSync
+    func isSync(sync: option<WebGLSync>): bool {
+        return __bx_WebGL2RenderingContext_isSync(this.handle, sync)
+    }
+
+    /// IDL operation deleteSync
+    func deleteSync(sync: option<WebGLSync>) {
+        __bx_WebGL2RenderingContext_deleteSync(this.handle, sync)
+    }
+
+    /// IDL operation clientWaitSync
+    func clientWaitSync(sync: WebGLSync, flags: int, timeout: int): int {
+        return __bx_WebGL2RenderingContext_clientWaitSync(this.handle, sync, flags, timeout)
+    }
+
+    /// IDL operation waitSync
+    func waitSync(sync: WebGLSync, flags: int, timeout: int) {
+        __bx_WebGL2RenderingContext_waitSync(this.handle, sync, flags, timeout)
+    }
+
+    /// IDL operation getSyncParameter
+    func getSyncParameter(sync: WebGLSync, pname: int): any {
+        return __bx_WebGL2RenderingContext_getSyncParameter(this.handle, sync, pname)
+    }
+
+    /// IDL operation createTransformFeedback
+    func createTransformFeedback(): WebGLTransformFeedback {
+        return new WebGLTransformFeedback(__bx_WebGL2RenderingContext_createTransformFeedback(this.handle))
+    }
+
+    /// IDL operation deleteTransformFeedback
+    func deleteTransformFeedback(tf: option<WebGLTransformFeedback>) {
+        __bx_WebGL2RenderingContext_deleteTransformFeedback(this.handle, tf)
+    }
+
+    /// IDL operation isTransformFeedback
+    func isTransformFeedback(tf: option<WebGLTransformFeedback>): bool {
+        return __bx_WebGL2RenderingContext_isTransformFeedback(this.handle, tf)
+    }
+
+    /// IDL operation bindTransformFeedback
+    func bindTransformFeedback(target: int, tf: option<WebGLTransformFeedback>) {
+        __bx_WebGL2RenderingContext_bindTransformFeedback(this.handle, target, tf)
+    }
+
+    /// IDL operation beginTransformFeedback
+    func beginTransformFeedback(primitiveMode: int) {
+        __bx_WebGL2RenderingContext_beginTransformFeedback(this.handle, primitiveMode)
+    }
+
+    /// IDL operation endTransformFeedback
+    func endTransformFeedback() {
+        __bx_WebGL2RenderingContext_endTransformFeedback(this.handle)
+    }
+
+    /// IDL operation transformFeedbackVaryings
+    func transformFeedbackVaryings(program: WebGLProgram, varyings: []string, bufferMode: int) {
+        __bx_WebGL2RenderingContext_transformFeedbackVaryings(this.handle, program, varyings, bufferMode)
+    }
+
+    /// IDL operation getTransformFeedbackVarying
+    func getTransformFeedbackVarying(program: WebGLProgram, index: int): option<WebGLActiveInfo> {
+        return new WebGLActiveInfo(__bx_WebGL2RenderingContext_getTransformFeedbackVarying(this.handle, program, index))
+    }
+
+    /// IDL operation pauseTransformFeedback
+    func pauseTransformFeedback() {
+        __bx_WebGL2RenderingContext_pauseTransformFeedback(this.handle)
+    }
+
+    /// IDL operation resumeTransformFeedback
+    func resumeTransformFeedback() {
+        __bx_WebGL2RenderingContext_resumeTransformFeedback(this.handle)
+    }
+
+    /// IDL operation bindBufferBase
+    func bindBufferBase(target: int, index: int, buffer: option<WebGLBuffer>) {
+        __bx_WebGL2RenderingContext_bindBufferBase(this.handle, target, index, buffer)
+    }
+
+    /// IDL operation bindBufferRange
+    func bindBufferRange(target: int, index: int, buffer: option<WebGLBuffer>, offset: int, size: int) {
+        __bx_WebGL2RenderingContext_bindBufferRange(this.handle, target, index, buffer, offset, size)
+    }
+
+    /// IDL operation getIndexedParameter
+    func getIndexedParameter(target: int, index: int): any {
+        return __bx_WebGL2RenderingContext_getIndexedParameter(this.handle, target, index)
+    }
+
+    /// IDL operation getUniformIndices
+    func getUniformIndices(program: WebGLProgram, uniformNames: []string): option<[]int> {
+        return __bx_WebGL2RenderingContext_getUniformIndices(this.handle, program, uniformNames)
+    }
+
+    /// IDL operation getActiveUniforms
+    func getActiveUniforms(program: WebGLProgram, uniformIndices: []int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getActiveUniforms(this.handle, program, uniformIndices, pname)
+    }
+
+    /// IDL operation getUniformBlockIndex
+    func getUniformBlockIndex(program: WebGLProgram, uniformBlockName: string): int {
+        return __bx_WebGL2RenderingContext_getUniformBlockIndex(this.handle, program, uniformBlockName)
+    }
+
+    /// IDL operation getActiveUniformBlockParameter
+    func getActiveUniformBlockParameter(program: WebGLProgram, uniformBlockIndex: int, pname: int): any {
+        return __bx_WebGL2RenderingContext_getActiveUniformBlockParameter(this.handle, program, uniformBlockIndex, pname)
+    }
+
+    /// IDL operation getActiveUniformBlockName
+    func getActiveUniformBlockName(program: WebGLProgram, uniformBlockIndex: int): option<string> {
+        return __bx_WebGL2RenderingContext_getActiveUniformBlockName(this.handle, program, uniformBlockIndex)
+    }
+
+    /// IDL operation uniformBlockBinding
+    func uniformBlockBinding(program: WebGLProgram, uniformBlockIndex: int, uniformBlockBinding: int) {
+        __bx_WebGL2RenderingContext_uniformBlockBinding(this.handle, program, uniformBlockIndex, uniformBlockBinding)
+    }
+
+    /// IDL operation createVertexArray
+    func createVertexArray(): WebGLVertexArrayObject {
+        return new WebGLVertexArrayObject(__bx_WebGL2RenderingContext_createVertexArray(this.handle))
+    }
+
+    /// IDL operation deleteVertexArray
+    func deleteVertexArray(vertexArray: option<WebGLVertexArrayObject>) {
+        __bx_WebGL2RenderingContext_deleteVertexArray(this.handle, vertexArray)
+    }
+
+    /// IDL operation isVertexArray
+    func isVertexArray(vertexArray: option<WebGLVertexArrayObject>): bool {
+        return __bx_WebGL2RenderingContext_isVertexArray(this.handle, vertexArray)
+    }
+
+    /// IDL operation bindVertexArray
+    func bindVertexArray(array: option<WebGLVertexArrayObject>) {
+        __bx_WebGL2RenderingContext_bindVertexArray(this.handle, array)
+    }
+
+    /// IDL operation bufferData
+    func bufferData(target: int, size: int, usage: int) {
+        __bx_WebGL2RenderingContext_bufferData(this.handle, target, size, usage)
+    }
+
+    /// IDL operation bufferSubData
+    func bufferSubData(target: int, dstByteOffset: int, srcData: any) {
+        __bx_WebGL2RenderingContext_bufferSubData(this.handle, target, dstByteOffset, srcData)
+    }
+
+    /// IDL operation bufferData
+    func bufferData(target: int, srcData: any, usage: int, srcOffset: int, length: int) {
+        __bx_WebGL2RenderingContext_bufferData(this.handle, target, srcData, usage, srcOffset, length)
+    }
+
+    /// IDL operation bufferSubData
+    func bufferSubData(target: int, dstByteOffset: int, srcData: any, srcOffset: int, length: int) {
+        __bx_WebGL2RenderingContext_bufferSubData(this.handle, target, dstByteOffset, srcData, srcOffset, length)
+    }
+
+    /// IDL operation texImage2D
+    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) {
+        __bx_WebGL2RenderingContext_texImage2D(this.handle, target, level, internalformat, width, height, border, format, type_, pixels)
+    }
+
+    /// IDL operation texImage2D
+    func texImage2D(target: int, level: int, internalformat: int, format: int, type_: int, source: any) {
+        __bx_WebGL2RenderingContext_texImage2D(this.handle, target, level, internalformat, format, type_, source)
+    }
+
+    /// IDL operation texSubImage2D
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) {
+        __bx_WebGL2RenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, type_, pixels)
+    }
+
+    /// IDL operation texSubImage2D
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, format: int, type_: int, source: any) {
+        __bx_WebGL2RenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, format, type_, source)
+    }
+
+    /// IDL operation texImage2D
+    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_texImage2D(this.handle, target, level, internalformat, width, height, border, format, type_, srcData, srcOffset)
+    }
+
+    /// IDL operation texSubImage2D
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, srcData: any, srcOffset: int) {
+        __bx_WebGL2RenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset)
+    }
+
+    /// IDL operation compressedTexImage2D
+    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, offset: int) {
+        __bx_WebGL2RenderingContext_compressedTexImage2D(this.handle, target, level, internalformat, width, height, border, imageSize, offset)
+    }
+
+    /// IDL operation compressedTexImage2D
+    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+        __bx_WebGL2RenderingContext_compressedTexImage2D(this.handle, target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride)
+    }
+
+    /// IDL operation compressedTexSubImage2D
+    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, offset: int) {
+        __bx_WebGL2RenderingContext_compressedTexSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, imageSize, offset)
+    }
+
+    /// IDL operation compressedTexSubImage2D
+    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) {
+        __bx_WebGL2RenderingContext_compressedTexSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride)
+    }
+
+    /// IDL operation uniform1fv
+    func uniform1fv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform1fv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform2fv
+    func uniform2fv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform2fv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform3fv
+    func uniform3fv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform3fv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform4fv
+    func uniform4fv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform4fv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform1iv
+    func uniform1iv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform1iv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform2iv
+    func uniform2iv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform2iv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform3iv
+    func uniform3iv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform3iv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniform4iv
+    func uniform4iv(location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniform4iv(this.handle, location, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix2fv
+    func uniformMatrix2fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix2fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix3fv
+    func uniformMatrix3fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix3fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation uniformMatrix4fv
+    func uniformMatrix4fv(location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) {
+        __bx_WebGL2RenderingContext_uniformMatrix4fv(this.handle, location, transpose, data, srcOffset, srcLength)
+    }
+
+    /// IDL operation readPixels
+    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any) {
+        __bx_WebGL2RenderingContext_readPixels(this.handle, x, y, width, height, format, type_, dstData)
+    }
+
+    /// IDL operation readPixels
+    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any, dstOffset: int) {
+        __bx_WebGL2RenderingContext_readPixels(this.handle, x, y, width, height, format, type_, dstData, dstOffset)
+    }
+}
+
+extern {
+    func __bx_WebGL2RenderingContext_get_canvas(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.canvas)"
+    }
+    func __bx_WebGL2RenderingContext_get_drawingBufferWidth(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferWidth)"
+    }
+    func __bx_WebGL2RenderingContext_get_drawingBufferHeight(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferHeight)"
+    }
+    func __bx_WebGL2RenderingContext_get_drawingBufferFormat(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferFormat)"
+    }
+    func __bx_WebGL2RenderingContext_get_drawingBufferColorSpace(h: any): PredefinedColorSpace = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferColorSpace)"
+    }
+    func __bx_WebGL2RenderingContext_set_drawingBufferColorSpace(h: any, v: PredefinedColorSpace) = {
+        frontend: "(h, v) => { if (h != null) h.drawingBufferColorSpace = v; }"
+    }
+    func __bx_WebGL2RenderingContext_get_unpackColorSpace(h: any): PredefinedColorSpace = {
+        frontend: "(h) => (h == null ? undefined : h.unpackColorSpace)"
+    }
+    func __bx_WebGL2RenderingContext_set_unpackColorSpace(h: any, v: PredefinedColorSpace) = {
+        frontend: "(h, v) => { if (h != null) h.unpackColorSpace = v; }"
+    }
+    func __bx_WebGL2RenderingContext_getContextAttributes(h: any): option<WebGLContextAttributes> = {
+        frontend: "(h) => (h == null ? undefined : h.getContextAttributes())"
+    }
+    func __bx_WebGL2RenderingContext_isContextLost(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isContextLost())"
+    }
+    func __bx_WebGL2RenderingContext_getSupportedExtensions(h: any): option<[]string> = {
+        frontend: "(h) => (h == null ? undefined : h.getSupportedExtensions())"
+    }
+    func __bx_WebGL2RenderingContext_getExtension(h: any, name: string): option<any> = {
+        frontend: "(h, name) => (h == null ? undefined : h.getExtension(name))"
+    }
+    func __bx_WebGL2RenderingContext_drawingBufferStorage(h: any, sizedFormat: int, width: int, height: int) = {
+        frontend: "(h, sizedFormat, width, height) => { if (h != null) h.drawingBufferStorage(sizedFormat, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_activeTexture(h: any, texture: int) = {
+        frontend: "(h, texture) => { if (h != null) h.activeTexture(texture); }"
+    }
+    func __bx_WebGL2RenderingContext_attachShader(h: any, program: WebGLProgram, shader: WebGLShader) = {
+        frontend: "(h, program, shader) => { if (h != null) h.attachShader(program.handle, shader.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_bindAttribLocation(h: any, program: WebGLProgram, index: int, name: string) = {
+        frontend: "(h, program, index, name) => { if (h != null) h.bindAttribLocation(program.handle, index, name); }"
+    }
+    func __bx_WebGL2RenderingContext_bindBuffer(h: any, target: int, buffer: option<WebGLBuffer>) = {
+        frontend: "(h, target, buffer) => { if (h != null) h.bindBuffer(target, buffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_bindFramebuffer(h: any, target: int, framebuffer: option<WebGLFramebuffer>) = {
+        frontend: "(h, target, framebuffer) => { if (h != null) h.bindFramebuffer(target, framebuffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_bindRenderbuffer(h: any, target: int, renderbuffer: option<WebGLRenderbuffer>) = {
+        frontend: "(h, target, renderbuffer) => { if (h != null) h.bindRenderbuffer(target, renderbuffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_bindTexture(h: any, target: int, texture: option<WebGLTexture>) = {
+        frontend: "(h, target, texture) => { if (h != null) h.bindTexture(target, texture.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_blendColor(h: any, red: float, green: float, blue: float, alpha: float) = {
+        frontend: "(h, red, green, blue, alpha) => { if (h != null) h.blendColor(red, green, blue, alpha); }"
+    }
+    func __bx_WebGL2RenderingContext_blendEquation(h: any, mode: int) = {
+        frontend: "(h, mode) => { if (h != null) h.blendEquation(mode); }"
+    }
+    func __bx_WebGL2RenderingContext_blendEquationSeparate(h: any, modeRGB: int, modeAlpha: int) = {
+        frontend: "(h, modeRGB, modeAlpha) => { if (h != null) h.blendEquationSeparate(modeRGB, modeAlpha); }"
+    }
+    func __bx_WebGL2RenderingContext_blendFunc(h: any, sfactor: int, dfactor: int) = {
+        frontend: "(h, sfactor, dfactor) => { if (h != null) h.blendFunc(sfactor, dfactor); }"
+    }
+    func __bx_WebGL2RenderingContext_blendFuncSeparate(h: any, srcRGB: int, dstRGB: int, srcAlpha: int, dstAlpha: int) = {
+        frontend: "(h, srcRGB, dstRGB, srcAlpha, dstAlpha) => { if (h != null) h.blendFuncSeparate(srcRGB, dstRGB, srcAlpha, dstAlpha); }"
+    }
+    func __bx_WebGL2RenderingContext_checkFramebufferStatus(h: any, target: int): int = {
+        frontend: "(h, target) => (h == null ? undefined : h.checkFramebufferStatus(target))"
+    }
+    func __bx_WebGL2RenderingContext_clear(h: any, mask: int) = {
+        frontend: "(h, mask) => { if (h != null) h.clear(mask); }"
+    }
+    func __bx_WebGL2RenderingContext_clearColor(h: any, red: float, green: float, blue: float, alpha: float) = {
+        frontend: "(h, red, green, blue, alpha) => { if (h != null) h.clearColor(red, green, blue, alpha); }"
+    }
+    func __bx_WebGL2RenderingContext_clearDepth(h: any, depth: float) = {
+        frontend: "(h, depth) => { if (h != null) h.clearDepth(depth); }"
+    }
+    func __bx_WebGL2RenderingContext_clearStencil(h: any, s: int) = {
+        frontend: "(h, s) => { if (h != null) h.clearStencil(s); }"
+    }
+    func __bx_WebGL2RenderingContext_colorMask(h: any, red: bool, green: bool, blue: bool, alpha: bool) = {
+        frontend: "(h, red, green, blue, alpha) => { if (h != null) h.colorMask(red, green, blue, alpha); }"
+    }
+    func __bx_WebGL2RenderingContext_compileShader(h: any, shader: WebGLShader) = {
+        frontend: "(h, shader) => { if (h != null) h.compileShader(shader.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_copyTexImage2D(h: any, target: int, level: int, internalformat: int, x: int, y: int, width: int, height: int, border: int) = {
+        frontend: "(h, target, level, internalformat, x, y, width, height, border) => { if (h != null) h.copyTexImage2D(target, level, internalformat, x, y, width, height, border); }"
+    }
+    func __bx_WebGL2RenderingContext_copyTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, x, y, width, height) => { if (h != null) h.copyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_createBuffer(h: any): WebGLBuffer = {
+        frontend: "(h) => (h == null ? undefined : h.createBuffer())"
+    }
+    func __bx_WebGL2RenderingContext_createFramebuffer(h: any): WebGLFramebuffer = {
+        frontend: "(h) => (h == null ? undefined : h.createFramebuffer())"
+    }
+    func __bx_WebGL2RenderingContext_createProgram(h: any): WebGLProgram = {
+        frontend: "(h) => (h == null ? undefined : h.createProgram())"
+    }
+    func __bx_WebGL2RenderingContext_createRenderbuffer(h: any): WebGLRenderbuffer = {
+        frontend: "(h) => (h == null ? undefined : h.createRenderbuffer())"
+    }
+    func __bx_WebGL2RenderingContext_createShader(h: any, type_: int): option<WebGLShader> = {
+        frontend: "(h, type_) => (h == null ? undefined : h.createShader(type_))"
+    }
+    func __bx_WebGL2RenderingContext_createTexture(h: any): WebGLTexture = {
+        frontend: "(h) => (h == null ? undefined : h.createTexture())"
+    }
+    func __bx_WebGL2RenderingContext_cullFace(h: any, mode: int) = {
+        frontend: "(h, mode) => { if (h != null) h.cullFace(mode); }"
+    }
+    func __bx_WebGL2RenderingContext_deleteBuffer(h: any, buffer: option<WebGLBuffer>) = {
+        frontend: "(h, buffer) => { if (h != null) h.deleteBuffer(buffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_deleteFramebuffer(h: any, framebuffer: option<WebGLFramebuffer>) = {
+        frontend: "(h, framebuffer) => { if (h != null) h.deleteFramebuffer(framebuffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_deleteProgram(h: any, program: option<WebGLProgram>) = {
+        frontend: "(h, program) => { if (h != null) h.deleteProgram(program.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_deleteRenderbuffer(h: any, renderbuffer: option<WebGLRenderbuffer>) = {
+        frontend: "(h, renderbuffer) => { if (h != null) h.deleteRenderbuffer(renderbuffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_deleteShader(h: any, shader: option<WebGLShader>) = {
+        frontend: "(h, shader) => { if (h != null) h.deleteShader(shader.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_deleteTexture(h: any, texture: option<WebGLTexture>) = {
+        frontend: "(h, texture) => { if (h != null) h.deleteTexture(texture.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_depthFunc(h: any, func_: int) = {
+        frontend: "(h, func_) => { if (h != null) h.depthFunc(func_); }"
+    }
+    func __bx_WebGL2RenderingContext_depthMask(h: any, flag: bool) = {
+        frontend: "(h, flag) => { if (h != null) h.depthMask(flag); }"
+    }
+    func __bx_WebGL2RenderingContext_depthRange(h: any, zNear: float, zFar: float) = {
+        frontend: "(h, zNear, zFar) => { if (h != null) h.depthRange(zNear, zFar); }"
+    }
+    func __bx_WebGL2RenderingContext_detachShader(h: any, program: WebGLProgram, shader: WebGLShader) = {
+        frontend: "(h, program, shader) => { if (h != null) h.detachShader(program.handle, shader.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_disable(h: any, cap: int) = {
+        frontend: "(h, cap) => { if (h != null) h.disable(cap); }"
+    }
+    func __bx_WebGL2RenderingContext_disableVertexAttribArray(h: any, index: int) = {
+        frontend: "(h, index) => { if (h != null) h.disableVertexAttribArray(index); }"
+    }
+    func __bx_WebGL2RenderingContext_drawArrays(h: any, mode: int, first: int, count: int) = {
+        frontend: "(h, mode, first, count) => { if (h != null) h.drawArrays(mode, first, count); }"
+    }
+    func __bx_WebGL2RenderingContext_drawElements(h: any, mode: int, count: int, type_: int, offset: int) = {
+        frontend: "(h, mode, count, type_, offset) => { if (h != null) h.drawElements(mode, count, type_, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_enable(h: any, cap: int) = {
+        frontend: "(h, cap) => { if (h != null) h.enable(cap); }"
+    }
+    func __bx_WebGL2RenderingContext_enableVertexAttribArray(h: any, index: int) = {
+        frontend: "(h, index) => { if (h != null) h.enableVertexAttribArray(index); }"
+    }
+    func __bx_WebGL2RenderingContext_finish(h: any) = {
+        frontend: "(h) => { if (h != null) h.finish(); }"
+    }
+    func __bx_WebGL2RenderingContext_flush(h: any) = {
+        frontend: "(h) => { if (h != null) h.flush(); }"
+    }
+    func __bx_WebGL2RenderingContext_framebufferRenderbuffer(h: any, target: int, attachment: int, renderbuffertarget: int, renderbuffer: option<WebGLRenderbuffer>) = {
+        frontend: "(h, target, attachment, renderbuffertarget, renderbuffer) => { if (h != null) h.framebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_framebufferTexture2D(h: any, target: int, attachment: int, textarget: int, texture: option<WebGLTexture>, level: int) = {
+        frontend: "(h, target, attachment, textarget, texture, level) => { if (h != null) h.framebufferTexture2D(target, attachment, textarget, texture.handle, level); }"
+    }
+    func __bx_WebGL2RenderingContext_frontFace(h: any, mode: int) = {
+        frontend: "(h, mode) => { if (h != null) h.frontFace(mode); }"
+    }
+    func __bx_WebGL2RenderingContext_generateMipmap(h: any, target: int) = {
+        frontend: "(h, target) => { if (h != null) h.generateMipmap(target); }"
+    }
+    func __bx_WebGL2RenderingContext_getActiveAttrib(h: any, program: WebGLProgram, index: int): option<WebGLActiveInfo> = {
+        frontend: "(h, program, index) => (h == null ? undefined : h.getActiveAttrib(program.handle, index))"
+    }
+    func __bx_WebGL2RenderingContext_getActiveUniform(h: any, program: WebGLProgram, index: int): option<WebGLActiveInfo> = {
+        frontend: "(h, program, index) => (h == null ? undefined : h.getActiveUniform(program.handle, index))"
+    }
+    func __bx_WebGL2RenderingContext_getAttachedShaders(h: any, program: WebGLProgram): option<[]WebGLShader> = {
+        frontend: "(h, program) => (h == null ? undefined : h.getAttachedShaders(program.handle))"
+    }
+    func __bx_WebGL2RenderingContext_getAttribLocation(h: any, program: WebGLProgram, name: string): int = {
+        frontend: "(h, program, name) => (h == null ? undefined : h.getAttribLocation(program.handle, name))"
+    }
+    func __bx_WebGL2RenderingContext_getBufferParameter(h: any, target: int, pname: int): any = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getBufferParameter(target, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getParameter(h: any, pname: int): any = {
+        frontend: "(h, pname) => (h == null ? undefined : h.getParameter(pname))"
+    }
+    func __bx_WebGL2RenderingContext_getError(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.getError())"
+    }
+    func __bx_WebGL2RenderingContext_getFramebufferAttachmentParameter(h: any, target: int, attachment: int, pname: int): any = {
+        frontend: "(h, target, attachment, pname) => (h == null ? undefined : h.getFramebufferAttachmentParameter(target, attachment, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getProgramParameter(h: any, program: WebGLProgram, pname: int): any = {
+        frontend: "(h, program, pname) => (h == null ? undefined : h.getProgramParameter(program.handle, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getProgramInfoLog(h: any, program: WebGLProgram): option<string> = {
+        frontend: "(h, program) => (h == null ? undefined : h.getProgramInfoLog(program.handle))"
+    }
+    func __bx_WebGL2RenderingContext_getRenderbufferParameter(h: any, target: int, pname: int): any = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getRenderbufferParameter(target, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getShaderParameter(h: any, shader: WebGLShader, pname: int): any = {
+        frontend: "(h, shader, pname) => (h == null ? undefined : h.getShaderParameter(shader.handle, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getShaderPrecisionFormat(h: any, shadertype: int, precisiontype: int): option<WebGLShaderPrecisionFormat> = {
+        frontend: "(h, shadertype, precisiontype) => (h == null ? undefined : h.getShaderPrecisionFormat(shadertype, precisiontype))"
+    }
+    func __bx_WebGL2RenderingContext_getShaderInfoLog(h: any, shader: WebGLShader): option<string> = {
+        frontend: "(h, shader) => (h == null ? undefined : h.getShaderInfoLog(shader.handle))"
+    }
+    func __bx_WebGL2RenderingContext_getShaderSource(h: any, shader: WebGLShader): option<string> = {
+        frontend: "(h, shader) => (h == null ? undefined : h.getShaderSource(shader.handle))"
+    }
+    func __bx_WebGL2RenderingContext_getTexParameter(h: any, target: int, pname: int): any = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getTexParameter(target, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getUniform(h: any, program: WebGLProgram, location: WebGLUniformLocation): any = {
+        frontend: "(h, program, location) => (h == null ? undefined : h.getUniform(program.handle, location.handle))"
+    }
+    func __bx_WebGL2RenderingContext_getUniformLocation(h: any, program: WebGLProgram, name: string): option<WebGLUniformLocation> = {
+        frontend: "(h, program, name) => (h == null ? undefined : h.getUniformLocation(program.handle, name))"
+    }
+    func __bx_WebGL2RenderingContext_getVertexAttrib(h: any, index: int, pname: int): any = {
+        frontend: "(h, index, pname) => (h == null ? undefined : h.getVertexAttrib(index, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getVertexAttribOffset(h: any, index: int, pname: int): int = {
+        frontend: "(h, index, pname) => (h == null ? undefined : h.getVertexAttribOffset(index, pname))"
+    }
+    func __bx_WebGL2RenderingContext_hint(h: any, target: int, mode: int) = {
+        frontend: "(h, target, mode) => { if (h != null) h.hint(target, mode); }"
+    }
+    func __bx_WebGL2RenderingContext_isBuffer(h: any, buffer: option<WebGLBuffer>): bool = {
+        frontend: "(h, buffer) => (h == null ? undefined : h.isBuffer(buffer.handle))"
+    }
+    func __bx_WebGL2RenderingContext_isEnabled(h: any, cap: int): bool = {
+        frontend: "(h, cap) => (h == null ? undefined : h.isEnabled(cap))"
+    }
+    func __bx_WebGL2RenderingContext_isFramebuffer(h: any, framebuffer: option<WebGLFramebuffer>): bool = {
+        frontend: "(h, framebuffer) => (h == null ? undefined : h.isFramebuffer(framebuffer.handle))"
+    }
+    func __bx_WebGL2RenderingContext_isProgram(h: any, program: option<WebGLProgram>): bool = {
+        frontend: "(h, program) => (h == null ? undefined : h.isProgram(program.handle))"
+    }
+    func __bx_WebGL2RenderingContext_isRenderbuffer(h: any, renderbuffer: option<WebGLRenderbuffer>): bool = {
+        frontend: "(h, renderbuffer) => (h == null ? undefined : h.isRenderbuffer(renderbuffer.handle))"
+    }
+    func __bx_WebGL2RenderingContext_isShader(h: any, shader: option<WebGLShader>): bool = {
+        frontend: "(h, shader) => (h == null ? undefined : h.isShader(shader.handle))"
+    }
+    func __bx_WebGL2RenderingContext_isTexture(h: any, texture: option<WebGLTexture>): bool = {
+        frontend: "(h, texture) => (h == null ? undefined : h.isTexture(texture.handle))"
+    }
+    func __bx_WebGL2RenderingContext_lineWidth(h: any, width: float) = {
+        frontend: "(h, width) => { if (h != null) h.lineWidth(width); }"
+    }
+    func __bx_WebGL2RenderingContext_linkProgram(h: any, program: WebGLProgram) = {
+        frontend: "(h, program) => { if (h != null) h.linkProgram(program.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_pixelStorei(h: any, pname: int, param: int) = {
+        frontend: "(h, pname, param) => { if (h != null) h.pixelStorei(pname, param); }"
+    }
+    func __bx_WebGL2RenderingContext_polygonOffset(h: any, factor: float, units: float) = {
+        frontend: "(h, factor, units) => { if (h != null) h.polygonOffset(factor, units); }"
+    }
+    func __bx_WebGL2RenderingContext_renderbufferStorage(h: any, target: int, internalformat: int, width: int, height: int) = {
+        frontend: "(h, target, internalformat, width, height) => { if (h != null) h.renderbufferStorage(target, internalformat, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_sampleCoverage(h: any, value: float, invert: bool) = {
+        frontend: "(h, value, invert) => { if (h != null) h.sampleCoverage(value, invert); }"
+    }
+    func __bx_WebGL2RenderingContext_scissor(h: any, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, x, y, width, height) => { if (h != null) h.scissor(x, y, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_shaderSource(h: any, shader: WebGLShader, source: string) = {
+        frontend: "(h, shader, source) => { if (h != null) h.shaderSource(shader.handle, source); }"
+    }
+    func __bx_WebGL2RenderingContext_stencilFunc(h: any, func_: int, ref: int, mask: int) = {
+        frontend: "(h, func_, ref, mask) => { if (h != null) h.stencilFunc(func_, ref, mask); }"
+    }
+    func __bx_WebGL2RenderingContext_stencilFuncSeparate(h: any, face: int, func_: int, ref: int, mask: int) = {
+        frontend: "(h, face, func_, ref, mask) => { if (h != null) h.stencilFuncSeparate(face, func_, ref, mask); }"
+    }
+    func __bx_WebGL2RenderingContext_stencilMask(h: any, mask: int) = {
+        frontend: "(h, mask) => { if (h != null) h.stencilMask(mask); }"
+    }
+    func __bx_WebGL2RenderingContext_stencilMaskSeparate(h: any, face: int, mask: int) = {
+        frontend: "(h, face, mask) => { if (h != null) h.stencilMaskSeparate(face, mask); }"
+    }
+    func __bx_WebGL2RenderingContext_stencilOp(h: any, fail: int, zfail: int, zpass: int) = {
+        frontend: "(h, fail, zfail, zpass) => { if (h != null) h.stencilOp(fail, zfail, zpass); }"
+    }
+    func __bx_WebGL2RenderingContext_stencilOpSeparate(h: any, face: int, fail: int, zfail: int, zpass: int) = {
+        frontend: "(h, face, fail, zfail, zpass) => { if (h != null) h.stencilOpSeparate(face, fail, zfail, zpass); }"
+    }
+    func __bx_WebGL2RenderingContext_texParameterf(h: any, target: int, pname: int, param: float) = {
+        frontend: "(h, target, pname, param) => { if (h != null) h.texParameterf(target, pname, param); }"
+    }
+    func __bx_WebGL2RenderingContext_texParameteri(h: any, target: int, pname: int, param: int) = {
+        frontend: "(h, target, pname, param) => { if (h != null) h.texParameteri(target, pname, param); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform1f(h: any, location: option<WebGLUniformLocation>, x: float) = {
+        frontend: "(h, location, x) => { if (h != null) h.uniform1f(location.handle, x); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform2f(h: any, location: option<WebGLUniformLocation>, x: float, y: float) = {
+        frontend: "(h, location, x, y) => { if (h != null) h.uniform2f(location.handle, x, y); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform3f(h: any, location: option<WebGLUniformLocation>, x: float, y: float, z: float) = {
+        frontend: "(h, location, x, y, z) => { if (h != null) h.uniform3f(location.handle, x, y, z); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform4f(h: any, location: option<WebGLUniformLocation>, x: float, y: float, z: float, w: float) = {
+        frontend: "(h, location, x, y, z, w) => { if (h != null) h.uniform4f(location.handle, x, y, z, w); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform1i(h: any, location: option<WebGLUniformLocation>, x: int) = {
+        frontend: "(h, location, x) => { if (h != null) h.uniform1i(location.handle, x); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform2i(h: any, location: option<WebGLUniformLocation>, x: int, y: int) = {
+        frontend: "(h, location, x, y) => { if (h != null) h.uniform2i(location.handle, x, y); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform3i(h: any, location: option<WebGLUniformLocation>, x: int, y: int, z: int) = {
+        frontend: "(h, location, x, y, z) => { if (h != null) h.uniform3i(location.handle, x, y, z); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform4i(h: any, location: option<WebGLUniformLocation>, x: int, y: int, z: int, w: int) = {
+        frontend: "(h, location, x, y, z, w) => { if (h != null) h.uniform4i(location.handle, x, y, z, w); }"
+    }
+    func __bx_WebGL2RenderingContext_useProgram(h: any, program: option<WebGLProgram>) = {
+        frontend: "(h, program) => { if (h != null) h.useProgram(program.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_validateProgram(h: any, program: WebGLProgram) = {
+        frontend: "(h, program) => { if (h != null) h.validateProgram(program.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib1f(h: any, index: int, x: float) = {
+        frontend: "(h, index, x) => { if (h != null) h.vertexAttrib1f(index, x); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib2f(h: any, index: int, x: float, y: float) = {
+        frontend: "(h, index, x, y) => { if (h != null) h.vertexAttrib2f(index, x, y); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib3f(h: any, index: int, x: float, y: float, z: float) = {
+        frontend: "(h, index, x, y, z) => { if (h != null) h.vertexAttrib3f(index, x, y, z); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib4f(h: any, index: int, x: float, y: float, z: float, w: float) = {
+        frontend: "(h, index, x, y, z, w) => { if (h != null) h.vertexAttrib4f(index, x, y, z, w); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib1fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib1fv(index, values); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib2fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib2fv(index, values); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib3fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib3fv(index, values); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttrib4fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib4fv(index, values); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribPointer(h: any, index: int, size: int, type_: int, normalized: bool, stride: int, offset: int) = {
+        frontend: "(h, index, size, type_, normalized, stride, offset) => { if (h != null) h.vertexAttribPointer(index, size, type_, normalized, stride, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_viewport(h: any, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, x, y, width, height) => { if (h != null) h.viewport(x, y, width, height); }"
+    }
+    async func __bx_WebGL2RenderingContext_makeXRCompatible(h: any) = {
+        frontend: "(h) => { if (h != null) h.makeXRCompatible(); }"
+    }
+    func __bx_WebGL2RenderingContext_copyBufferSubData(h: any, readTarget: int, writeTarget: int, readOffset: int, writeOffset: int, size: int) = {
+        frontend: "(h, readTarget, writeTarget, readOffset, writeOffset, size) => { if (h != null) h.copyBufferSubData(readTarget, writeTarget, readOffset, writeOffset, size); }"
+    }
+    func __bx_WebGL2RenderingContext_getBufferSubData(h: any, target: int, srcByteOffset: int, dstBuffer: any, dstOffset: int, length: int) = {
+        frontend: "(h, target, srcByteOffset, dstBuffer, dstOffset, length) => { if (h != null) h.getBufferSubData(target, srcByteOffset, dstBuffer, dstOffset, length); }"
+    }
+    func __bx_WebGL2RenderingContext_blitFramebuffer(h: any, srcX0: int, srcY0: int, srcX1: int, srcY1: int, dstX0: int, dstY0: int, dstX1: int, dstY1: int, mask: int, filter: int) = {
+        frontend: "(h, srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter) => { if (h != null) h.blitFramebuffer(srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter); }"
+    }
+    func __bx_WebGL2RenderingContext_framebufferTextureLayer(h: any, target: int, attachment: int, texture: option<WebGLTexture>, level: int, layer: int) = {
+        frontend: "(h, target, attachment, texture, level, layer) => { if (h != null) h.framebufferTextureLayer(target, attachment, texture.handle, level, layer); }"
+    }
+    func __bx_WebGL2RenderingContext_invalidateFramebuffer(h: any, target: int, attachments: []int) = {
+        frontend: "(h, target, attachments) => { if (h != null) h.invalidateFramebuffer(target, attachments); }"
+    }
+    func __bx_WebGL2RenderingContext_invalidateSubFramebuffer(h: any, target: int, attachments: []int, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, target, attachments, x, y, width, height) => { if (h != null) h.invalidateSubFramebuffer(target, attachments, x, y, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_readBuffer(h: any, src: int) = {
+        frontend: "(h, src) => { if (h != null) h.readBuffer(src); }"
+    }
+    func __bx_WebGL2RenderingContext_getInternalformatParameter(h: any, target: int, internalformat: int, pname: int): any = {
+        frontend: "(h, target, internalformat, pname) => (h == null ? undefined : h.getInternalformatParameter(target, internalformat, pname))"
+    }
+    func __bx_WebGL2RenderingContext_renderbufferStorageMultisample(h: any, target: int, samples: int, internalformat: int, width: int, height: int) = {
+        frontend: "(h, target, samples, internalformat, width, height) => { if (h != null) h.renderbufferStorageMultisample(target, samples, internalformat, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_texStorage2D(h: any, target: int, levels: int, internalformat: int, width: int, height: int) = {
+        frontend: "(h, target, levels, internalformat, width, height) => { if (h != null) h.texStorage2D(target, levels, internalformat, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_texStorage3D(h: any, target: int, levels: int, internalformat: int, width: int, height: int, depth: int) = {
+        frontend: "(h, target, levels, internalformat, width, height, depth) => { if (h != null) h.texStorage3D(target, levels, internalformat, width, height, depth); }"
+    }
+    func __bx_WebGL2RenderingContext_texImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, pboOffset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, depth, border, format, type_, pboOffset) => { if (h != null) h.texImage3D(target, level, internalformat, width, height, depth, border, format, type_, pboOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_texImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset) => { if (h != null) h.texImage3D(target, level, internalformat, width, height, depth, border, format, type_, srcData, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_texSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, pboOffset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pboOffset) => { if (h != null) h.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, pboOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_texSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, type_: int, srcData: any, srcOffset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset) => { if (h != null) h.texSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type_, srcData, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_copyTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, x, y, width, height) => { if (h != null) h.copyTexSubImage3D(target, level, xoffset, yoffset, zoffset, x, y, width, height); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, imageSize: int, offset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, depth, border, imageSize, offset) => { if (h != null) h.compressedTexImage3D(target, level, internalformat, width, height, depth, border, imageSize, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexImage3D(h: any, target: int, level: int, internalformat: int, width: int, height: int, depth: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexImage3D(target, level, internalformat, width, height, depth, border, srcData, srcOffset, srcLengthOverride); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, imageSize: int, offset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, offset) => { if (h != null) h.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexSubImage3D(h: any, target: int, level: int, xoffset: int, yoffset: int, zoffset: int, width: int, height: int, depth: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, srcData, srcOffset, srcLengthOverride); }"
+    }
+    func __bx_WebGL2RenderingContext_getFragDataLocation(h: any, program: WebGLProgram, name: string): int = {
+        frontend: "(h, program, name) => (h == null ? undefined : h.getFragDataLocation(program.handle, name))"
+    }
+    func __bx_WebGL2RenderingContext_uniform1ui(h: any, location: option<WebGLUniformLocation>, v0: int) = {
+        frontend: "(h, location, v0) => { if (h != null) h.uniform1ui(location.handle, v0); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform2ui(h: any, location: option<WebGLUniformLocation>, v0: int, v1: int) = {
+        frontend: "(h, location, v0, v1) => { if (h != null) h.uniform2ui(location.handle, v0, v1); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform3ui(h: any, location: option<WebGLUniformLocation>, v0: int, v1: int, v2: int) = {
+        frontend: "(h, location, v0, v1, v2) => { if (h != null) h.uniform3ui(location.handle, v0, v1, v2); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform4ui(h: any, location: option<WebGLUniformLocation>, v0: int, v1: int, v2: int, v3: int) = {
+        frontend: "(h, location, v0, v1, v2, v3) => { if (h != null) h.uniform4ui(location.handle, v0, v1, v2, v3); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform1uiv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform1uiv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform2uiv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform2uiv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform3uiv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform3uiv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform4uiv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform4uiv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix3x2fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix3x2fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix4x2fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix4x2fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix2x3fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix2x3fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix4x3fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix4x3fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix2x4fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix2x4fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix3x4fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix3x4fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribI4i(h: any, index: int, x: int, y: int, z: int, w: int) = {
+        frontend: "(h, index, x, y, z, w) => { if (h != null) h.vertexAttribI4i(index, x, y, z, w); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribI4iv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttribI4iv(index, values); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribI4ui(h: any, index: int, x: int, y: int, z: int, w: int) = {
+        frontend: "(h, index, x, y, z, w) => { if (h != null) h.vertexAttribI4ui(index, x, y, z, w); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribI4uiv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttribI4uiv(index, values); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribIPointer(h: any, index: int, size: int, type_: int, stride: int, offset: int) = {
+        frontend: "(h, index, size, type_, stride, offset) => { if (h != null) h.vertexAttribIPointer(index, size, type_, stride, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_vertexAttribDivisor(h: any, index: int, divisor: int) = {
+        frontend: "(h, index, divisor) => { if (h != null) h.vertexAttribDivisor(index, divisor); }"
+    }
+    func __bx_WebGL2RenderingContext_drawArraysInstanced(h: any, mode: int, first: int, count: int, instanceCount: int) = {
+        frontend: "(h, mode, first, count, instanceCount) => { if (h != null) h.drawArraysInstanced(mode, first, count, instanceCount); }"
+    }
+    func __bx_WebGL2RenderingContext_drawElementsInstanced(h: any, mode: int, count: int, type_: int, offset: int, instanceCount: int) = {
+        frontend: "(h, mode, count, type_, offset, instanceCount) => { if (h != null) h.drawElementsInstanced(mode, count, type_, offset, instanceCount); }"
+    }
+    func __bx_WebGL2RenderingContext_drawRangeElements(h: any, mode: int, start: int, end: int, count: int, type_: int, offset: int) = {
+        frontend: "(h, mode, start, end, count, type_, offset) => { if (h != null) h.drawRangeElements(mode, start, end, count, type_, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_drawBuffers(h: any, buffers: []int) = {
+        frontend: "(h, buffers) => { if (h != null) h.drawBuffers(buffers); }"
+    }
+    func __bx_WebGL2RenderingContext_clearBufferfv(h: any, buffer: int, drawbuffer: int, values: any, srcOffset: int) = {
+        frontend: "(h, buffer, drawbuffer, values, srcOffset) => { if (h != null) h.clearBufferfv(buffer, drawbuffer, values, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_clearBufferiv(h: any, buffer: int, drawbuffer: int, values: any, srcOffset: int) = {
+        frontend: "(h, buffer, drawbuffer, values, srcOffset) => { if (h != null) h.clearBufferiv(buffer, drawbuffer, values, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_clearBufferuiv(h: any, buffer: int, drawbuffer: int, values: any, srcOffset: int) = {
+        frontend: "(h, buffer, drawbuffer, values, srcOffset) => { if (h != null) h.clearBufferuiv(buffer, drawbuffer, values, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_clearBufferfi(h: any, buffer: int, drawbuffer: int, depth: float, stencil: int) = {
+        frontend: "(h, buffer, drawbuffer, depth, stencil) => { if (h != null) h.clearBufferfi(buffer, drawbuffer, depth, stencil); }"
+    }
+    func __bx_WebGL2RenderingContext_createQuery(h: any): WebGLQuery = {
+        frontend: "(h) => (h == null ? undefined : h.createQuery())"
+    }
+    func __bx_WebGL2RenderingContext_deleteQuery(h: any, query: option<WebGLQuery>) = {
+        frontend: "(h, query) => { if (h != null) h.deleteQuery(query.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_isQuery(h: any, query: option<WebGLQuery>): bool = {
+        frontend: "(h, query) => (h == null ? undefined : h.isQuery(query.handle))"
+    }
+    func __bx_WebGL2RenderingContext_beginQuery(h: any, target: int, query: WebGLQuery) = {
+        frontend: "(h, target, query) => { if (h != null) h.beginQuery(target, query.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_endQuery(h: any, target: int) = {
+        frontend: "(h, target) => { if (h != null) h.endQuery(target); }"
+    }
+    func __bx_WebGL2RenderingContext_getQuery(h: any, target: int, pname: int): option<WebGLQuery> = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getQuery(target, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getQueryParameter(h: any, query: WebGLQuery, pname: int): any = {
+        frontend: "(h, query, pname) => (h == null ? undefined : h.getQueryParameter(query.handle, pname))"
+    }
+    func __bx_WebGL2RenderingContext_createSampler(h: any): WebGLSampler = {
+        frontend: "(h) => (h == null ? undefined : h.createSampler())"
+    }
+    func __bx_WebGL2RenderingContext_deleteSampler(h: any, sampler: option<WebGLSampler>) = {
+        frontend: "(h, sampler) => { if (h != null) h.deleteSampler(sampler.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_isSampler(h: any, sampler: option<WebGLSampler>): bool = {
+        frontend: "(h, sampler) => (h == null ? undefined : h.isSampler(sampler.handle))"
+    }
+    func __bx_WebGL2RenderingContext_bindSampler(h: any, unit: int, sampler: option<WebGLSampler>) = {
+        frontend: "(h, unit, sampler) => { if (h != null) h.bindSampler(unit, sampler.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_samplerParameteri(h: any, sampler: WebGLSampler, pname: int, param: int) = {
+        frontend: "(h, sampler, pname, param) => { if (h != null) h.samplerParameteri(sampler.handle, pname, param); }"
+    }
+    func __bx_WebGL2RenderingContext_samplerParameterf(h: any, sampler: WebGLSampler, pname: int, param: float) = {
+        frontend: "(h, sampler, pname, param) => { if (h != null) h.samplerParameterf(sampler.handle, pname, param); }"
+    }
+    func __bx_WebGL2RenderingContext_getSamplerParameter(h: any, sampler: WebGLSampler, pname: int): any = {
+        frontend: "(h, sampler, pname) => (h == null ? undefined : h.getSamplerParameter(sampler.handle, pname))"
+    }
+    func __bx_WebGL2RenderingContext_fenceSync(h: any, condition: int, flags: int): option<WebGLSync> = {
+        frontend: "(h, condition, flags) => (h == null ? undefined : h.fenceSync(condition, flags))"
+    }
+    func __bx_WebGL2RenderingContext_isSync(h: any, sync: option<WebGLSync>): bool = {
+        frontend: "(h, sync) => (h == null ? undefined : h.isSync(sync.handle))"
+    }
+    func __bx_WebGL2RenderingContext_deleteSync(h: any, sync: option<WebGLSync>) = {
+        frontend: "(h, sync) => { if (h != null) h.deleteSync(sync.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_clientWaitSync(h: any, sync: WebGLSync, flags: int, timeout: int): int = {
+        frontend: "(h, sync, flags, timeout) => (h == null ? undefined : h.clientWaitSync(sync.handle, flags, timeout))"
+    }
+    func __bx_WebGL2RenderingContext_waitSync(h: any, sync: WebGLSync, flags: int, timeout: int) = {
+        frontend: "(h, sync, flags, timeout) => { if (h != null) h.waitSync(sync.handle, flags, timeout); }"
+    }
+    func __bx_WebGL2RenderingContext_getSyncParameter(h: any, sync: WebGLSync, pname: int): any = {
+        frontend: "(h, sync, pname) => (h == null ? undefined : h.getSyncParameter(sync.handle, pname))"
+    }
+    func __bx_WebGL2RenderingContext_createTransformFeedback(h: any): WebGLTransformFeedback = {
+        frontend: "(h) => (h == null ? undefined : h.createTransformFeedback())"
+    }
+    func __bx_WebGL2RenderingContext_deleteTransformFeedback(h: any, tf: option<WebGLTransformFeedback>) = {
+        frontend: "(h, tf) => { if (h != null) h.deleteTransformFeedback(tf.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_isTransformFeedback(h: any, tf: option<WebGLTransformFeedback>): bool = {
+        frontend: "(h, tf) => (h == null ? undefined : h.isTransformFeedback(tf.handle))"
+    }
+    func __bx_WebGL2RenderingContext_bindTransformFeedback(h: any, target: int, tf: option<WebGLTransformFeedback>) = {
+        frontend: "(h, target, tf) => { if (h != null) h.bindTransformFeedback(target, tf.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_beginTransformFeedback(h: any, primitiveMode: int) = {
+        frontend: "(h, primitiveMode) => { if (h != null) h.beginTransformFeedback(primitiveMode); }"
+    }
+    func __bx_WebGL2RenderingContext_endTransformFeedback(h: any) = {
+        frontend: "(h) => { if (h != null) h.endTransformFeedback(); }"
+    }
+    func __bx_WebGL2RenderingContext_transformFeedbackVaryings(h: any, program: WebGLProgram, varyings: []string, bufferMode: int) = {
+        frontend: "(h, program, varyings, bufferMode) => { if (h != null) h.transformFeedbackVaryings(program.handle, varyings, bufferMode); }"
+    }
+    func __bx_WebGL2RenderingContext_getTransformFeedbackVarying(h: any, program: WebGLProgram, index: int): option<WebGLActiveInfo> = {
+        frontend: "(h, program, index) => (h == null ? undefined : h.getTransformFeedbackVarying(program.handle, index))"
+    }
+    func __bx_WebGL2RenderingContext_pauseTransformFeedback(h: any) = {
+        frontend: "(h) => { if (h != null) h.pauseTransformFeedback(); }"
+    }
+    func __bx_WebGL2RenderingContext_resumeTransformFeedback(h: any) = {
+        frontend: "(h) => { if (h != null) h.resumeTransformFeedback(); }"
+    }
+    func __bx_WebGL2RenderingContext_bindBufferBase(h: any, target: int, index: int, buffer: option<WebGLBuffer>) = {
+        frontend: "(h, target, index, buffer) => { if (h != null) h.bindBufferBase(target, index, buffer.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_bindBufferRange(h: any, target: int, index: int, buffer: option<WebGLBuffer>, offset: int, size: int) = {
+        frontend: "(h, target, index, buffer, offset, size) => { if (h != null) h.bindBufferRange(target, index, buffer.handle, offset, size); }"
+    }
+    func __bx_WebGL2RenderingContext_getIndexedParameter(h: any, target: int, index: int): any = {
+        frontend: "(h, target, index) => (h == null ? undefined : h.getIndexedParameter(target, index))"
+    }
+    func __bx_WebGL2RenderingContext_getUniformIndices(h: any, program: WebGLProgram, uniformNames: []string): option<[]int> = {
+        frontend: "(h, program, uniformNames) => (h == null ? undefined : h.getUniformIndices(program.handle, uniformNames))"
+    }
+    func __bx_WebGL2RenderingContext_getActiveUniforms(h: any, program: WebGLProgram, uniformIndices: []int, pname: int): any = {
+        frontend: "(h, program, uniformIndices, pname) => (h == null ? undefined : h.getActiveUniforms(program.handle, uniformIndices, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getUniformBlockIndex(h: any, program: WebGLProgram, uniformBlockName: string): int = {
+        frontend: "(h, program, uniformBlockName) => (h == null ? undefined : h.getUniformBlockIndex(program.handle, uniformBlockName))"
+    }
+    func __bx_WebGL2RenderingContext_getActiveUniformBlockParameter(h: any, program: WebGLProgram, uniformBlockIndex: int, pname: int): any = {
+        frontend: "(h, program, uniformBlockIndex, pname) => (h == null ? undefined : h.getActiveUniformBlockParameter(program.handle, uniformBlockIndex, pname))"
+    }
+    func __bx_WebGL2RenderingContext_getActiveUniformBlockName(h: any, program: WebGLProgram, uniformBlockIndex: int): option<string> = {
+        frontend: "(h, program, uniformBlockIndex) => (h == null ? undefined : h.getActiveUniformBlockName(program.handle, uniformBlockIndex))"
+    }
+    func __bx_WebGL2RenderingContext_uniformBlockBinding(h: any, program: WebGLProgram, uniformBlockIndex: int, uniformBlockBinding: int) = {
+        frontend: "(h, program, uniformBlockIndex, uniformBlockBinding) => { if (h != null) h.uniformBlockBinding(program.handle, uniformBlockIndex, uniformBlockBinding); }"
+    }
+    func __bx_WebGL2RenderingContext_createVertexArray(h: any): WebGLVertexArrayObject = {
+        frontend: "(h) => (h == null ? undefined : h.createVertexArray())"
+    }
+    func __bx_WebGL2RenderingContext_deleteVertexArray(h: any, vertexArray: option<WebGLVertexArrayObject>) = {
+        frontend: "(h, vertexArray) => { if (h != null) h.deleteVertexArray(vertexArray.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_isVertexArray(h: any, vertexArray: option<WebGLVertexArrayObject>): bool = {
+        frontend: "(h, vertexArray) => (h == null ? undefined : h.isVertexArray(vertexArray.handle))"
+    }
+    func __bx_WebGL2RenderingContext_bindVertexArray(h: any, array: option<WebGLVertexArrayObject>) = {
+        frontend: "(h, array) => { if (h != null) h.bindVertexArray(array.handle); }"
+    }
+    func __bx_WebGL2RenderingContext_bufferData(h: any, target: int, size: int, usage: int) = {
+        frontend: "(h, target, size, usage) => { if (h != null) h.bufferData(target, size, usage); }"
+    }
+    func __bx_WebGL2RenderingContext_bufferSubData(h: any, target: int, dstByteOffset: int, srcData: any) = {
+        frontend: "(h, target, dstByteOffset, srcData) => { if (h != null) h.bufferSubData(target, dstByteOffset, srcData); }"
+    }
+    func __bx_WebGL2RenderingContext_bufferData(h: any, target: int, srcData: any, usage: int, srcOffset: int, length: int) = {
+        frontend: "(h, target, srcData, usage, srcOffset, length) => { if (h != null) h.bufferData(target, srcData, usage, srcOffset, length); }"
+    }
+    func __bx_WebGL2RenderingContext_bufferSubData(h: any, target: int, dstByteOffset: int, srcData: any, srcOffset: int, length: int) = {
+        frontend: "(h, target, dstByteOffset, srcData, srcOffset, length) => { if (h != null) h.bufferSubData(target, dstByteOffset, srcData, srcOffset, length); }"
+    }
+    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) = {
+        frontend: "(h, target, level, internalformat, width, height, border, format, type_, pixels) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, pixels); }"
+    }
+    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, format: int, type_: int, source: any) = {
+        frontend: "(h, target, level, internalformat, format, type_, source) => { if (h != null) h.texImage2D(target, level, internalformat, format, type_, source); }"
+    }
+    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, pixels) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels); }"
+    }
+    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, format: int, type_: int, source: any) = {
+        frontend: "(h, target, level, xoffset, yoffset, format, type_, source) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, format, type_, source); }"
+    }
+    func __bx_WebGL2RenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, srcData: any, srcOffset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, border, format, type_, srcData, srcOffset) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, srcData, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, srcData: any, srcOffset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, srcData, srcOffset); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, imageSize: int, offset: int) = {
+        frontend: "(h, target, level, internalformat, width, height, border, imageSize, offset) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, imageSize, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, srcData, srcOffset, srcLengthOverride); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, imageSize: int, offset: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, imageSize, offset) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, offset); }"
+    }
+    func __bx_WebGL2RenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, srcData: any, srcOffset: int, srcLengthOverride: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, srcData, srcOffset, srcLengthOverride); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform1fv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform1fv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform2fv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform2fv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform3fv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform3fv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform4fv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform4fv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform1iv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform1iv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform2iv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform2iv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform3iv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform3iv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniform4iv(h: any, location: option<WebGLUniformLocation>, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, data, srcOffset, srcLength) => { if (h != null) h.uniform4iv(location.handle, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix2fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix2fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix3fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix3fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_uniformMatrix4fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, data: any, srcOffset: int, srcLength: int) = {
+        frontend: "(h, location, transpose, data, srcOffset, srcLength) => { if (h != null) h.uniformMatrix4fv(location.handle, transpose, data, srcOffset, srcLength); }"
+    }
+    func __bx_WebGL2RenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any) = {
+        frontend: "(h, x, y, width, height, format, type_, dstData) => { if (h != null) h.readPixels(x, y, width, height, format, type_, dstData); }"
+    }
+    func __bx_WebGL2RenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, dstData: any, dstOffset: int) = {
+        frontend: "(h, x, y, width, height, format, type_, dstData, dstOffset) => { if (h != null) h.readPixels(x, y, width, height, format, type_, dstData, dstOffset); }"
+    }
+}
+
+/// The **`WebGLActiveInfo`** interface is part of the WebGL API and represents the information returned by calling the WebGLRenderingContext.getActiveAttrib() and WebGLRenderingContext.getActiveUniform() methods.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLActiveInfo)
+type WebGLActiveInfo {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The read-only **`WebGLActiveInfo.size`** property is a Number representing the size of the requested data returned by calling the getActiveAttrib() or getActiveUniform() methods.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLActiveInfo/size)
+    func size(): int {
+        return __bx_WebGLActiveInfo_get_size(this.handle)
+    }
+
+    /// The read-only **`WebGLActiveInfo.type`** property represents the type of the requested data returned by calling the getActiveAttrib() or getActiveUniform() methods.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLActiveInfo/type)
+    func type_(): int {
+        return __bx_WebGLActiveInfo_get_type_(this.handle)
+    }
+
+    /// The read-only **`WebGLActiveInfo.name`** property represents the name of the requested data returned by calling the getActiveAttrib() or getActiveUniform() methods.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLActiveInfo/name)
+    func name(): string {
+        return __bx_WebGLActiveInfo_get_name(this.handle)
+    }
+}
+
+extern {
+    func __bx_WebGLActiveInfo_get_size(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.size)"
+    }
+    func __bx_WebGLActiveInfo_get_type_(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_WebGLActiveInfo_get_name(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.name)"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLBuffer`** interface is part of the WebGL API and represents an opaque buffer object storing data such as vertices or colors.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLBuffer)
+type WebGLBuffer {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLBuffer_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLBuffer_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLBuffer_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLBuffer_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits Event
+/// The **`WebGLContextEvent`** interface is part of the WebGL API and is an interface for an event that is generated in response to a status change to the WebGL rendering context.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLContextEvent)
+type WebGLContextEvent {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute type: DOMString
+    func type_(): string {
+        return __bx_WebGLContextEvent_get_type_(this.handle)
+    }
+
+    /// IDL attribute target: EventTarget
+    func target(): option<EventTarget> {
+        return new EventTarget(__bx_WebGLContextEvent_get_target(this.handle))
+    }
+
+    /// IDL attribute srcElement: EventTarget
+    func srcElement(): option<EventTarget> {
+        return new EventTarget(__bx_WebGLContextEvent_get_srcElement(this.handle))
+    }
+
+    /// IDL attribute currentTarget: EventTarget
+    func currentTarget(): option<EventTarget> {
+        return new EventTarget(__bx_WebGLContextEvent_get_currentTarget(this.handle))
+    }
+
+    /// IDL operation composedPath
+    func composedPath(): []EventTarget {
+        return __bx_WebGLContextEvent_composedPath(this.handle)
+    }
+
+    /// IDL attribute eventPhase: unsigned short
+    func eventPhase(): int {
+        return __bx_WebGLContextEvent_get_eventPhase(this.handle)
+    }
+
+    /// IDL operation stopPropagation
+    func stopPropagation() {
+        __bx_WebGLContextEvent_stopPropagation(this.handle)
+    }
+
+    /// IDL attribute cancelBubble: boolean
+    func cancelBubble(): bool {
+        return __bx_WebGLContextEvent_get_cancelBubble(this.handle)
+    }
+
+    func setCancelBubble(v: bool) {
+        __bx_WebGLContextEvent_set_cancelBubble(this.handle, v)
+    }
+
+    /// IDL operation stopImmediatePropagation
+    func stopImmediatePropagation() {
+        __bx_WebGLContextEvent_stopImmediatePropagation(this.handle)
+    }
+
+    /// IDL attribute bubbles: boolean
+    func bubbles(): bool {
+        return __bx_WebGLContextEvent_get_bubbles(this.handle)
+    }
+
+    /// IDL attribute cancelable: boolean
+    func cancelable(): bool {
+        return __bx_WebGLContextEvent_get_cancelable(this.handle)
+    }
+
+    /// IDL attribute returnValue: boolean
+    func returnValue(): bool {
+        return __bx_WebGLContextEvent_get_returnValue(this.handle)
+    }
+
+    func setReturnValue(v: bool) {
+        __bx_WebGLContextEvent_set_returnValue(this.handle, v)
+    }
+
+    /// IDL operation preventDefault
+    func preventDefault() {
+        __bx_WebGLContextEvent_preventDefault(this.handle)
+    }
+
+    /// IDL attribute defaultPrevented: boolean
+    func defaultPrevented(): bool {
+        return __bx_WebGLContextEvent_get_defaultPrevented(this.handle)
+    }
+
+    /// IDL attribute composed: boolean
+    func composed(): bool {
+        return __bx_WebGLContextEvent_get_composed(this.handle)
+    }
+
+    /// IDL attribute isTrusted: boolean
+    func isTrusted(): bool {
+        return __bx_WebGLContextEvent_get_isTrusted(this.handle)
+    }
+
+    /// IDL attribute timeStamp: DOMHighResTimeStamp
+    func timeStamp(): float {
+        return __bx_WebGLContextEvent_get_timeStamp(this.handle)
+    }
+
+    /// IDL operation initEvent
+    func initEvent(type_: string, bubbles: bool, cancelable: bool) {
+        __bx_WebGLContextEvent_initEvent(this.handle, type_, bubbles, cancelable)
+    }
+
+    /// The read-only **`WebGLContextEvent.statusMessage`** property contains additional event status information, or is an empty string if no additional information is available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLContextEvent/statusMessage)
+    func statusMessage(): string {
+        return __bx_WebGLContextEvent_get_statusMessage(this.handle)
+    }
+}
+
+/// Constructor for WebGLContextEvent.
+/// 
+/// The **`WebGLContextEvent`** interface is part of the WebGL API and is an interface for an event that is generated in response to a status change to the WebGL rendering context.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLContextEvent)
+func newWebGLContextEvent(type_: string, eventInit: any): WebGLContextEvent {
+    return new WebGLContextEvent(__bx_WebGLContextEvent_construct(type_, eventInit))
+}
+
+extern {
+    func __bx_WebGLContextEvent_get_type_(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.type)"
+    }
+    func __bx_WebGLContextEvent_get_target(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.target)"
+    }
+    func __bx_WebGLContextEvent_get_srcElement(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.srcElement)"
+    }
+    func __bx_WebGLContextEvent_get_currentTarget(h: any): option<EventTarget> = {
+        frontend: "(h) => (h == null ? undefined : h.currentTarget)"
+    }
+    func __bx_WebGLContextEvent_composedPath(h: any): []EventTarget = {
+        frontend: "(h) => (h == null ? undefined : h.composedPath())"
+    }
+    func __bx_WebGLContextEvent_get_eventPhase(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.eventPhase)"
+    }
+    func __bx_WebGLContextEvent_stopPropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopPropagation(); }"
+    }
+    func __bx_WebGLContextEvent_get_cancelBubble(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelBubble)"
+    }
+    func __bx_WebGLContextEvent_set_cancelBubble(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.cancelBubble = v; }"
+    }
+    func __bx_WebGLContextEvent_stopImmediatePropagation(h: any) = {
+        frontend: "(h) => { if (h != null) h.stopImmediatePropagation(); }"
+    }
+    func __bx_WebGLContextEvent_get_bubbles(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.bubbles)"
+    }
+    func __bx_WebGLContextEvent_get_cancelable(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.cancelable)"
+    }
+    func __bx_WebGLContextEvent_get_returnValue(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.returnValue)"
+    }
+    func __bx_WebGLContextEvent_set_returnValue(h: any, v: bool) = {
+        frontend: "(h, v) => { if (h != null) h.returnValue = v; }"
+    }
+    func __bx_WebGLContextEvent_preventDefault(h: any) = {
+        frontend: "(h) => { if (h != null) h.preventDefault(); }"
+    }
+    func __bx_WebGLContextEvent_get_defaultPrevented(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.defaultPrevented)"
+    }
+    func __bx_WebGLContextEvent_get_composed(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.composed)"
+    }
+    func __bx_WebGLContextEvent_get_isTrusted(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isTrusted)"
+    }
+    func __bx_WebGLContextEvent_get_timeStamp(h: any): float = {
+        frontend: "(h) => (h == null ? undefined : h.timeStamp)"
+    }
+    func __bx_WebGLContextEvent_initEvent(h: any, type_: string, bubbles: bool, cancelable: bool) = {
+        frontend: "(h, type_, bubbles, cancelable) => { if (h != null) h.initEvent(type_, bubbles, cancelable); }"
+    }
+    func __bx_WebGLContextEvent_get_statusMessage(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.statusMessage)"
+    }
+    func __bx_WebGLContextEvent_construct(type_: string, eventInit: any): any = {
+        frontend: "(type_, eventInit) => new WebGLContextEvent(type_, eventInit)"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLFramebuffer`** interface is part of the WebGL API and represents a collection of buffers that serve as a rendering destination.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLFramebuffer)
+type WebGLFramebuffer {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLFramebuffer_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLFramebuffer_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLFramebuffer_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLFramebuffer_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// WebGLObject - generated WebIDL binding. From webgl1 spec.
+type WebGLObject {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLObject_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLObject_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLObject_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLObject_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLProgram`** is part of the WebGL API and is a combination of two compiled WebGLShaders consisting of a vertex shader and a fragment shader (both written in GLSL).
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLProgram)
+type WebGLProgram {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLProgram_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLProgram_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLProgram_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLProgram_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLQuery`** interface is part of the WebGL 2 API and provides ways to asynchronously query for information. By default, occlusion queries and primitive queries are available.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLQuery)
+type WebGLQuery {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLQuery_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLQuery_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLQuery_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLQuery_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLRenderbuffer`** interface is part of the WebGL API and represents a buffer that can contain an image, or that can be a source or target of a rendering operation.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderbuffer)
+type WebGLRenderbuffer {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLRenderbuffer_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLRenderbuffer_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLRenderbuffer_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLRenderbuffer_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// The **`WebGLRenderingContext`** interface provides an interface to the OpenGL ES 2.0 graphics rendering context for the drawing surface of an HTML <canvas> element.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext)
+type WebGLRenderingContext {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute canvas: [object Object],[object Object]
+    func canvas(): any {
+        return __bx_WebGLRenderingContext_get_canvas(this.handle)
+    }
+
+    /// IDL attribute drawingBufferWidth: GLsizei
+    func drawingBufferWidth(): int {
+        return __bx_WebGLRenderingContext_get_drawingBufferWidth(this.handle)
+    }
+
+    /// IDL attribute drawingBufferHeight: GLsizei
+    func drawingBufferHeight(): int {
+        return __bx_WebGLRenderingContext_get_drawingBufferHeight(this.handle)
+    }
+
+    /// IDL attribute drawingBufferFormat: GLenum
+    func drawingBufferFormat(): int {
+        return __bx_WebGLRenderingContext_get_drawingBufferFormat(this.handle)
+    }
+
+    /// IDL attribute drawingBufferColorSpace: PredefinedColorSpace
+    func drawingBufferColorSpace(): PredefinedColorSpace {
+        return __bx_WebGLRenderingContext_get_drawingBufferColorSpace(this.handle)
+    }
+
+    func setDrawingBufferColorSpace(v: PredefinedColorSpace) {
+        __bx_WebGLRenderingContext_set_drawingBufferColorSpace(this.handle, v)
+    }
+
+    /// IDL attribute unpackColorSpace: PredefinedColorSpace
+    func unpackColorSpace(): PredefinedColorSpace {
+        return __bx_WebGLRenderingContext_get_unpackColorSpace(this.handle)
+    }
+
+    func setUnpackColorSpace(v: PredefinedColorSpace) {
+        __bx_WebGLRenderingContext_set_unpackColorSpace(this.handle, v)
+    }
+
+    /// IDL operation getContextAttributes
+    func getContextAttributes(): option<WebGLContextAttributes> {
+        return __bx_WebGLRenderingContext_getContextAttributes(this.handle)
+    }
+
+    /// IDL operation isContextLost
+    func isContextLost(): bool {
+        return __bx_WebGLRenderingContext_isContextLost(this.handle)
+    }
+
+    /// IDL operation getSupportedExtensions
+    func getSupportedExtensions(): option<[]string> {
+        return __bx_WebGLRenderingContext_getSupportedExtensions(this.handle)
+    }
+
+    /// IDL operation getExtension
+    func getExtension(name: string): option<any> {
+        return __bx_WebGLRenderingContext_getExtension(this.handle, name)
+    }
+
+    /// IDL operation drawingBufferStorage
+    func drawingBufferStorage(sizedFormat: int, width: int, height: int) {
+        __bx_WebGLRenderingContext_drawingBufferStorage(this.handle, sizedFormat, width, height)
+    }
+
+    /// IDL operation activeTexture
+    func activeTexture(texture: int) {
+        __bx_WebGLRenderingContext_activeTexture(this.handle, texture)
+    }
+
+    /// IDL operation attachShader
+    func attachShader(program: WebGLProgram, shader: WebGLShader) {
+        __bx_WebGLRenderingContext_attachShader(this.handle, program, shader)
+    }
+
+    /// IDL operation bindAttribLocation
+    func bindAttribLocation(program: WebGLProgram, index: int, name: string) {
+        __bx_WebGLRenderingContext_bindAttribLocation(this.handle, program, index, name)
+    }
+
+    /// IDL operation bindBuffer
+    func bindBuffer(target: int, buffer: option<WebGLBuffer>) {
+        __bx_WebGLRenderingContext_bindBuffer(this.handle, target, buffer)
+    }
+
+    /// IDL operation bindFramebuffer
+    func bindFramebuffer(target: int, framebuffer: option<WebGLFramebuffer>) {
+        __bx_WebGLRenderingContext_bindFramebuffer(this.handle, target, framebuffer)
+    }
+
+    /// IDL operation bindRenderbuffer
+    func bindRenderbuffer(target: int, renderbuffer: option<WebGLRenderbuffer>) {
+        __bx_WebGLRenderingContext_bindRenderbuffer(this.handle, target, renderbuffer)
+    }
+
+    /// IDL operation bindTexture
+    func bindTexture(target: int, texture: option<WebGLTexture>) {
+        __bx_WebGLRenderingContext_bindTexture(this.handle, target, texture)
+    }
+
+    /// IDL operation blendColor
+    func blendColor(red: float, green: float, blue: float, alpha: float) {
+        __bx_WebGLRenderingContext_blendColor(this.handle, red, green, blue, alpha)
+    }
+
+    /// IDL operation blendEquation
+    func blendEquation(mode: int) {
+        __bx_WebGLRenderingContext_blendEquation(this.handle, mode)
+    }
+
+    /// IDL operation blendEquationSeparate
+    func blendEquationSeparate(modeRGB: int, modeAlpha: int) {
+        __bx_WebGLRenderingContext_blendEquationSeparate(this.handle, modeRGB, modeAlpha)
+    }
+
+    /// IDL operation blendFunc
+    func blendFunc(sfactor: int, dfactor: int) {
+        __bx_WebGLRenderingContext_blendFunc(this.handle, sfactor, dfactor)
+    }
+
+    /// IDL operation blendFuncSeparate
+    func blendFuncSeparate(srcRGB: int, dstRGB: int, srcAlpha: int, dstAlpha: int) {
+        __bx_WebGLRenderingContext_blendFuncSeparate(this.handle, srcRGB, dstRGB, srcAlpha, dstAlpha)
+    }
+
+    /// IDL operation checkFramebufferStatus
+    func checkFramebufferStatus(target: int): int {
+        return __bx_WebGLRenderingContext_checkFramebufferStatus(this.handle, target)
+    }
+
+    /// IDL operation clear
+    func clear(mask: int) {
+        __bx_WebGLRenderingContext_clear(this.handle, mask)
+    }
+
+    /// IDL operation clearColor
+    func clearColor(red: float, green: float, blue: float, alpha: float) {
+        __bx_WebGLRenderingContext_clearColor(this.handle, red, green, blue, alpha)
+    }
+
+    /// IDL operation clearDepth
+    func clearDepth(depth: float) {
+        __bx_WebGLRenderingContext_clearDepth(this.handle, depth)
+    }
+
+    /// IDL operation clearStencil
+    func clearStencil(s: int) {
+        __bx_WebGLRenderingContext_clearStencil(this.handle, s)
+    }
+
+    /// IDL operation colorMask
+    func colorMask(red: bool, green: bool, blue: bool, alpha: bool) {
+        __bx_WebGLRenderingContext_colorMask(this.handle, red, green, blue, alpha)
+    }
+
+    /// IDL operation compileShader
+    func compileShader(shader: WebGLShader) {
+        __bx_WebGLRenderingContext_compileShader(this.handle, shader)
+    }
+
+    /// IDL operation copyTexImage2D
+    func copyTexImage2D(target: int, level: int, internalformat: int, x: int, y: int, width: int, height: int, border: int) {
+        __bx_WebGLRenderingContext_copyTexImage2D(this.handle, target, level, internalformat, x, y, width, height, border)
+    }
+
+    /// IDL operation copyTexSubImage2D
+    func copyTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, x: int, y: int, width: int, height: int) {
+        __bx_WebGLRenderingContext_copyTexSubImage2D(this.handle, target, level, xoffset, yoffset, x, y, width, height)
+    }
+
+    /// IDL operation createBuffer
+    func createBuffer(): WebGLBuffer {
+        return new WebGLBuffer(__bx_WebGLRenderingContext_createBuffer(this.handle))
+    }
+
+    /// IDL operation createFramebuffer
+    func createFramebuffer(): WebGLFramebuffer {
+        return new WebGLFramebuffer(__bx_WebGLRenderingContext_createFramebuffer(this.handle))
+    }
+
+    /// IDL operation createProgram
+    func createProgram(): WebGLProgram {
+        return new WebGLProgram(__bx_WebGLRenderingContext_createProgram(this.handle))
+    }
+
+    /// IDL operation createRenderbuffer
+    func createRenderbuffer(): WebGLRenderbuffer {
+        return new WebGLRenderbuffer(__bx_WebGLRenderingContext_createRenderbuffer(this.handle))
+    }
+
+    /// IDL operation createShader
+    func createShader(type_: int): option<WebGLShader> {
+        return new WebGLShader(__bx_WebGLRenderingContext_createShader(this.handle, type_))
+    }
+
+    /// IDL operation createTexture
+    func createTexture(): WebGLTexture {
+        return new WebGLTexture(__bx_WebGLRenderingContext_createTexture(this.handle))
+    }
+
+    /// IDL operation cullFace
+    func cullFace(mode: int) {
+        __bx_WebGLRenderingContext_cullFace(this.handle, mode)
+    }
+
+    /// IDL operation deleteBuffer
+    func deleteBuffer(buffer: option<WebGLBuffer>) {
+        __bx_WebGLRenderingContext_deleteBuffer(this.handle, buffer)
+    }
+
+    /// IDL operation deleteFramebuffer
+    func deleteFramebuffer(framebuffer: option<WebGLFramebuffer>) {
+        __bx_WebGLRenderingContext_deleteFramebuffer(this.handle, framebuffer)
+    }
+
+    /// IDL operation deleteProgram
+    func deleteProgram(program: option<WebGLProgram>) {
+        __bx_WebGLRenderingContext_deleteProgram(this.handle, program)
+    }
+
+    /// IDL operation deleteRenderbuffer
+    func deleteRenderbuffer(renderbuffer: option<WebGLRenderbuffer>) {
+        __bx_WebGLRenderingContext_deleteRenderbuffer(this.handle, renderbuffer)
+    }
+
+    /// IDL operation deleteShader
+    func deleteShader(shader: option<WebGLShader>) {
+        __bx_WebGLRenderingContext_deleteShader(this.handle, shader)
+    }
+
+    /// IDL operation deleteTexture
+    func deleteTexture(texture: option<WebGLTexture>) {
+        __bx_WebGLRenderingContext_deleteTexture(this.handle, texture)
+    }
+
+    /// IDL operation depthFunc
+    func depthFunc(func_: int) {
+        __bx_WebGLRenderingContext_depthFunc(this.handle, func_)
+    }
+
+    /// IDL operation depthMask
+    func depthMask(flag: bool) {
+        __bx_WebGLRenderingContext_depthMask(this.handle, flag)
+    }
+
+    /// IDL operation depthRange
+    func depthRange(zNear: float, zFar: float) {
+        __bx_WebGLRenderingContext_depthRange(this.handle, zNear, zFar)
+    }
+
+    /// IDL operation detachShader
+    func detachShader(program: WebGLProgram, shader: WebGLShader) {
+        __bx_WebGLRenderingContext_detachShader(this.handle, program, shader)
+    }
+
+    /// IDL operation disable
+    func disable(cap: int) {
+        __bx_WebGLRenderingContext_disable(this.handle, cap)
+    }
+
+    /// IDL operation disableVertexAttribArray
+    func disableVertexAttribArray(index: int) {
+        __bx_WebGLRenderingContext_disableVertexAttribArray(this.handle, index)
+    }
+
+    /// IDL operation drawArrays
+    func drawArrays(mode: int, first: int, count: int) {
+        __bx_WebGLRenderingContext_drawArrays(this.handle, mode, first, count)
+    }
+
+    /// IDL operation drawElements
+    func drawElements(mode: int, count: int, type_: int, offset: int) {
+        __bx_WebGLRenderingContext_drawElements(this.handle, mode, count, type_, offset)
+    }
+
+    /// IDL operation enable
+    func enable(cap: int) {
+        __bx_WebGLRenderingContext_enable(this.handle, cap)
+    }
+
+    /// IDL operation enableVertexAttribArray
+    func enableVertexAttribArray(index: int) {
+        __bx_WebGLRenderingContext_enableVertexAttribArray(this.handle, index)
+    }
+
+    /// IDL operation finish
+    func finish() {
+        __bx_WebGLRenderingContext_finish(this.handle)
+    }
+
+    /// IDL operation flush
+    func flush() {
+        __bx_WebGLRenderingContext_flush(this.handle)
+    }
+
+    /// IDL operation framebufferRenderbuffer
+    func framebufferRenderbuffer(target: int, attachment: int, renderbuffertarget: int, renderbuffer: option<WebGLRenderbuffer>) {
+        __bx_WebGLRenderingContext_framebufferRenderbuffer(this.handle, target, attachment, renderbuffertarget, renderbuffer)
+    }
+
+    /// IDL operation framebufferTexture2D
+    func framebufferTexture2D(target: int, attachment: int, textarget: int, texture: option<WebGLTexture>, level: int) {
+        __bx_WebGLRenderingContext_framebufferTexture2D(this.handle, target, attachment, textarget, texture, level)
+    }
+
+    /// IDL operation frontFace
+    func frontFace(mode: int) {
+        __bx_WebGLRenderingContext_frontFace(this.handle, mode)
+    }
+
+    /// IDL operation generateMipmap
+    func generateMipmap(target: int) {
+        __bx_WebGLRenderingContext_generateMipmap(this.handle, target)
+    }
+
+    /// IDL operation getActiveAttrib
+    func getActiveAttrib(program: WebGLProgram, index: int): option<WebGLActiveInfo> {
+        return new WebGLActiveInfo(__bx_WebGLRenderingContext_getActiveAttrib(this.handle, program, index))
+    }
+
+    /// IDL operation getActiveUniform
+    func getActiveUniform(program: WebGLProgram, index: int): option<WebGLActiveInfo> {
+        return new WebGLActiveInfo(__bx_WebGLRenderingContext_getActiveUniform(this.handle, program, index))
+    }
+
+    /// IDL operation getAttachedShaders
+    func getAttachedShaders(program: WebGLProgram): option<[]WebGLShader> {
+        return __bx_WebGLRenderingContext_getAttachedShaders(this.handle, program)
+    }
+
+    /// IDL operation getAttribLocation
+    func getAttribLocation(program: WebGLProgram, name: string): int {
+        return __bx_WebGLRenderingContext_getAttribLocation(this.handle, program, name)
+    }
+
+    /// IDL operation getBufferParameter
+    func getBufferParameter(target: int, pname: int): any {
+        return __bx_WebGLRenderingContext_getBufferParameter(this.handle, target, pname)
+    }
+
+    /// IDL operation getParameter
+    func getParameter(pname: int): any {
+        return __bx_WebGLRenderingContext_getParameter(this.handle, pname)
+    }
+
+    /// IDL operation getError
+    func getError(): int {
+        return __bx_WebGLRenderingContext_getError(this.handle)
+    }
+
+    /// IDL operation getFramebufferAttachmentParameter
+    func getFramebufferAttachmentParameter(target: int, attachment: int, pname: int): any {
+        return __bx_WebGLRenderingContext_getFramebufferAttachmentParameter(this.handle, target, attachment, pname)
+    }
+
+    /// IDL operation getProgramParameter
+    func getProgramParameter(program: WebGLProgram, pname: int): any {
+        return __bx_WebGLRenderingContext_getProgramParameter(this.handle, program, pname)
+    }
+
+    /// IDL operation getProgramInfoLog
+    func getProgramInfoLog(program: WebGLProgram): option<string> {
+        return __bx_WebGLRenderingContext_getProgramInfoLog(this.handle, program)
+    }
+
+    /// IDL operation getRenderbufferParameter
+    func getRenderbufferParameter(target: int, pname: int): any {
+        return __bx_WebGLRenderingContext_getRenderbufferParameter(this.handle, target, pname)
+    }
+
+    /// IDL operation getShaderParameter
+    func getShaderParameter(shader: WebGLShader, pname: int): any {
+        return __bx_WebGLRenderingContext_getShaderParameter(this.handle, shader, pname)
+    }
+
+    /// IDL operation getShaderPrecisionFormat
+    func getShaderPrecisionFormat(shadertype: int, precisiontype: int): option<WebGLShaderPrecisionFormat> {
+        return new WebGLShaderPrecisionFormat(__bx_WebGLRenderingContext_getShaderPrecisionFormat(this.handle, shadertype, precisiontype))
+    }
+
+    /// IDL operation getShaderInfoLog
+    func getShaderInfoLog(shader: WebGLShader): option<string> {
+        return __bx_WebGLRenderingContext_getShaderInfoLog(this.handle, shader)
+    }
+
+    /// IDL operation getShaderSource
+    func getShaderSource(shader: WebGLShader): option<string> {
+        return __bx_WebGLRenderingContext_getShaderSource(this.handle, shader)
+    }
+
+    /// IDL operation getTexParameter
+    func getTexParameter(target: int, pname: int): any {
+        return __bx_WebGLRenderingContext_getTexParameter(this.handle, target, pname)
+    }
+
+    /// IDL operation getUniform
+    func getUniform(program: WebGLProgram, location: WebGLUniformLocation): any {
+        return __bx_WebGLRenderingContext_getUniform(this.handle, program, location)
+    }
+
+    /// IDL operation getUniformLocation
+    func getUniformLocation(program: WebGLProgram, name: string): option<WebGLUniformLocation> {
+        return new WebGLUniformLocation(__bx_WebGLRenderingContext_getUniformLocation(this.handle, program, name))
+    }
+
+    /// IDL operation getVertexAttrib
+    func getVertexAttrib(index: int, pname: int): any {
+        return __bx_WebGLRenderingContext_getVertexAttrib(this.handle, index, pname)
+    }
+
+    /// IDL operation getVertexAttribOffset
+    func getVertexAttribOffset(index: int, pname: int): int {
+        return __bx_WebGLRenderingContext_getVertexAttribOffset(this.handle, index, pname)
+    }
+
+    /// IDL operation hint
+    func hint(target: int, mode: int) {
+        __bx_WebGLRenderingContext_hint(this.handle, target, mode)
+    }
+
+    /// IDL operation isBuffer
+    func isBuffer(buffer: option<WebGLBuffer>): bool {
+        return __bx_WebGLRenderingContext_isBuffer(this.handle, buffer)
+    }
+
+    /// IDL operation isEnabled
+    func isEnabled(cap: int): bool {
+        return __bx_WebGLRenderingContext_isEnabled(this.handle, cap)
+    }
+
+    /// IDL operation isFramebuffer
+    func isFramebuffer(framebuffer: option<WebGLFramebuffer>): bool {
+        return __bx_WebGLRenderingContext_isFramebuffer(this.handle, framebuffer)
+    }
+
+    /// IDL operation isProgram
+    func isProgram(program: option<WebGLProgram>): bool {
+        return __bx_WebGLRenderingContext_isProgram(this.handle, program)
+    }
+
+    /// IDL operation isRenderbuffer
+    func isRenderbuffer(renderbuffer: option<WebGLRenderbuffer>): bool {
+        return __bx_WebGLRenderingContext_isRenderbuffer(this.handle, renderbuffer)
+    }
+
+    /// IDL operation isShader
+    func isShader(shader: option<WebGLShader>): bool {
+        return __bx_WebGLRenderingContext_isShader(this.handle, shader)
+    }
+
+    /// IDL operation isTexture
+    func isTexture(texture: option<WebGLTexture>): bool {
+        return __bx_WebGLRenderingContext_isTexture(this.handle, texture)
+    }
+
+    /// IDL operation lineWidth
+    func lineWidth(width: float) {
+        __bx_WebGLRenderingContext_lineWidth(this.handle, width)
+    }
+
+    /// IDL operation linkProgram
+    func linkProgram(program: WebGLProgram) {
+        __bx_WebGLRenderingContext_linkProgram(this.handle, program)
+    }
+
+    /// IDL operation pixelStorei
+    func pixelStorei(pname: int, param: int) {
+        __bx_WebGLRenderingContext_pixelStorei(this.handle, pname, param)
+    }
+
+    /// IDL operation polygonOffset
+    func polygonOffset(factor: float, units: float) {
+        __bx_WebGLRenderingContext_polygonOffset(this.handle, factor, units)
+    }
+
+    /// IDL operation renderbufferStorage
+    func renderbufferStorage(target: int, internalformat: int, width: int, height: int) {
+        __bx_WebGLRenderingContext_renderbufferStorage(this.handle, target, internalformat, width, height)
+    }
+
+    /// IDL operation sampleCoverage
+    func sampleCoverage(value: float, invert: bool) {
+        __bx_WebGLRenderingContext_sampleCoverage(this.handle, value, invert)
+    }
+
+    /// IDL operation scissor
+    func scissor(x: int, y: int, width: int, height: int) {
+        __bx_WebGLRenderingContext_scissor(this.handle, x, y, width, height)
+    }
+
+    /// IDL operation shaderSource
+    func shaderSource(shader: WebGLShader, source: string) {
+        __bx_WebGLRenderingContext_shaderSource(this.handle, shader, source)
+    }
+
+    /// IDL operation stencilFunc
+    func stencilFunc(func_: int, ref: int, mask: int) {
+        __bx_WebGLRenderingContext_stencilFunc(this.handle, func_, ref, mask)
+    }
+
+    /// IDL operation stencilFuncSeparate
+    func stencilFuncSeparate(face: int, func_: int, ref: int, mask: int) {
+        __bx_WebGLRenderingContext_stencilFuncSeparate(this.handle, face, func_, ref, mask)
+    }
+
+    /// IDL operation stencilMask
+    func stencilMask(mask: int) {
+        __bx_WebGLRenderingContext_stencilMask(this.handle, mask)
+    }
+
+    /// IDL operation stencilMaskSeparate
+    func stencilMaskSeparate(face: int, mask: int) {
+        __bx_WebGLRenderingContext_stencilMaskSeparate(this.handle, face, mask)
+    }
+
+    /// IDL operation stencilOp
+    func stencilOp(fail: int, zfail: int, zpass: int) {
+        __bx_WebGLRenderingContext_stencilOp(this.handle, fail, zfail, zpass)
+    }
+
+    /// IDL operation stencilOpSeparate
+    func stencilOpSeparate(face: int, fail: int, zfail: int, zpass: int) {
+        __bx_WebGLRenderingContext_stencilOpSeparate(this.handle, face, fail, zfail, zpass)
+    }
+
+    /// IDL operation texParameterf
+    func texParameterf(target: int, pname: int, param: float) {
+        __bx_WebGLRenderingContext_texParameterf(this.handle, target, pname, param)
+    }
+
+    /// IDL operation texParameteri
+    func texParameteri(target: int, pname: int, param: int) {
+        __bx_WebGLRenderingContext_texParameteri(this.handle, target, pname, param)
+    }
+
+    /// IDL operation uniform1f
+    func uniform1f(location: option<WebGLUniformLocation>, x: float) {
+        __bx_WebGLRenderingContext_uniform1f(this.handle, location, x)
+    }
+
+    /// IDL operation uniform2f
+    func uniform2f(location: option<WebGLUniformLocation>, x: float, y: float) {
+        __bx_WebGLRenderingContext_uniform2f(this.handle, location, x, y)
+    }
+
+    /// IDL operation uniform3f
+    func uniform3f(location: option<WebGLUniformLocation>, x: float, y: float, z: float) {
+        __bx_WebGLRenderingContext_uniform3f(this.handle, location, x, y, z)
+    }
+
+    /// IDL operation uniform4f
+    func uniform4f(location: option<WebGLUniformLocation>, x: float, y: float, z: float, w: float) {
+        __bx_WebGLRenderingContext_uniform4f(this.handle, location, x, y, z, w)
+    }
+
+    /// IDL operation uniform1i
+    func uniform1i(location: option<WebGLUniformLocation>, x: int) {
+        __bx_WebGLRenderingContext_uniform1i(this.handle, location, x)
+    }
+
+    /// IDL operation uniform2i
+    func uniform2i(location: option<WebGLUniformLocation>, x: int, y: int) {
+        __bx_WebGLRenderingContext_uniform2i(this.handle, location, x, y)
+    }
+
+    /// IDL operation uniform3i
+    func uniform3i(location: option<WebGLUniformLocation>, x: int, y: int, z: int) {
+        __bx_WebGLRenderingContext_uniform3i(this.handle, location, x, y, z)
+    }
+
+    /// IDL operation uniform4i
+    func uniform4i(location: option<WebGLUniformLocation>, x: int, y: int, z: int, w: int) {
+        __bx_WebGLRenderingContext_uniform4i(this.handle, location, x, y, z, w)
+    }
+
+    /// IDL operation useProgram
+    func useProgram(program: option<WebGLProgram>) {
+        __bx_WebGLRenderingContext_useProgram(this.handle, program)
+    }
+
+    /// IDL operation validateProgram
+    func validateProgram(program: WebGLProgram) {
+        __bx_WebGLRenderingContext_validateProgram(this.handle, program)
+    }
+
+    /// IDL operation vertexAttrib1f
+    func vertexAttrib1f(index: int, x: float) {
+        __bx_WebGLRenderingContext_vertexAttrib1f(this.handle, index, x)
+    }
+
+    /// IDL operation vertexAttrib2f
+    func vertexAttrib2f(index: int, x: float, y: float) {
+        __bx_WebGLRenderingContext_vertexAttrib2f(this.handle, index, x, y)
+    }
+
+    /// IDL operation vertexAttrib3f
+    func vertexAttrib3f(index: int, x: float, y: float, z: float) {
+        __bx_WebGLRenderingContext_vertexAttrib3f(this.handle, index, x, y, z)
+    }
+
+    /// IDL operation vertexAttrib4f
+    func vertexAttrib4f(index: int, x: float, y: float, z: float, w: float) {
+        __bx_WebGLRenderingContext_vertexAttrib4f(this.handle, index, x, y, z, w)
+    }
+
+    /// IDL operation vertexAttrib1fv
+    func vertexAttrib1fv(index: int, values: any) {
+        __bx_WebGLRenderingContext_vertexAttrib1fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttrib2fv
+    func vertexAttrib2fv(index: int, values: any) {
+        __bx_WebGLRenderingContext_vertexAttrib2fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttrib3fv
+    func vertexAttrib3fv(index: int, values: any) {
+        __bx_WebGLRenderingContext_vertexAttrib3fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttrib4fv
+    func vertexAttrib4fv(index: int, values: any) {
+        __bx_WebGLRenderingContext_vertexAttrib4fv(this.handle, index, values)
+    }
+
+    /// IDL operation vertexAttribPointer
+    func vertexAttribPointer(index: int, size: int, type_: int, normalized: bool, stride: int, offset: int) {
+        __bx_WebGLRenderingContext_vertexAttribPointer(this.handle, index, size, type_, normalized, stride, offset)
+    }
+
+    /// IDL operation viewport
+    func viewport(x: int, y: int, width: int, height: int) {
+        __bx_WebGLRenderingContext_viewport(this.handle, x, y, width, height)
+    }
+
+    /// IDL operation makeXRCompatible
+    func makeXRCompatible() {
+        __bx_WebGLRenderingContext_makeXRCompatible(this.handle)
+    }
+
+    /// IDL operation bufferData
+    func bufferData(target: int, size: int, usage: int) {
+        __bx_WebGLRenderingContext_bufferData(this.handle, target, size, usage)
+    }
+
+    /// IDL operation bufferSubData
+    func bufferSubData(target: int, offset: int, data: any) {
+        __bx_WebGLRenderingContext_bufferSubData(this.handle, target, offset, data)
+    }
+
+    /// IDL operation compressedTexImage2D
+    func compressedTexImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, data: any) {
+        __bx_WebGLRenderingContext_compressedTexImage2D(this.handle, target, level, internalformat, width, height, border, data)
+    }
+
+    /// IDL operation compressedTexSubImage2D
+    func compressedTexSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, data: any) {
+        __bx_WebGLRenderingContext_compressedTexSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, data)
+    }
+
+    /// IDL operation readPixels
+    func readPixels(x: int, y: int, width: int, height: int, format: int, type_: int, pixels: any) {
+        __bx_WebGLRenderingContext_readPixels(this.handle, x, y, width, height, format, type_, pixels)
+    }
+
+    /// IDL operation texImage2D
+    func texImage2D(target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) {
+        __bx_WebGLRenderingContext_texImage2D(this.handle, target, level, internalformat, width, height, border, format, type_, pixels)
+    }
+
+    /// IDL operation texImage2D
+    func texImage2D(target: int, level: int, internalformat: int, format: int, type_: int, source: any) {
+        __bx_WebGLRenderingContext_texImage2D(this.handle, target, level, internalformat, format, type_, source)
+    }
+
+    /// IDL operation texSubImage2D
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) {
+        __bx_WebGLRenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, width, height, format, type_, pixels)
+    }
+
+    /// IDL operation texSubImage2D
+    func texSubImage2D(target: int, level: int, xoffset: int, yoffset: int, format: int, type_: int, source: any) {
+        __bx_WebGLRenderingContext_texSubImage2D(this.handle, target, level, xoffset, yoffset, format, type_, source)
+    }
+
+    /// IDL operation uniform1fv
+    func uniform1fv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform1fv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform2fv
+    func uniform2fv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform2fv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform3fv
+    func uniform3fv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform3fv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform4fv
+    func uniform4fv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform4fv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform1iv
+    func uniform1iv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform1iv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform2iv
+    func uniform2iv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform2iv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform3iv
+    func uniform3iv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform3iv(this.handle, location, v)
+    }
+
+    /// IDL operation uniform4iv
+    func uniform4iv(location: option<WebGLUniformLocation>, v: any) {
+        __bx_WebGLRenderingContext_uniform4iv(this.handle, location, v)
+    }
+
+    /// IDL operation uniformMatrix2fv
+    func uniformMatrix2fv(location: option<WebGLUniformLocation>, transpose: bool, value: any) {
+        __bx_WebGLRenderingContext_uniformMatrix2fv(this.handle, location, transpose, value)
+    }
+
+    /// IDL operation uniformMatrix3fv
+    func uniformMatrix3fv(location: option<WebGLUniformLocation>, transpose: bool, value: any) {
+        __bx_WebGLRenderingContext_uniformMatrix3fv(this.handle, location, transpose, value)
+    }
+
+    /// IDL operation uniformMatrix4fv
+    func uniformMatrix4fv(location: option<WebGLUniformLocation>, transpose: bool, value: any) {
+        __bx_WebGLRenderingContext_uniformMatrix4fv(this.handle, location, transpose, value)
+    }
+}
+
+extern {
+    func __bx_WebGLRenderingContext_get_canvas(h: any): any = {
+        frontend: "(h) => (h == null ? undefined : h.canvas)"
+    }
+    func __bx_WebGLRenderingContext_get_drawingBufferWidth(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferWidth)"
+    }
+    func __bx_WebGLRenderingContext_get_drawingBufferHeight(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferHeight)"
+    }
+    func __bx_WebGLRenderingContext_get_drawingBufferFormat(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferFormat)"
+    }
+    func __bx_WebGLRenderingContext_get_drawingBufferColorSpace(h: any): PredefinedColorSpace = {
+        frontend: "(h) => (h == null ? undefined : h.drawingBufferColorSpace)"
+    }
+    func __bx_WebGLRenderingContext_set_drawingBufferColorSpace(h: any, v: PredefinedColorSpace) = {
+        frontend: "(h, v) => { if (h != null) h.drawingBufferColorSpace = v; }"
+    }
+    func __bx_WebGLRenderingContext_get_unpackColorSpace(h: any): PredefinedColorSpace = {
+        frontend: "(h) => (h == null ? undefined : h.unpackColorSpace)"
+    }
+    func __bx_WebGLRenderingContext_set_unpackColorSpace(h: any, v: PredefinedColorSpace) = {
+        frontend: "(h, v) => { if (h != null) h.unpackColorSpace = v; }"
+    }
+    func __bx_WebGLRenderingContext_getContextAttributes(h: any): option<WebGLContextAttributes> = {
+        frontend: "(h) => (h == null ? undefined : h.getContextAttributes())"
+    }
+    func __bx_WebGLRenderingContext_isContextLost(h: any): bool = {
+        frontend: "(h) => (h == null ? undefined : h.isContextLost())"
+    }
+    func __bx_WebGLRenderingContext_getSupportedExtensions(h: any): option<[]string> = {
+        frontend: "(h) => (h == null ? undefined : h.getSupportedExtensions())"
+    }
+    func __bx_WebGLRenderingContext_getExtension(h: any, name: string): option<any> = {
+        frontend: "(h, name) => (h == null ? undefined : h.getExtension(name))"
+    }
+    func __bx_WebGLRenderingContext_drawingBufferStorage(h: any, sizedFormat: int, width: int, height: int) = {
+        frontend: "(h, sizedFormat, width, height) => { if (h != null) h.drawingBufferStorage(sizedFormat, width, height); }"
+    }
+    func __bx_WebGLRenderingContext_activeTexture(h: any, texture: int) = {
+        frontend: "(h, texture) => { if (h != null) h.activeTexture(texture); }"
+    }
+    func __bx_WebGLRenderingContext_attachShader(h: any, program: WebGLProgram, shader: WebGLShader) = {
+        frontend: "(h, program, shader) => { if (h != null) h.attachShader(program.handle, shader.handle); }"
+    }
+    func __bx_WebGLRenderingContext_bindAttribLocation(h: any, program: WebGLProgram, index: int, name: string) = {
+        frontend: "(h, program, index, name) => { if (h != null) h.bindAttribLocation(program.handle, index, name); }"
+    }
+    func __bx_WebGLRenderingContext_bindBuffer(h: any, target: int, buffer: option<WebGLBuffer>) = {
+        frontend: "(h, target, buffer) => { if (h != null) h.bindBuffer(target, buffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_bindFramebuffer(h: any, target: int, framebuffer: option<WebGLFramebuffer>) = {
+        frontend: "(h, target, framebuffer) => { if (h != null) h.bindFramebuffer(target, framebuffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_bindRenderbuffer(h: any, target: int, renderbuffer: option<WebGLRenderbuffer>) = {
+        frontend: "(h, target, renderbuffer) => { if (h != null) h.bindRenderbuffer(target, renderbuffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_bindTexture(h: any, target: int, texture: option<WebGLTexture>) = {
+        frontend: "(h, target, texture) => { if (h != null) h.bindTexture(target, texture.handle); }"
+    }
+    func __bx_WebGLRenderingContext_blendColor(h: any, red: float, green: float, blue: float, alpha: float) = {
+        frontend: "(h, red, green, blue, alpha) => { if (h != null) h.blendColor(red, green, blue, alpha); }"
+    }
+    func __bx_WebGLRenderingContext_blendEquation(h: any, mode: int) = {
+        frontend: "(h, mode) => { if (h != null) h.blendEquation(mode); }"
+    }
+    func __bx_WebGLRenderingContext_blendEquationSeparate(h: any, modeRGB: int, modeAlpha: int) = {
+        frontend: "(h, modeRGB, modeAlpha) => { if (h != null) h.blendEquationSeparate(modeRGB, modeAlpha); }"
+    }
+    func __bx_WebGLRenderingContext_blendFunc(h: any, sfactor: int, dfactor: int) = {
+        frontend: "(h, sfactor, dfactor) => { if (h != null) h.blendFunc(sfactor, dfactor); }"
+    }
+    func __bx_WebGLRenderingContext_blendFuncSeparate(h: any, srcRGB: int, dstRGB: int, srcAlpha: int, dstAlpha: int) = {
+        frontend: "(h, srcRGB, dstRGB, srcAlpha, dstAlpha) => { if (h != null) h.blendFuncSeparate(srcRGB, dstRGB, srcAlpha, dstAlpha); }"
+    }
+    func __bx_WebGLRenderingContext_checkFramebufferStatus(h: any, target: int): int = {
+        frontend: "(h, target) => (h == null ? undefined : h.checkFramebufferStatus(target))"
+    }
+    func __bx_WebGLRenderingContext_clear(h: any, mask: int) = {
+        frontend: "(h, mask) => { if (h != null) h.clear(mask); }"
+    }
+    func __bx_WebGLRenderingContext_clearColor(h: any, red: float, green: float, blue: float, alpha: float) = {
+        frontend: "(h, red, green, blue, alpha) => { if (h != null) h.clearColor(red, green, blue, alpha); }"
+    }
+    func __bx_WebGLRenderingContext_clearDepth(h: any, depth: float) = {
+        frontend: "(h, depth) => { if (h != null) h.clearDepth(depth); }"
+    }
+    func __bx_WebGLRenderingContext_clearStencil(h: any, s: int) = {
+        frontend: "(h, s) => { if (h != null) h.clearStencil(s); }"
+    }
+    func __bx_WebGLRenderingContext_colorMask(h: any, red: bool, green: bool, blue: bool, alpha: bool) = {
+        frontend: "(h, red, green, blue, alpha) => { if (h != null) h.colorMask(red, green, blue, alpha); }"
+    }
+    func __bx_WebGLRenderingContext_compileShader(h: any, shader: WebGLShader) = {
+        frontend: "(h, shader) => { if (h != null) h.compileShader(shader.handle); }"
+    }
+    func __bx_WebGLRenderingContext_copyTexImage2D(h: any, target: int, level: int, internalformat: int, x: int, y: int, width: int, height: int, border: int) = {
+        frontend: "(h, target, level, internalformat, x, y, width, height, border) => { if (h != null) h.copyTexImage2D(target, level, internalformat, x, y, width, height, border); }"
+    }
+    func __bx_WebGLRenderingContext_copyTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, target, level, xoffset, yoffset, x, y, width, height) => { if (h != null) h.copyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height); }"
+    }
+    func __bx_WebGLRenderingContext_createBuffer(h: any): WebGLBuffer = {
+        frontend: "(h) => (h == null ? undefined : h.createBuffer())"
+    }
+    func __bx_WebGLRenderingContext_createFramebuffer(h: any): WebGLFramebuffer = {
+        frontend: "(h) => (h == null ? undefined : h.createFramebuffer())"
+    }
+    func __bx_WebGLRenderingContext_createProgram(h: any): WebGLProgram = {
+        frontend: "(h) => (h == null ? undefined : h.createProgram())"
+    }
+    func __bx_WebGLRenderingContext_createRenderbuffer(h: any): WebGLRenderbuffer = {
+        frontend: "(h) => (h == null ? undefined : h.createRenderbuffer())"
+    }
+    func __bx_WebGLRenderingContext_createShader(h: any, type_: int): option<WebGLShader> = {
+        frontend: "(h, type_) => (h == null ? undefined : h.createShader(type_))"
+    }
+    func __bx_WebGLRenderingContext_createTexture(h: any): WebGLTexture = {
+        frontend: "(h) => (h == null ? undefined : h.createTexture())"
+    }
+    func __bx_WebGLRenderingContext_cullFace(h: any, mode: int) = {
+        frontend: "(h, mode) => { if (h != null) h.cullFace(mode); }"
+    }
+    func __bx_WebGLRenderingContext_deleteBuffer(h: any, buffer: option<WebGLBuffer>) = {
+        frontend: "(h, buffer) => { if (h != null) h.deleteBuffer(buffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_deleteFramebuffer(h: any, framebuffer: option<WebGLFramebuffer>) = {
+        frontend: "(h, framebuffer) => { if (h != null) h.deleteFramebuffer(framebuffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_deleteProgram(h: any, program: option<WebGLProgram>) = {
+        frontend: "(h, program) => { if (h != null) h.deleteProgram(program.handle); }"
+    }
+    func __bx_WebGLRenderingContext_deleteRenderbuffer(h: any, renderbuffer: option<WebGLRenderbuffer>) = {
+        frontend: "(h, renderbuffer) => { if (h != null) h.deleteRenderbuffer(renderbuffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_deleteShader(h: any, shader: option<WebGLShader>) = {
+        frontend: "(h, shader) => { if (h != null) h.deleteShader(shader.handle); }"
+    }
+    func __bx_WebGLRenderingContext_deleteTexture(h: any, texture: option<WebGLTexture>) = {
+        frontend: "(h, texture) => { if (h != null) h.deleteTexture(texture.handle); }"
+    }
+    func __bx_WebGLRenderingContext_depthFunc(h: any, func_: int) = {
+        frontend: "(h, func_) => { if (h != null) h.depthFunc(func_); }"
+    }
+    func __bx_WebGLRenderingContext_depthMask(h: any, flag: bool) = {
+        frontend: "(h, flag) => { if (h != null) h.depthMask(flag); }"
+    }
+    func __bx_WebGLRenderingContext_depthRange(h: any, zNear: float, zFar: float) = {
+        frontend: "(h, zNear, zFar) => { if (h != null) h.depthRange(zNear, zFar); }"
+    }
+    func __bx_WebGLRenderingContext_detachShader(h: any, program: WebGLProgram, shader: WebGLShader) = {
+        frontend: "(h, program, shader) => { if (h != null) h.detachShader(program.handle, shader.handle); }"
+    }
+    func __bx_WebGLRenderingContext_disable(h: any, cap: int) = {
+        frontend: "(h, cap) => { if (h != null) h.disable(cap); }"
+    }
+    func __bx_WebGLRenderingContext_disableVertexAttribArray(h: any, index: int) = {
+        frontend: "(h, index) => { if (h != null) h.disableVertexAttribArray(index); }"
+    }
+    func __bx_WebGLRenderingContext_drawArrays(h: any, mode: int, first: int, count: int) = {
+        frontend: "(h, mode, first, count) => { if (h != null) h.drawArrays(mode, first, count); }"
+    }
+    func __bx_WebGLRenderingContext_drawElements(h: any, mode: int, count: int, type_: int, offset: int) = {
+        frontend: "(h, mode, count, type_, offset) => { if (h != null) h.drawElements(mode, count, type_, offset); }"
+    }
+    func __bx_WebGLRenderingContext_enable(h: any, cap: int) = {
+        frontend: "(h, cap) => { if (h != null) h.enable(cap); }"
+    }
+    func __bx_WebGLRenderingContext_enableVertexAttribArray(h: any, index: int) = {
+        frontend: "(h, index) => { if (h != null) h.enableVertexAttribArray(index); }"
+    }
+    func __bx_WebGLRenderingContext_finish(h: any) = {
+        frontend: "(h) => { if (h != null) h.finish(); }"
+    }
+    func __bx_WebGLRenderingContext_flush(h: any) = {
+        frontend: "(h) => { if (h != null) h.flush(); }"
+    }
+    func __bx_WebGLRenderingContext_framebufferRenderbuffer(h: any, target: int, attachment: int, renderbuffertarget: int, renderbuffer: option<WebGLRenderbuffer>) = {
+        frontend: "(h, target, attachment, renderbuffertarget, renderbuffer) => { if (h != null) h.framebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer.handle); }"
+    }
+    func __bx_WebGLRenderingContext_framebufferTexture2D(h: any, target: int, attachment: int, textarget: int, texture: option<WebGLTexture>, level: int) = {
+        frontend: "(h, target, attachment, textarget, texture, level) => { if (h != null) h.framebufferTexture2D(target, attachment, textarget, texture.handle, level); }"
+    }
+    func __bx_WebGLRenderingContext_frontFace(h: any, mode: int) = {
+        frontend: "(h, mode) => { if (h != null) h.frontFace(mode); }"
+    }
+    func __bx_WebGLRenderingContext_generateMipmap(h: any, target: int) = {
+        frontend: "(h, target) => { if (h != null) h.generateMipmap(target); }"
+    }
+    func __bx_WebGLRenderingContext_getActiveAttrib(h: any, program: WebGLProgram, index: int): option<WebGLActiveInfo> = {
+        frontend: "(h, program, index) => (h == null ? undefined : h.getActiveAttrib(program.handle, index))"
+    }
+    func __bx_WebGLRenderingContext_getActiveUniform(h: any, program: WebGLProgram, index: int): option<WebGLActiveInfo> = {
+        frontend: "(h, program, index) => (h == null ? undefined : h.getActiveUniform(program.handle, index))"
+    }
+    func __bx_WebGLRenderingContext_getAttachedShaders(h: any, program: WebGLProgram): option<[]WebGLShader> = {
+        frontend: "(h, program) => (h == null ? undefined : h.getAttachedShaders(program.handle))"
+    }
+    func __bx_WebGLRenderingContext_getAttribLocation(h: any, program: WebGLProgram, name: string): int = {
+        frontend: "(h, program, name) => (h == null ? undefined : h.getAttribLocation(program.handle, name))"
+    }
+    func __bx_WebGLRenderingContext_getBufferParameter(h: any, target: int, pname: int): any = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getBufferParameter(target, pname))"
+    }
+    func __bx_WebGLRenderingContext_getParameter(h: any, pname: int): any = {
+        frontend: "(h, pname) => (h == null ? undefined : h.getParameter(pname))"
+    }
+    func __bx_WebGLRenderingContext_getError(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.getError())"
+    }
+    func __bx_WebGLRenderingContext_getFramebufferAttachmentParameter(h: any, target: int, attachment: int, pname: int): any = {
+        frontend: "(h, target, attachment, pname) => (h == null ? undefined : h.getFramebufferAttachmentParameter(target, attachment, pname))"
+    }
+    func __bx_WebGLRenderingContext_getProgramParameter(h: any, program: WebGLProgram, pname: int): any = {
+        frontend: "(h, program, pname) => (h == null ? undefined : h.getProgramParameter(program.handle, pname))"
+    }
+    func __bx_WebGLRenderingContext_getProgramInfoLog(h: any, program: WebGLProgram): option<string> = {
+        frontend: "(h, program) => (h == null ? undefined : h.getProgramInfoLog(program.handle))"
+    }
+    func __bx_WebGLRenderingContext_getRenderbufferParameter(h: any, target: int, pname: int): any = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getRenderbufferParameter(target, pname))"
+    }
+    func __bx_WebGLRenderingContext_getShaderParameter(h: any, shader: WebGLShader, pname: int): any = {
+        frontend: "(h, shader, pname) => (h == null ? undefined : h.getShaderParameter(shader.handle, pname))"
+    }
+    func __bx_WebGLRenderingContext_getShaderPrecisionFormat(h: any, shadertype: int, precisiontype: int): option<WebGLShaderPrecisionFormat> = {
+        frontend: "(h, shadertype, precisiontype) => (h == null ? undefined : h.getShaderPrecisionFormat(shadertype, precisiontype))"
+    }
+    func __bx_WebGLRenderingContext_getShaderInfoLog(h: any, shader: WebGLShader): option<string> = {
+        frontend: "(h, shader) => (h == null ? undefined : h.getShaderInfoLog(shader.handle))"
+    }
+    func __bx_WebGLRenderingContext_getShaderSource(h: any, shader: WebGLShader): option<string> = {
+        frontend: "(h, shader) => (h == null ? undefined : h.getShaderSource(shader.handle))"
+    }
+    func __bx_WebGLRenderingContext_getTexParameter(h: any, target: int, pname: int): any = {
+        frontend: "(h, target, pname) => (h == null ? undefined : h.getTexParameter(target, pname))"
+    }
+    func __bx_WebGLRenderingContext_getUniform(h: any, program: WebGLProgram, location: WebGLUniformLocation): any = {
+        frontend: "(h, program, location) => (h == null ? undefined : h.getUniform(program.handle, location.handle))"
+    }
+    func __bx_WebGLRenderingContext_getUniformLocation(h: any, program: WebGLProgram, name: string): option<WebGLUniformLocation> = {
+        frontend: "(h, program, name) => (h == null ? undefined : h.getUniformLocation(program.handle, name))"
+    }
+    func __bx_WebGLRenderingContext_getVertexAttrib(h: any, index: int, pname: int): any = {
+        frontend: "(h, index, pname) => (h == null ? undefined : h.getVertexAttrib(index, pname))"
+    }
+    func __bx_WebGLRenderingContext_getVertexAttribOffset(h: any, index: int, pname: int): int = {
+        frontend: "(h, index, pname) => (h == null ? undefined : h.getVertexAttribOffset(index, pname))"
+    }
+    func __bx_WebGLRenderingContext_hint(h: any, target: int, mode: int) = {
+        frontend: "(h, target, mode) => { if (h != null) h.hint(target, mode); }"
+    }
+    func __bx_WebGLRenderingContext_isBuffer(h: any, buffer: option<WebGLBuffer>): bool = {
+        frontend: "(h, buffer) => (h == null ? undefined : h.isBuffer(buffer.handle))"
+    }
+    func __bx_WebGLRenderingContext_isEnabled(h: any, cap: int): bool = {
+        frontend: "(h, cap) => (h == null ? undefined : h.isEnabled(cap))"
+    }
+    func __bx_WebGLRenderingContext_isFramebuffer(h: any, framebuffer: option<WebGLFramebuffer>): bool = {
+        frontend: "(h, framebuffer) => (h == null ? undefined : h.isFramebuffer(framebuffer.handle))"
+    }
+    func __bx_WebGLRenderingContext_isProgram(h: any, program: option<WebGLProgram>): bool = {
+        frontend: "(h, program) => (h == null ? undefined : h.isProgram(program.handle))"
+    }
+    func __bx_WebGLRenderingContext_isRenderbuffer(h: any, renderbuffer: option<WebGLRenderbuffer>): bool = {
+        frontend: "(h, renderbuffer) => (h == null ? undefined : h.isRenderbuffer(renderbuffer.handle))"
+    }
+    func __bx_WebGLRenderingContext_isShader(h: any, shader: option<WebGLShader>): bool = {
+        frontend: "(h, shader) => (h == null ? undefined : h.isShader(shader.handle))"
+    }
+    func __bx_WebGLRenderingContext_isTexture(h: any, texture: option<WebGLTexture>): bool = {
+        frontend: "(h, texture) => (h == null ? undefined : h.isTexture(texture.handle))"
+    }
+    func __bx_WebGLRenderingContext_lineWidth(h: any, width: float) = {
+        frontend: "(h, width) => { if (h != null) h.lineWidth(width); }"
+    }
+    func __bx_WebGLRenderingContext_linkProgram(h: any, program: WebGLProgram) = {
+        frontend: "(h, program) => { if (h != null) h.linkProgram(program.handle); }"
+    }
+    func __bx_WebGLRenderingContext_pixelStorei(h: any, pname: int, param: int) = {
+        frontend: "(h, pname, param) => { if (h != null) h.pixelStorei(pname, param); }"
+    }
+    func __bx_WebGLRenderingContext_polygonOffset(h: any, factor: float, units: float) = {
+        frontend: "(h, factor, units) => { if (h != null) h.polygonOffset(factor, units); }"
+    }
+    func __bx_WebGLRenderingContext_renderbufferStorage(h: any, target: int, internalformat: int, width: int, height: int) = {
+        frontend: "(h, target, internalformat, width, height) => { if (h != null) h.renderbufferStorage(target, internalformat, width, height); }"
+    }
+    func __bx_WebGLRenderingContext_sampleCoverage(h: any, value: float, invert: bool) = {
+        frontend: "(h, value, invert) => { if (h != null) h.sampleCoverage(value, invert); }"
+    }
+    func __bx_WebGLRenderingContext_scissor(h: any, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, x, y, width, height) => { if (h != null) h.scissor(x, y, width, height); }"
+    }
+    func __bx_WebGLRenderingContext_shaderSource(h: any, shader: WebGLShader, source: string) = {
+        frontend: "(h, shader, source) => { if (h != null) h.shaderSource(shader.handle, source); }"
+    }
+    func __bx_WebGLRenderingContext_stencilFunc(h: any, func_: int, ref: int, mask: int) = {
+        frontend: "(h, func_, ref, mask) => { if (h != null) h.stencilFunc(func_, ref, mask); }"
+    }
+    func __bx_WebGLRenderingContext_stencilFuncSeparate(h: any, face: int, func_: int, ref: int, mask: int) = {
+        frontend: "(h, face, func_, ref, mask) => { if (h != null) h.stencilFuncSeparate(face, func_, ref, mask); }"
+    }
+    func __bx_WebGLRenderingContext_stencilMask(h: any, mask: int) = {
+        frontend: "(h, mask) => { if (h != null) h.stencilMask(mask); }"
+    }
+    func __bx_WebGLRenderingContext_stencilMaskSeparate(h: any, face: int, mask: int) = {
+        frontend: "(h, face, mask) => { if (h != null) h.stencilMaskSeparate(face, mask); }"
+    }
+    func __bx_WebGLRenderingContext_stencilOp(h: any, fail: int, zfail: int, zpass: int) = {
+        frontend: "(h, fail, zfail, zpass) => { if (h != null) h.stencilOp(fail, zfail, zpass); }"
+    }
+    func __bx_WebGLRenderingContext_stencilOpSeparate(h: any, face: int, fail: int, zfail: int, zpass: int) = {
+        frontend: "(h, face, fail, zfail, zpass) => { if (h != null) h.stencilOpSeparate(face, fail, zfail, zpass); }"
+    }
+    func __bx_WebGLRenderingContext_texParameterf(h: any, target: int, pname: int, param: float) = {
+        frontend: "(h, target, pname, param) => { if (h != null) h.texParameterf(target, pname, param); }"
+    }
+    func __bx_WebGLRenderingContext_texParameteri(h: any, target: int, pname: int, param: int) = {
+        frontend: "(h, target, pname, param) => { if (h != null) h.texParameteri(target, pname, param); }"
+    }
+    func __bx_WebGLRenderingContext_uniform1f(h: any, location: option<WebGLUniformLocation>, x: float) = {
+        frontend: "(h, location, x) => { if (h != null) h.uniform1f(location.handle, x); }"
+    }
+    func __bx_WebGLRenderingContext_uniform2f(h: any, location: option<WebGLUniformLocation>, x: float, y: float) = {
+        frontend: "(h, location, x, y) => { if (h != null) h.uniform2f(location.handle, x, y); }"
+    }
+    func __bx_WebGLRenderingContext_uniform3f(h: any, location: option<WebGLUniformLocation>, x: float, y: float, z: float) = {
+        frontend: "(h, location, x, y, z) => { if (h != null) h.uniform3f(location.handle, x, y, z); }"
+    }
+    func __bx_WebGLRenderingContext_uniform4f(h: any, location: option<WebGLUniformLocation>, x: float, y: float, z: float, w: float) = {
+        frontend: "(h, location, x, y, z, w) => { if (h != null) h.uniform4f(location.handle, x, y, z, w); }"
+    }
+    func __bx_WebGLRenderingContext_uniform1i(h: any, location: option<WebGLUniformLocation>, x: int) = {
+        frontend: "(h, location, x) => { if (h != null) h.uniform1i(location.handle, x); }"
+    }
+    func __bx_WebGLRenderingContext_uniform2i(h: any, location: option<WebGLUniformLocation>, x: int, y: int) = {
+        frontend: "(h, location, x, y) => { if (h != null) h.uniform2i(location.handle, x, y); }"
+    }
+    func __bx_WebGLRenderingContext_uniform3i(h: any, location: option<WebGLUniformLocation>, x: int, y: int, z: int) = {
+        frontend: "(h, location, x, y, z) => { if (h != null) h.uniform3i(location.handle, x, y, z); }"
+    }
+    func __bx_WebGLRenderingContext_uniform4i(h: any, location: option<WebGLUniformLocation>, x: int, y: int, z: int, w: int) = {
+        frontend: "(h, location, x, y, z, w) => { if (h != null) h.uniform4i(location.handle, x, y, z, w); }"
+    }
+    func __bx_WebGLRenderingContext_useProgram(h: any, program: option<WebGLProgram>) = {
+        frontend: "(h, program) => { if (h != null) h.useProgram(program.handle); }"
+    }
+    func __bx_WebGLRenderingContext_validateProgram(h: any, program: WebGLProgram) = {
+        frontend: "(h, program) => { if (h != null) h.validateProgram(program.handle); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib1f(h: any, index: int, x: float) = {
+        frontend: "(h, index, x) => { if (h != null) h.vertexAttrib1f(index, x); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib2f(h: any, index: int, x: float, y: float) = {
+        frontend: "(h, index, x, y) => { if (h != null) h.vertexAttrib2f(index, x, y); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib3f(h: any, index: int, x: float, y: float, z: float) = {
+        frontend: "(h, index, x, y, z) => { if (h != null) h.vertexAttrib3f(index, x, y, z); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib4f(h: any, index: int, x: float, y: float, z: float, w: float) = {
+        frontend: "(h, index, x, y, z, w) => { if (h != null) h.vertexAttrib4f(index, x, y, z, w); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib1fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib1fv(index, values); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib2fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib2fv(index, values); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib3fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib3fv(index, values); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttrib4fv(h: any, index: int, values: any) = {
+        frontend: "(h, index, values) => { if (h != null) h.vertexAttrib4fv(index, values); }"
+    }
+    func __bx_WebGLRenderingContext_vertexAttribPointer(h: any, index: int, size: int, type_: int, normalized: bool, stride: int, offset: int) = {
+        frontend: "(h, index, size, type_, normalized, stride, offset) => { if (h != null) h.vertexAttribPointer(index, size, type_, normalized, stride, offset); }"
+    }
+    func __bx_WebGLRenderingContext_viewport(h: any, x: int, y: int, width: int, height: int) = {
+        frontend: "(h, x, y, width, height) => { if (h != null) h.viewport(x, y, width, height); }"
+    }
+    async func __bx_WebGLRenderingContext_makeXRCompatible(h: any) = {
+        frontend: "(h) => { if (h != null) h.makeXRCompatible(); }"
+    }
+    func __bx_WebGLRenderingContext_bufferData(h: any, target: int, size: int, usage: int) = {
+        frontend: "(h, target, size, usage) => { if (h != null) h.bufferData(target, size, usage); }"
+    }
+    func __bx_WebGLRenderingContext_bufferSubData(h: any, target: int, offset: int, data: any) = {
+        frontend: "(h, target, offset, data) => { if (h != null) h.bufferSubData(target, offset, data); }"
+    }
+    func __bx_WebGLRenderingContext_compressedTexImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, data: any) = {
+        frontend: "(h, target, level, internalformat, width, height, border, data) => { if (h != null) h.compressedTexImage2D(target, level, internalformat, width, height, border, data); }"
+    }
+    func __bx_WebGLRenderingContext_compressedTexSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, data: any) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, data) => { if (h != null) h.compressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, data); }"
+    }
+    func __bx_WebGLRenderingContext_readPixels(h: any, x: int, y: int, width: int, height: int, format: int, type_: int, pixels: any) = {
+        frontend: "(h, x, y, width, height, format, type_, pixels) => { if (h != null) h.readPixels(x, y, width, height, format, type_, pixels); }"
+    }
+    func __bx_WebGLRenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, width: int, height: int, border: int, format: int, type_: int, pixels: any) = {
+        frontend: "(h, target, level, internalformat, width, height, border, format, type_, pixels) => { if (h != null) h.texImage2D(target, level, internalformat, width, height, border, format, type_, pixels); }"
+    }
+    func __bx_WebGLRenderingContext_texImage2D(h: any, target: int, level: int, internalformat: int, format: int, type_: int, source: any) = {
+        frontend: "(h, target, level, internalformat, format, type_, source) => { if (h != null) h.texImage2D(target, level, internalformat, format, type_, source); }"
+    }
+    func __bx_WebGLRenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, width: int, height: int, format: int, type_: int, pixels: any) = {
+        frontend: "(h, target, level, xoffset, yoffset, width, height, format, type_, pixels) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, width, height, format, type_, pixels); }"
+    }
+    func __bx_WebGLRenderingContext_texSubImage2D(h: any, target: int, level: int, xoffset: int, yoffset: int, format: int, type_: int, source: any) = {
+        frontend: "(h, target, level, xoffset, yoffset, format, type_, source) => { if (h != null) h.texSubImage2D(target, level, xoffset, yoffset, format, type_, source); }"
+    }
+    func __bx_WebGLRenderingContext_uniform1fv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform1fv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform2fv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform2fv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform3fv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform3fv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform4fv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform4fv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform1iv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform1iv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform2iv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform2iv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform3iv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform3iv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniform4iv(h: any, location: option<WebGLUniformLocation>, v: any) = {
+        frontend: "(h, location, v) => { if (h != null) h.uniform4iv(location.handle, v); }"
+    }
+    func __bx_WebGLRenderingContext_uniformMatrix2fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, value: any) = {
+        frontend: "(h, location, transpose, value) => { if (h != null) h.uniformMatrix2fv(location.handle, transpose, value); }"
+    }
+    func __bx_WebGLRenderingContext_uniformMatrix3fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, value: any) = {
+        frontend: "(h, location, transpose, value) => { if (h != null) h.uniformMatrix3fv(location.handle, transpose, value); }"
+    }
+    func __bx_WebGLRenderingContext_uniformMatrix4fv(h: any, location: option<WebGLUniformLocation>, transpose: bool, value: any) = {
+        frontend: "(h, location, transpose, value) => { if (h != null) h.uniformMatrix4fv(location.handle, transpose, value); }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLSampler`** interface is part of the WebGL 2 API and stores sampling parameters for WebGLTexture access inside of a shader.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLSampler)
+type WebGLSampler {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLSampler_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLSampler_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLSampler_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLSampler_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLShader`** is part of the WebGL API and can either be a vertex or a fragment shader. A WebGLProgram requires both types of shaders.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLShader)
+type WebGLShader {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLShader_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLShader_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLShader_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLShader_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// The **`WebGLShaderPrecisionFormat`** interface is part of the WebGL API and represents the information returned by calling the WebGLRenderingContext.getShaderPrecisionFormat() method.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLShaderPrecisionFormat)
+type WebGLShaderPrecisionFormat {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// The read-only **`WebGLShaderPrecisionFormat.rangeMin`** property returns the base 2 log of the absolute value of the minimum value that can be represented.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLShaderPrecisionFormat/rangeMin)
+    func rangeMin(): int {
+        return __bx_WebGLShaderPrecisionFormat_get_rangeMin(this.handle)
+    }
+
+    /// The read-only **`WebGLShaderPrecisionFormat.rangeMax`** property returns the base 2 log of the absolute value of the maximum value that can be represented.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLShaderPrecisionFormat/rangeMax)
+    func rangeMax(): int {
+        return __bx_WebGLShaderPrecisionFormat_get_rangeMax(this.handle)
+    }
+
+    /// The read-only **`WebGLShaderPrecisionFormat.precision`** property returns the number of bits of precision that can be represented.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLShaderPrecisionFormat/precision)
+    func precision(): int {
+        return __bx_WebGLShaderPrecisionFormat_get_precision(this.handle)
+    }
+}
+
+extern {
+    func __bx_WebGLShaderPrecisionFormat_get_rangeMin(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.rangeMin)"
+    }
+    func __bx_WebGLShaderPrecisionFormat_get_rangeMax(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.rangeMax)"
+    }
+    func __bx_WebGLShaderPrecisionFormat_get_precision(h: any): int = {
+        frontend: "(h) => (h == null ? undefined : h.precision)"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLSync`** interface is part of the WebGL 2 API and is used to synchronize activities between the GPU and the application.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLSync)
+type WebGLSync {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLSync_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLSync_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLSync_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLSync_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLTexture`** interface is part of the WebGL API and represents an opaque texture object providing storage and state for texturing operations.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLTexture)
+type WebGLTexture {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLTexture_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLTexture_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLTexture_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLTexture_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLTransformFeedback`** interface is part of the WebGL 2 API and enables transform feedback, which is the process of capturing primitives generated by vertex processing. It allows to preserve the post-transform rendering state of an object and resubmit this data multiple times.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLTransformFeedback)
+type WebGLTransformFeedback {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLTransformFeedback_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLTransformFeedback_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLTransformFeedback_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLTransformFeedback_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}
+
+/// The **`WebGLUniformLocation`** interface is part of the WebGL API and represents the location of a uniform variable in a shader program.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLUniformLocation)
+type WebGLUniformLocation {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+}
+
+/// inherits WebGLObject
+/// The **`WebGLVertexArrayObject`** interface is part of the WebGL 2 API, represents vertex array objects (VAOs) pointing to vertex array data, and provides names for different sets of vertex data.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLVertexArrayObject)
+type WebGLVertexArrayObject {
+    handle: any = none
+    private _iterCursor: int = 0
+
+    new(handle: any) { this.handle = handle }
+
+    /// IDL attribute label: USVString
+    func label(): string {
+        return __bx_WebGLVertexArrayObject_get_label(this.handle)
+    }
+
+    func setLabel(v: string) {
+        __bx_WebGLVertexArrayObject_set_label(this.handle, v)
+    }
+}
+
+extern {
+    func __bx_WebGLVertexArrayObject_get_label(h: any): string = {
+        frontend: "(h) => (h == null ? undefined : h.label)"
+    }
+    func __bx_WebGLVertexArrayObject_set_label(h: any, v: string) = {
+        frontend: "(h, v) => { if (h != null) h.label = v; }"
+    }
+}

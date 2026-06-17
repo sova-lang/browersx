@@ -1,24 +1,34 @@
 package browserx on frontend
 
-/// AbortController - generated WebIDL binding. From dom spec.
+/// The **`AbortController`** interface represents a controller object that allows you to abort one or more Web requests as and when desired.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortController)
 type AbortController {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute signal: AbortSignal
+    /// The **`signal`** read-only property of the AbortController interface returns an AbortSignal object instance, which can be used to communicate with/abort an asynchronous operation as desired.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortController/signal)
     func signal(): AbortSignal {
         return new AbortSignal(__bx_AbortController_get_signal(this.handle))
     }
 
-    /// IDL operation abort
+    /// The **`abort()`** method of the AbortController interface aborts an asynchronous operation before it has completed. This is able to abort fetch requests, the consumption of any response bodies, or streams.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortController/abort)
     func abort(reason: any) {
         __bx_AbortController_abort(this.handle, reason)
     }
 }
 
-/// AbortController factory - WebIDL constructor binding.
+/// Constructor for AbortController.
+/// 
+/// The **`AbortController`** interface represents a controller object that allows you to abort one or more Web requests as and when desired.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortController)
 func newAbortController(): AbortController {
     return new AbortController(__bx_AbortController_construct())
 }
@@ -36,7 +46,9 @@ extern {
 }
 
 /// inherits EventTarget
-/// AbortSignal - generated WebIDL binding. From dom spec.
+/// The **`AbortSignal`** interface represents a signal object that allows you to communicate with an asynchronous operation (such as a fetch request) and abort it if required via an AbortController object.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal)
 type AbortSignal {
     handle: any = none
     private _iterCursor: int = 0
@@ -63,22 +75,28 @@ type AbortSignal {
         return __bx_AbortSignal_when_(this.handle, type_, options)
     }
 
-    /// IDL attribute aborted: boolean
+    /// The **`aborted`** read-only property returns a value that indicates whether the asynchronous operations the signal is communicating with are aborted (true) or not (false).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/aborted)
     func aborted(): bool {
         return __bx_AbortSignal_get_aborted(this.handle)
     }
 
-    /// IDL attribute reason: any
+    /// The **`reason`** read-only property returns a JavaScript value that indicates the abort reason.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/reason)
     func reason(): any {
         return __bx_AbortSignal_get_reason(this.handle)
     }
 
-    /// IDL operation throwIfAborted
+    /// The **`throwIfAborted()`** method throws the signal's abort reason if the signal has been aborted; otherwise it does nothing.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/throwIfAborted)
     func throwIfAborted() {
         __bx_AbortSignal_throwIfAborted(this.handle)
     }
 
-    /// IDL attribute onabort: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/abort_event)
     func onabort(): option<func(event: Event): any> {
         return __bx_AbortSignal_get_onabort(this.handle)
     }
@@ -88,15 +106,21 @@ type AbortSignal {
     }
 }
 
-/// AbortSignal.abort - WebIDL static method.
+/// The **`AbortSignal.abort()`** static method returns an AbortSignal that is already set as aborted (and which does not trigger an abort event).
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/abort_static)
 func AbortSignalAbort(reason: any): AbortSignal {
     return new AbortSignal(__bx_AbortSignal_static_abort(reason))
 }
-/// AbortSignal.timeout - WebIDL static method.
+/// The **`AbortSignal.timeout()`** static method returns an AbortSignal that will automatically abort after a specified time.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/timeout_static)
 func AbortSignalTimeout(milliseconds: int): AbortSignal {
     return new AbortSignal(__bx_AbortSignal_static_timeout(milliseconds))
 }
-/// AbortSignal.any - WebIDL static method.
+/// The **`AbortSignal.any()`** static method takes an iterable of abort signals and returns an AbortSignal. The returned abort signal is aborted when any of the input iterable abort signals are aborted. The abort reason will be set to the reason of the first signal that is aborted. If any of the given abort signals are already aborted then so will be the returned AbortSignal.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AbortSignal/any_static)
 func AbortSignalAny(signals: []AbortSignal): AbortSignal {
     return new AbortSignal(__bx_AbortSignal_static_any_(signals))
 }
@@ -141,7 +165,9 @@ extern {
 }
 
 /// inherits Node
-/// Attr - generated WebIDL binding. From dom spec.
+/// The **`Attr`** interface represents one of an element's attributes as an object. In most situations, you will directly retrieve the attribute value as a string (e.g., Element.getAttribute()), but some cases may require interacting with Attr instances (e.g., Element.getAttributeNode()).
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr)
 type Attr {
     handle: any = none
     private _iterCursor: int = 0
@@ -247,7 +273,7 @@ type Attr {
         __bx_Attr_set_nodeValue(this.handle, v)
     }
 
-    /// IDL attribute textContent: DOMString
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent)
     func textContent(): option<string> {
         return __bx_Attr_get_textContent(this.handle)
     }
@@ -321,27 +347,37 @@ type Attr {
         return new Node(__bx_Attr_removeChild(this.handle, child))
     }
 
-    /// IDL attribute namespaceURI: DOMString
+    /// The read-only **`namespaceURI`** property of the Attr interface returns the namespace URI of the attribute, or null if the element is not in a namespace.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/namespaceURI)
     func namespaceURI(): option<string> {
         return __bx_Attr_get_namespaceURI(this.handle)
     }
 
-    /// IDL attribute prefix: DOMString
+    /// The read-only **`prefix`** property of the Attr returns the namespace prefix of the attribute, or null if no prefix is specified.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/prefix)
     func prefix(): option<string> {
         return __bx_Attr_get_prefix(this.handle)
     }
 
-    /// IDL attribute localName: DOMString
+    /// The read-only **`localName`** property of the Attr interface returns the local part of the qualified name of an attribute, that is the name of the attribute, stripped from any namespace in front of it. For example, if the qualified name is xml:lang, the returned local name is lang, if the element supports that namespace.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/localName)
     func localName(): string {
         return __bx_Attr_get_localName(this.handle)
     }
 
-    /// IDL attribute name: DOMString
+    /// The read-only **`name`** property of the Attr interface returns the qualified name of an attribute, that is the name of the attribute, with the namespace prefix, if any, in front of it. For example, if the local name is lang and the namespace prefix is xml, the returned qualified name is xml:lang.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/name)
     func name(): string {
         return __bx_Attr_get_name(this.handle)
     }
 
-    /// IDL attribute value: DOMString
+    /// The **`value`** property of the Attr interface contains the value of the attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/value)
     func value(): string {
         return __bx_Attr_get_value(this.handle)
     }
@@ -350,12 +386,17 @@ type Attr {
         __bx_Attr_set_value(this.handle, v)
     }
 
-    /// IDL attribute ownerElement: Element
+    /// The read-only **`ownerElement`** property of the Attr interface returns the Element the attribute belongs to.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/ownerElement)
     func ownerElement(): option<Element> {
         return new Element(__bx_Attr_get_ownerElement(this.handle))
     }
 
-    /// IDL attribute specified: boolean
+    /// The read-only **`specified`** property of the Attr interface always returns true.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Attr/specified)
     func specified(): bool {
         return __bx_Attr_get_specified(this.handle)
     }
@@ -494,7 +535,9 @@ extern {
 }
 
 /// inherits Node
-/// CharacterData - generated WebIDL binding. From dom spec.
+/// The **`CharacterData`** abstract interface represents a Node object that contains characters. This is an abstract interface, meaning there aren't any objects of type CharacterData: it is implemented by other interfaces like Text, Comment, CDATASection, or ProcessingInstruction, which aren't abstract.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData)
 type CharacterData {
     handle: any = none
     private _iterCursor: int = 0
@@ -600,7 +643,7 @@ type CharacterData {
         __bx_CharacterData_set_nodeValue(this.handle, v)
     }
 
-    /// IDL attribute textContent: DOMString
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent)
     func textContent(): option<string> {
         return __bx_CharacterData_get_textContent(this.handle)
     }
@@ -674,7 +717,9 @@ type CharacterData {
         return new Node(__bx_CharacterData_removeChild(this.handle, child))
     }
 
-    /// IDL attribute data: DOMString
+    /// The **`data`** property of the CharacterData interface represent the value of the current object's data.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/data)
     func data(): string {
         return __bx_CharacterData_get_data(this.handle)
     }
@@ -683,32 +728,44 @@ type CharacterData {
         __bx_CharacterData_set_data(this.handle, v)
     }
 
-    /// IDL attribute length: unsigned long
+    /// The read-only **`CharacterData.length`** property returns the number of characters in the contained data, as a positive integer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/length)
     func length(): int {
         return __bx_CharacterData_get_length(this.handle)
     }
 
-    /// IDL operation substringData
+    /// The **`substringData()`** method of the CharacterData interface returns a portion of the existing data, starting at the specified index and extending for a given number of characters afterwards.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/substringData)
     func substringData(offset: int, count: int): string {
         return __bx_CharacterData_substringData(this.handle, offset, count)
     }
 
-    /// IDL operation appendData
+    /// The **`appendData()`** method of the CharacterData interface adds the provided data to the end of the node's current data.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/appendData)
     func appendData(data: string) {
         __bx_CharacterData_appendData(this.handle, data)
     }
 
-    /// IDL operation insertData
+    /// The **`insertData()`** method of the CharacterData interface inserts the provided data into this CharacterData node's current data, at the provided offset from the start of the existing data. The provided data is spliced into the existing data.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/insertData)
     func insertData(offset: int, data: string) {
         __bx_CharacterData_insertData(this.handle, offset, data)
     }
 
-    /// IDL operation deleteData
+    /// The **`deleteData()`** method of the CharacterData interface removes all or part of the data from this CharacterData node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/deleteData)
     func deleteData(offset: int, count: int) {
         __bx_CharacterData_deleteData(this.handle, offset, count)
     }
 
-    /// IDL operation replaceData
+    /// The **`replaceData()`** method of the CharacterData interface removes a certain number of characters of the existing text in a given CharacterData node and replaces those characters with the text provided.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/replaceData)
     func replaceData(offset: int, count: int, data: string) {
         __bx_CharacterData_replaceData(this.handle, offset, count, data)
     }
@@ -895,7 +952,9 @@ extern {
 }
 
 /// inherits CharacterData
-/// Comment - generated WebIDL binding. From dom spec.
+/// The **`Comment`** interface represents textual notations within markup; although it is generally not visually shown, such comments are available to be read in the source view.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Comment)
 type Comment {
     handle: any = none
     private _iterCursor: int = 0
@@ -1145,7 +1204,11 @@ type Comment {
     }
 }
 
-/// Comment factory - WebIDL constructor binding.
+/// Constructor for Comment.
+/// 
+/// The **`Comment`** interface represents textual notations within markup; although it is generally not visually shown, such comments are available to be read in the source view.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Comment)
 func newComment(data: string): Comment {
     return new Comment(__bx_Comment_construct(data))
 }
@@ -1304,7 +1367,9 @@ extern {
 }
 
 /// inherits Node
-/// Document - generated WebIDL binding. From dom spec.
+/// The **`Document`** interface represents any web page loaded in the browser and serves as an entry point into the web page's content, which is the DOM tree.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document)
 type Document {
     handle: any = none
     private _iterCursor: int = 0
@@ -1410,7 +1475,7 @@ type Document {
         __bx_Document_set_nodeValue(this.handle, v)
     }
 
-    /// IDL attribute textContent: DOMString
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent)
     func textContent(): option<string> {
         return __bx_Document_get_textContent(this.handle)
     }
@@ -1484,142 +1549,199 @@ type Document {
         return new Node(__bx_Document_removeChild(this.handle, child))
     }
 
-    /// IDL attribute implementation: DOMImplementation
+    /// The **`Document.implementation`** property returns a DOMImplementation object associated with the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/implementation)
     func implementation(): DOMImplementation {
         return new DOMImplementation(__bx_Document_get_implementation(this.handle))
     }
 
-    /// IDL attribute URL: USVString
+    /// The **`URL`** read-only property of the Document interface returns the document location as a string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/URL)
     func URL(): string {
         return __bx_Document_get_URL(this.handle)
     }
 
-    /// IDL attribute documentURI: USVString
+    /// The **`documentURI`** read-only property of the Document interface returns the document location as a string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/documentURI)
     func documentURI(): string {
         return __bx_Document_get_documentURI(this.handle)
     }
 
-    /// IDL attribute compatMode: DOMString
+    /// The **`Document.compatMode`** read-only property indicates whether the document is rendered in Quirks mode or Standards mode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/compatMode)
     func compatMode(): string {
         return __bx_Document_get_compatMode(this.handle)
     }
 
-    /// IDL attribute characterSet: DOMString
+    /// The **`Document.characterSet`** read-only property returns the character encoding of the document that it's currently rendered with.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/characterSet)
     func characterSet(): string {
         return __bx_Document_get_characterSet(this.handle)
     }
 
-    /// IDL attribute charset: DOMString
+    /// @deprecated This is a legacy alias of `characterSet`.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/characterSet)
     func charset(): string {
         return __bx_Document_get_charset(this.handle)
     }
 
-    /// IDL attribute inputEncoding: DOMString
+    /// @deprecated This is a legacy alias of `characterSet`.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/characterSet)
     func inputEncoding(): string {
         return __bx_Document_get_inputEncoding(this.handle)
     }
 
-    /// IDL attribute contentType: DOMString
+    /// The **`Document.contentType`** read-only property returns the MIME type that the document is being rendered as. This may come from HTTP headers or other sources of MIME information, and might be affected by automatic type conversions performed by either the browser or extensions.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/contentType)
     func contentType(): string {
         return __bx_Document_get_contentType(this.handle)
     }
 
-    /// IDL attribute doctype: DocumentType
+    /// The **`doctype`** read-only property of the Document interface is a DocumentType object representing the Document Type Declaration (DTD) associated with the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/doctype)
     func doctype(): any {
         return __bx_Document_get_doctype(this.handle)
     }
 
-    /// IDL attribute documentElement: Element
+    /// The **`documentElement`** read-only property of the Document interface returns the Element that is the root element of the document (for example, the <html> element for HTML documents).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/documentElement)
     func documentElement(): option<Element> {
         return new Element(__bx_Document_get_documentElement(this.handle))
     }
 
-    /// IDL operation getElementsByTagName
+    /// The **`getElementsByTagName`** method of Document interface returns an HTMLCollection of elements with the given tag name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagName)
     func getElementsByTagName(qualifiedName: string): HTMLCollection {
         return new HTMLCollection(__bx_Document_getElementsByTagName(this.handle, qualifiedName))
     }
 
-    /// IDL operation getElementsByTagNameNS
+    /// Returns a list of elements with the given tag name belonging to the given namespace. The complete document is searched, including the root node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByTagNameNS)
     func getElementsByTagNameNS(namespace: option<string>, localName: string): HTMLCollection {
         return new HTMLCollection(__bx_Document_getElementsByTagNameNS(this.handle, namespace, localName))
     }
 
-    /// IDL operation getElementsByClassName
+    /// The **`getElementsByClassName`** method of Document interface returns an array-like object of all child elements which have all of the given class name(s).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByClassName)
     func getElementsByClassName(classNames: string): HTMLCollection {
         return new HTMLCollection(__bx_Document_getElementsByClassName(this.handle, classNames))
     }
 
-    /// IDL operation createElement
+    /// In an HTML document, the **`document.createElement()`** method creates the HTML element specified by localName, or an HTMLUnknownElement if localName isn't recognized.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElement)
     func createElement(localName: string, options: any): Element {
         return new Element(__bx_Document_createElement(this.handle, localName, options))
     }
 
-    /// IDL operation createElementNS
+    /// Creates an element with the specified namespace URI and qualified name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS)
     func createElementNS(namespace: option<string>, qualifiedName: string, options: any): Element {
         return new Element(__bx_Document_createElementNS(this.handle, namespace, qualifiedName, options))
     }
 
-    /// IDL operation createDocumentFragment
+    /// Creates a new empty DocumentFragment into which DOM nodes can be added to build an offscreen DOM tree.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment)
     func createDocumentFragment(): DocumentFragment {
         return new DocumentFragment(__bx_Document_createDocumentFragment(this.handle))
     }
 
-    /// IDL operation createTextNode
+    /// Creates a new Text node. This method can be used to escape HTML characters.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createTextNode)
     func createTextNode(data: string): Text {
         return new Text(__bx_Document_createTextNode(this.handle, data))
     }
 
-    /// IDL operation createCDATASection
+    /// **`createCDATASection()`** creates a new CDATA section node, and returns it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createCDATASection)
     func createCDATASection(data: string): any {
         return __bx_Document_createCDATASection(this.handle, data)
     }
 
-    /// IDL operation createComment
+    /// **`createComment()`** creates a new comment node, and returns it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createComment)
     func createComment(data: string): Comment {
         return new Comment(__bx_Document_createComment(this.handle, data))
     }
 
-    /// IDL operation createProcessingInstruction
+    /// **`createProcessingInstruction()`** generates a new processing instruction node and returns it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createProcessingInstruction)
     func createProcessingInstruction(target: string, data: string): any {
         return __bx_Document_createProcessingInstruction(this.handle, target, data)
     }
 
-    /// IDL operation importNode
+    /// The **`importNode()`** method of the Document interface creates a copy of a Node or DocumentFragment from another document, to be inserted into the current document later.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/importNode)
     func importNode(node: Node, options: any): Node {
         return new Node(__bx_Document_importNode(this.handle, node, options))
     }
 
-    /// IDL operation adoptNode
+    /// **`Document.adoptNode()`** transfers a node from another document into the method's document. The adopted node and its subtree are removed from their original document (if any), and their ownerDocument is changed to the current document. The node can then be inserted into the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/adoptNode)
     func adoptNode(node: Node): Node {
         return new Node(__bx_Document_adoptNode(this.handle, node))
     }
 
-    /// IDL operation createAttribute
+    /// The **`Document.createAttribute()`** method creates a new attribute node, and returns it. The object created is a node implementing the Attr interface. The DOM does not enforce what sort of attributes can be added to a particular element in this manner.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createAttribute)
     func createAttribute(localName: string): Attr {
         return new Attr(__bx_Document_createAttribute(this.handle, localName))
     }
 
-    /// IDL operation createAttributeNS
+    /// The **`Document.createAttributeNS()`** method creates a new attribute node with the specified namespace URI and qualified name, and returns it. The object created is a node implementing the Attr interface. The DOM does not enforce what sort of attributes can be added to a particular element in this manner.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createAttributeNS)
     func createAttributeNS(namespace: option<string>, qualifiedName: string): Attr {
         return new Attr(__bx_Document_createAttributeNS(this.handle, namespace, qualifiedName))
     }
 
-    /// IDL operation createEvent
+    /// Creates an event of the type specified. The returned object should be first initialized and can then be passed to EventTarget.dispatchEvent.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createEvent)
     func createEvent(interface_: string): Event {
         return new Event(__bx_Document_createEvent(this.handle, interface_))
     }
 
-    /// IDL operation createRange
+    /// The **`Document.createRange()`** method returns a new Range object whose start and end are offset 0 of the Document object on which it was called.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createRange)
     func createRange(): Range {
         return new Range(__bx_Document_createRange(this.handle))
     }
 
-    /// IDL operation createNodeIterator
+    /// The **`Document.createNodeIterator()`** method returns a new NodeIterator object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createNodeIterator)
     func createNodeIterator(root: Node, whatToShow: int, filter: any): any {
         return __bx_Document_createNodeIterator(this.handle, root, whatToShow, filter)
     }
 
-    /// IDL operation createTreeWalker
+    /// The **`Document.createTreeWalker()`** creator method returns a newly created TreeWalker object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createTreeWalker)
     func createTreeWalker(root: Node, whatToShow: int, filter: any): any {
         return __bx_Document_createTreeWalker(this.handle, root, whatToShow, filter)
     }
@@ -1634,22 +1756,29 @@ type Document {
         return __bx_Document_measureText(this.handle, text, styleMap)
     }
 
-    /// IDL attribute fullscreenEnabled: boolean
+    /// The read-only **`fullscreenEnabled`** property on the Document interface indicates whether or not fullscreen mode is available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/fullscreenEnabled)
     func fullscreenEnabled(): bool {
         return __bx_Document_get_fullscreenEnabled(this.handle)
     }
 
-    /// IDL attribute fullscreen: boolean
+    /// The obsolete Document interface's **`fullscreen`** read-only property reports whether or not the document is currently displaying content in fullscreen mode.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/fullscreen)
     func fullscreen(): bool {
         return __bx_Document_get_fullscreen(this.handle)
     }
 
-    /// IDL operation exitFullscreen
+    /// The Document method **`exitFullscreen()`** requests that the element on this document which is currently being presented in fullscreen mode be taken out of fullscreen mode, restoring the previous state of the screen. This usually reverses the effects of a previous call to Element.requestFullscreen().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/exitFullscreen)
     func exitFullscreen() {
         __bx_Document_exitFullscreen(this.handle)
     }
 
-    /// IDL attribute onfullscreenchange: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/fullscreenchange_event)
     func onfullscreenchange(): option<func(event: Event): any> {
         return __bx_Document_get_onfullscreenchange(this.handle)
     }
@@ -1658,7 +1787,7 @@ type Document {
         __bx_Document_set_onfullscreenchange(this.handle, v)
     }
 
-    /// IDL attribute onfullscreenerror: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/fullscreenerror_event)
     func onfullscreenerror(): option<func(event: Event): any> {
         return __bx_Document_get_onfullscreenerror(this.handle)
     }
@@ -1667,12 +1796,17 @@ type Document {
         __bx_Document_set_onfullscreenerror(this.handle, v)
     }
 
-    /// IDL attribute location: Location
+    /// The read-only **`location`** property of the Document interface returns a Location object, which contains information about the URL of the document and provides methods for changing that URL and loading another URL.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/location)
     func location(): option<Location> {
         return new Location(__bx_Document_get_location(this.handle))
     }
 
-    /// IDL attribute domain: USVString
+    /// The **`domain`** property of the Document interface gets/sets the domain portion of the origin of the current document, as used by the same-origin policy.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/domain)
     func domain(): string {
         return __bx_Document_get_domain(this.handle)
     }
@@ -1681,12 +1815,16 @@ type Document {
         __bx_Document_set_domain(this.handle, v)
     }
 
-    /// IDL attribute referrer: USVString
+    /// The **`Document.referrer`** property returns the URI of the page that linked to this page.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/referrer)
     func referrer(): string {
         return __bx_Document_get_referrer(this.handle)
     }
 
-    /// IDL attribute cookie: USVString
+    /// The Document property **`cookie`** lets you read and write cookies associated with the document. It serves as a getter and setter for the actual values of the cookies.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/cookie)
     func cookie(): string {
         return __bx_Document_get_cookie(this.handle)
     }
@@ -1695,17 +1833,23 @@ type Document {
         __bx_Document_set_cookie(this.handle, v)
     }
 
-    /// IDL attribute lastModified: DOMString
+    /// The **`lastModified`** property of the Document interface returns a string containing the date and local time on which the current document was last modified.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/lastModified)
     func lastModified(): string {
         return __bx_Document_get_lastModified(this.handle)
     }
 
-    /// IDL attribute readyState: DocumentReadyState
+    /// The **`Document.readyState`** property describes the loading state of the document. When the value of this property changes, a readystatechange event fires on the document object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/readyState)
     func readyState(): DocumentReadyState {
         return __bx_Document_get_readyState(this.handle)
     }
 
-    /// IDL attribute title: DOMString
+    /// The **`document.title`** property gets or sets the current title of the document. When present, it defaults to the value of the <title>.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/title)
     func title(): string {
         return __bx_Document_get_title(this.handle)
     }
@@ -1714,7 +1858,9 @@ type Document {
         __bx_Document_set_title(this.handle, v)
     }
 
-    /// IDL attribute dir: DOMString
+    /// The **`Document.dir`** property is a string representing the directionality of the text of the document, whether left to right (default) or right to left. Possible values are 'rtl', right to left, and 'ltr', left to right.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/dir)
     func dir(): string {
         return __bx_Document_get_dir(this.handle)
     }
@@ -1723,7 +1869,9 @@ type Document {
         __bx_Document_set_dir(this.handle, v)
     }
 
-    /// IDL attribute body: HTMLElement
+    /// The **`Document.body`** property represents the <body> or <frameset> node of the current document, or null if no such element exists.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/body)
     func body(): option<HTMLElement> {
         return new HTMLElement(__bx_Document_get_body(this.handle))
     }
@@ -1732,87 +1880,123 @@ type Document {
         __bx_Document_set_body(this.handle, v)
     }
 
-    /// IDL attribute head: HTMLHeadElement
+    /// The **`head`** read-only property of the Document interface returns the <head> element of the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/head)
     func head(): option<HTMLHeadElement> {
         return new HTMLHeadElement(__bx_Document_get_head(this.handle))
     }
 
-    /// IDL attribute images: HTMLCollection
+    /// The **`images`** read-only property of the Document interface returns a collection of the images in the current HTML document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/images)
     func images(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_images(this.handle))
     }
 
-    /// IDL attribute embeds: HTMLCollection
+    /// The **`embeds`** read-only property of the Document interface returns a list of the embedded <embed> elements within the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/embeds)
     func embeds(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_embeds(this.handle))
     }
 
-    /// IDL attribute plugins: HTMLCollection
+    /// The **`plugins`** read-only property of the Document interface returns an HTMLCollection object containing one or more HTMLEmbedElements representing the <embed> elements in the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/plugins)
     func plugins(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_plugins(this.handle))
     }
 
-    /// IDL attribute links: HTMLCollection
+    /// The **`links`** read-only property of the Document interface returns a collection of all <area> elements and <a> elements in a document with a value for the href attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/links)
     func links(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_links(this.handle))
     }
 
-    /// IDL attribute forms: HTMLCollection
+    /// The **`forms`** read-only property of the Document interface returns an HTMLCollection listing all the <form> elements contained in the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/forms)
     func forms(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_forms(this.handle))
     }
 
-    /// IDL attribute scripts: HTMLCollection
+    /// The **`scripts`** property of the Document interface returns a list of the <script> elements in the document. The returned object is an HTMLCollection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/scripts)
     func scripts(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_scripts(this.handle))
     }
 
-    /// IDL operation getElementsByName
+    /// The **`getElementsByName()`** method of the Document object returns a NodeList Collection of elements with a given name attribute in the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getElementsByName)
     func getElementsByName(elementName: string): NodeList {
         return new NodeList(__bx_Document_getElementsByName(this.handle, elementName))
     }
 
-    /// IDL attribute currentScript: HTMLOrSVGScriptElement
+    /// The **`Document.currentScript`** property returns the <script> element whose script is currently being processed and isn't a JavaScript module. (For modules use import.meta instead.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/currentScript)
     func currentScript(): any {
         return __bx_Document_get_currentScript(this.handle)
     }
 
-    /// IDL operation open
+    /// The **`Document.open()`** method opens a document for writing.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/open)
     func open(unused1: string, unused2: string): Document {
         return new Document(__bx_Document_open(this.handle, unused1, unused2))
     }
 
-    /// IDL operation open
+    /// The **`Document.open()`** method opens a document for writing.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/open)
     func open(url: string, name: string, features: string): any {
         return __bx_Document_open(this.handle, url, name, features)
     }
 
-    /// IDL operation close
+    /// The **`Document.close()`** method finishes writing to a document, opened with Document.open().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/close)
     func close() {
         __bx_Document_close(this.handle)
     }
 
-    /// IDL operation write
+    /// The **`write()`** method of the Document interface writes text in one or more TrustedHTML or string parameters to a document stream opened by document.open().
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/write)
     func write(text: any) {
         __bx_Document_write(this.handle, text)
     }
 
-    /// IDL operation writeln
+    /// The **`writeln()`** method of the Document interface writes text in one or more TrustedHTML or string parameters to a document stream opened by document.open(), followed by a newline character.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/writeln)
     func writeln(text: any) {
         __bx_Document_writeln(this.handle, text)
     }
 
-    /// IDL attribute defaultView: WindowProxy
+    /// In browsers, **`document.defaultView`** returns the window object associated with a document, or null if none is available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/defaultView)
     func defaultView(): any {
         return __bx_Document_get_defaultView(this.handle)
     }
 
-    /// IDL operation hasFocus
+    /// The **`hasFocus()`** method of the Document interface returns a boolean value indicating whether the document or any element inside the document has focus. This method can be used to determine whether the active element in a document has focus.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/hasFocus)
     func hasFocus(): bool {
         return __bx_Document_hasFocus(this.handle)
     }
 
-    /// IDL attribute designMode: DOMString
+    /// **`document.designMode`** controls whether the entire document is editable. Valid values are "on" and "off". According to the specification, this property is meant to default to "off". Firefox follows this standard. The earlier versions of Chrome and IE default to "inherit". Starting in Chrome 43, the default is "off" and "inherit" is no longer supported. In IE6-10, the value is capitalized.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/designMode)
     func designMode(): string {
         return __bx_Document_get_designMode(this.handle)
     }
@@ -1821,47 +2005,63 @@ type Document {
         __bx_Document_set_designMode(this.handle, v)
     }
 
-    /// IDL operation execCommand
+    /// The **`execCommand`** method implements multiple different commands. Some of them provide access to the clipboard, while others are for editing form inputs, contenteditable elements or entire documents (when switched to design mode).
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/execCommand)
     func execCommand(commandId: string, showUI: bool, value: string): bool {
         return __bx_Document_execCommand(this.handle, commandId, showUI, value)
     }
 
-    /// IDL operation queryCommandEnabled
+    /// The **`Document.queryCommandEnabled()`** method reports whether or not the specified editor command is enabled by the browser.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/queryCommandEnabled)
     func queryCommandEnabled(commandId: string): bool {
         return __bx_Document_queryCommandEnabled(this.handle, commandId)
     }
 
-    /// IDL operation queryCommandIndeterm
+    ///  @deprecated
     func queryCommandIndeterm(commandId: string): bool {
         return __bx_Document_queryCommandIndeterm(this.handle, commandId)
     }
 
-    /// IDL operation queryCommandState
+    /// The **`queryCommandState()`** method will tell you if the current selection has a certain Document.execCommand() command applied.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/queryCommandState)
     func queryCommandState(commandId: string): bool {
         return __bx_Document_queryCommandState(this.handle, commandId)
     }
 
-    /// IDL operation queryCommandSupported
+    /// The **`Document.queryCommandSupported()`** method reports whether or not the specified editor command is supported by the browser.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/queryCommandSupported)
     func queryCommandSupported(commandId: string): bool {
         return __bx_Document_queryCommandSupported(this.handle, commandId)
     }
 
-    /// IDL operation queryCommandValue
+    ///  @deprecated
     func queryCommandValue(commandId: string): string {
         return __bx_Document_queryCommandValue(this.handle, commandId)
     }
 
-    /// IDL attribute hidden: boolean
+    /// The **`Document.hidden`** read-only property returns a Boolean value indicating if the page is considered hidden or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/hidden)
     func hidden(): bool {
         return __bx_Document_get_hidden(this.handle)
     }
 
-    /// IDL attribute visibilityState: DocumentVisibilityState
+    /// The **`Document.visibilityState`** read-only property returns the visibility of the document. It can be used to check whether the document is in the background or in a minimized window, or is otherwise not visible to the user.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/visibilityState)
     func visibilityState(): DocumentVisibilityState {
         return __bx_Document_get_visibilityState(this.handle)
     }
 
-    /// IDL attribute onreadystatechange: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/readystatechange_event)
     func onreadystatechange(): option<func(event: Event): any> {
         return __bx_Document_get_onreadystatechange(this.handle)
     }
@@ -1870,7 +2070,7 @@ type Document {
         __bx_Document_set_onreadystatechange(this.handle, v)
     }
 
-    /// IDL attribute onvisibilitychange: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/visibilitychange_event)
     func onvisibilitychange(): option<func(event: Event): any> {
         return __bx_Document_get_onvisibilitychange(this.handle)
     }
@@ -1879,7 +2079,10 @@ type Document {
         __bx_Document_set_onvisibilitychange(this.handle, v)
     }
 
-    /// IDL attribute fgColor: DOMString
+    /// **`fgColor`** gets/sets the foreground color, or text color, of the current document.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/fgColor)
     func fgColor(): string {
         return __bx_Document_get_fgColor(this.handle)
     }
@@ -1888,7 +2091,10 @@ type Document {
         __bx_Document_set_fgColor(this.handle, v)
     }
 
-    /// IDL attribute linkColor: DOMString
+    /// The **`Document.linkColor`** property gets/sets the color of links within the document.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/linkColor)
     func linkColor(): string {
         return __bx_Document_get_linkColor(this.handle)
     }
@@ -1897,7 +2103,10 @@ type Document {
         __bx_Document_set_linkColor(this.handle, v)
     }
 
-    /// IDL attribute vlinkColor: DOMString
+    /// The **`Document.vlinkColor`** property gets/sets the color of links that the user has visited in the document.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/vlinkColor)
     func vlinkColor(): string {
         return __bx_Document_get_vlinkColor(this.handle)
     }
@@ -1906,7 +2115,10 @@ type Document {
         __bx_Document_set_vlinkColor(this.handle, v)
     }
 
-    /// IDL attribute alinkColor: DOMString
+    /// Returns or sets the color of an active link in the document body. A link is active during the time between mousedown and mouseup events.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/alinkColor)
     func alinkColor(): string {
         return __bx_Document_get_alinkColor(this.handle)
     }
@@ -1915,7 +2127,10 @@ type Document {
         __bx_Document_set_alinkColor(this.handle, v)
     }
 
-    /// IDL attribute bgColor: DOMString
+    /// The deprecated **`bgColor`** property gets or sets the background color of the current document.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/bgColor)
     func bgColor(): string {
         return __bx_Document_get_bgColor(this.handle)
     }
@@ -1924,32 +2139,44 @@ type Document {
         __bx_Document_set_bgColor(this.handle, v)
     }
 
-    /// IDL attribute anchors: HTMLCollection
+    /// The **`anchors`** read-only property of the Document interface returns a list of all of the anchors in the document.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/anchors)
     func anchors(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_anchors(this.handle))
     }
 
-    /// IDL attribute applets: HTMLCollection
+    /// The **`applets`** property of the Document returns an empty HTMLCollection. This property is kept only for compatibility reasons; in older versions of browsers, it returned a list of the applets within a document.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/applets)
     func applets(): HTMLCollection {
         return new HTMLCollection(__bx_Document_get_applets(this.handle))
     }
 
-    /// IDL operation clear
+    /// The **`Document.clear()`** method does nothing, but doesn't raise any error.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/clear)
     func clear() {
         __bx_Document_clear(this.handle)
     }
 
-    /// IDL operation captureEvents
+    ///  @deprecated
     func captureEvents() {
         __bx_Document_captureEvents(this.handle)
     }
 
-    /// IDL operation releaseEvents
+    ///  @deprecated
     func releaseEvents() {
         __bx_Document_releaseEvents(this.handle)
     }
 
-    /// IDL attribute all: HTMLAllCollection
+    /// The Document interface's read-only **`all`** property returns an HTMLAllCollection rooted at the document node.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/all)
     func all(): any {
         return __bx_Document_get_all(this.handle)
     }
@@ -1982,17 +2209,21 @@ type Document {
         return __bx_Document_get_permissionsPolicy(this.handle)
     }
 
-    /// IDL attribute pictureInPictureEnabled: boolean
+    /// The read-only **`pictureInPictureEnabled`** property of the Document interface indicates whether or not picture-in-picture mode is available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/pictureInPictureEnabled)
     func pictureInPictureEnabled(): bool {
         return __bx_Document_get_pictureInPictureEnabled(this.handle)
     }
 
-    /// IDL operation exitPictureInPicture
+    /// The **`exitPictureInPicture()`** method of the Document interface requests that a video contained in this document, which is currently floating, be taken out of picture-in-picture mode, restoring the previous state of the screen. This usually reverses the effects of a previous call to HTMLVideoElement.requestPictureInPicture().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/exitPictureInPicture)
     func exitPictureInPicture() {
         __bx_Document_exitPictureInPicture(this.handle)
     }
 
-    /// IDL attribute onpointerlockchange: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/pointerlockchange_event)
     func onpointerlockchange(): option<func(event: Event): any> {
         return __bx_Document_get_onpointerlockchange(this.handle)
     }
@@ -2001,7 +2232,7 @@ type Document {
         __bx_Document_set_onpointerlockchange(this.handle, v)
     }
 
-    /// IDL attribute onpointerlockerror: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/pointerlockerror_event)
     func onpointerlockerror(): option<func(event: Event): any> {
         return __bx_Document_get_onpointerlockerror(this.handle)
     }
@@ -2010,7 +2241,9 @@ type Document {
         __bx_Document_set_onpointerlockerror(this.handle, v)
     }
 
-    /// IDL operation exitPointerLock
+    /// The **`exitPointerLock()`** method of the Document interface asynchronously releases a pointer lock previously requested through Element.requestPointerLock.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/exitPointerLock)
     func exitPointerLock() {
         __bx_Document_exitPointerLock(this.handle)
     }
@@ -2034,27 +2267,38 @@ type Document {
         return __bx_Document_hasUnpartitionedCookieAccess(this.handle)
     }
 
-    /// IDL attribute fragmentDirective: FragmentDirective
+    /// The **`fragmentDirective`** read-only property of the Document interface returns the FragmentDirective for the current document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/fragmentDirective)
     func fragmentDirective(): any {
         return __bx_Document_get_fragmentDirective(this.handle)
     }
 
-    /// IDL operation getSelection
+    /// The **`getSelection()`** method of the Document interface returns the Selection object associated with this document, representing the range of text selected by the user, or the current position of the caret.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/getSelection)
     func getSelection(): any {
         return __bx_Document_getSelection(this.handle)
     }
 
-    /// IDL operation hasStorageAccess
+    /// The **`hasStorageAccess()`** method of the Document interface returns a Promise that resolves with a boolean value indicating whether the document has access to third-party, unpartitioned cookies.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/hasStorageAccess)
     func hasStorageAccess(): bool {
         return __bx_Document_hasStorageAccess(this.handle)
     }
 
-    /// IDL operation requestStorageAccess
+    /// The **`requestStorageAccess()`** method of the Document interface allows content loaded in a third-party context (i.e., embedded in an <iframe>) to request access to third-party cookies and unpartitioned state. This is relevant to user agents that, by default, block access to third-party, unpartitioned cookies to improve privacy (e.g., to prevent tracking), and is part of the Storage Access API.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/requestStorageAccess)
     func requestStorageAccess() {
         __bx_Document_requestStorageAccess(this.handle)
     }
 
-    /// IDL attribute rootElement: SVGSVGElement
+    /// **`Document.rootElement`** returns the Element that is the root element of the document if it is an <svg> element, otherwise null. It is deprecated in favor of Document.documentElement, which returns the root element for all documents.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/rootElement)
     func rootElement(): option<SVGSVGElement> {
         return new SVGSVGElement(__bx_Document_get_rootElement(this.handle))
     }
@@ -2069,7 +2313,9 @@ type Document {
         return __bx_Document_hasRedemptionRecord(this.handle, issuer)
     }
 
-    /// IDL attribute timeline: DocumentTimeline
+    /// The **`timeline`** readonly property of the Document interface represents the default timeline of the current document. This timeline is a special instance of DocumentTimeline.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/timeline)
     func timeline(): any {
         return __bx_Document_get_timeline(this.handle)
     }
@@ -2084,12 +2330,16 @@ type Document {
         return __bx_Document_get_namedFlows(this.handle)
     }
 
-    /// IDL operation startViewTransition
+    /// The **`startViewTransition()`** method of the Document interface starts a new same-document (SPA) view transition and returns a ViewTransition object to represent it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/startViewTransition)
     func startViewTransition(callbackOptions: any): any {
         return __bx_Document_startViewTransition(this.handle, callbackOptions)
     }
 
-    /// IDL attribute activeViewTransition: ViewTransition
+    /// The **`activeViewTransition`** read-only property of the Document interface returns a ViewTransition instance representing the view transition currently active on the document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/activeViewTransition)
     func activeViewTransition(): any {
         return __bx_Document_get_activeViewTransition(this.handle)
     }
@@ -2104,12 +2354,16 @@ type Document {
         return __bx_Document_elementsFromPoint(this.handle, x, y)
     }
 
-    /// IDL operation caretPositionFromPoint
+    /// The **`caretPositionFromPoint()`** method of the Document interface returns a CaretPosition object, containing the DOM node, along with the caret and caret's character offset within that node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/caretPositionFromPoint)
     func caretPositionFromPoint(x: float, y: float, options: CaretPositionFromPointOptions): any {
         return __bx_Document_caretPositionFromPoint(this.handle, x, y, options)
     }
 
-    /// IDL attribute scrollingElement: Element
+    /// The **`scrollingElement`** read-only property of the Document interface returns a reference to the Element that scrolls the document. In standards mode, this is the root element of the document, document.documentElement.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/scrollingElement)
     func scrollingElement(): option<Element> {
         return new Element(__bx_Document_get_scrollingElement(this.handle))
     }
@@ -2139,7 +2393,7 @@ type Document {
         return new DOMPoint(__bx_Document_convertPointFromNode(this.handle, point, from, options))
     }
 
-    /// IDL operation getElementById
+    ///  The **`getElementById()`** method of the Document interface returns an Element object representing the element whose id property matches the specified string. Since element IDs are required to be unique if specified, they're a useful way to get access to a specific element quickly.
     func getElementById(elementId: string): option<Element> {
         return new Element(__bx_Document_getElementById(this.handle, elementId))
     }
@@ -3209,12 +3463,18 @@ type Document {
     }
 }
 
-/// Document factory - WebIDL constructor binding.
+/// Constructor for Document.
+/// 
+/// The **`Document`** interface represents any web page loaded in the browser and serves as an entry point into the web page's content, which is the DOM tree.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document)
 func newDocument(): Document {
     return new Document(__bx_Document_construct())
 }
 
-/// Document.parseHTMLUnsafe - WebIDL static method.
+/// The **`parseHTMLUnsafe()`** static method of the Document object is used to parse HTML input, optionally filtering unwanted HTML elements and attributes, in order to create a new Document instance.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/parseHTMLUnsafe_static)
 func DocumentParseHTMLUnsafe(html: any, options: ParseHTMLUnsafeOptions): Document {
     return new Document(__bx_Document_static_parseHTMLUnsafe(html, options))
 }
@@ -4451,7 +4711,9 @@ extern {
 }
 
 /// inherits Node
-/// DocumentFragment - generated WebIDL binding. From dom spec.
+/// The **`DocumentFragment`** interface represents a minimal document object that has no parent.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DocumentFragment)
 type DocumentFragment {
     handle: any = none
     private _iterCursor: int = 0
@@ -4557,7 +4819,7 @@ type DocumentFragment {
         __bx_DocumentFragment_set_nodeValue(this.handle, v)
     }
 
-    /// IDL attribute textContent: DOMString
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent)
     func textContent(): option<string> {
         return __bx_DocumentFragment_get_textContent(this.handle)
     }
@@ -4631,7 +4893,7 @@ type DocumentFragment {
         return new Node(__bx_DocumentFragment_removeChild(this.handle, child))
     }
 
-    /// IDL operation getElementById
+    ///  The **`getElementById()`** method of the DocumentFragment returns an Element object representing the element whose id property matches the specified string. Since element IDs are required to be unique if specified, they're a useful way to get access to a specific element quickly.
     func getElementById(elementId: string): option<Element> {
         return new Element(__bx_DocumentFragment_getElementById(this.handle, elementId))
     }
@@ -4687,7 +4949,11 @@ type DocumentFragment {
     }
 }
 
-/// DocumentFragment factory - WebIDL constructor binding.
+/// Constructor for DocumentFragment.
+/// 
+/// The **`DocumentFragment`** interface represents a minimal document object that has no parent.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DocumentFragment)
 func newDocumentFragment(): DocumentFragment {
     return new DocumentFragment(__bx_DocumentFragment_construct())
 }
@@ -4836,24 +5102,33 @@ extern {
     }
 }
 
-/// DOMException - generated WebIDL binding. From webidl spec.
+/// The **`DOMException`** interface represents an abnormal event (called an exception) that occurs as a result of calling a method or accessing a property of a web API. This is how error conditions are described in web APIs.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMException)
 type DOMException {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute name: DOMString
+    /// The **`name`** read-only property of the DOMException interface returns a string that contains one of the strings associated with an error name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMException/name)
     func name(): string {
         return __bx_DOMException_get_name(this.handle)
     }
 
-    /// IDL attribute message: DOMString
+    /// The **`message`** read-only property of the DOMException interface returns a string representing a message or description associated with the given error name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMException/message)
     func message(): string {
         return __bx_DOMException_get_message(this.handle)
     }
 
-    /// IDL attribute code: unsigned short
+    /// The **`code`** read-only property of the DOMException interface returns one of the legacy error code constants, or 0 if none match.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMException/code)
     func code(): int {
         return __bx_DOMException_get_code(this.handle)
     }
@@ -4910,7 +5185,11 @@ const DOMException_INVALID_NODE_TYPE_ERR: int = 24
 /// DOMException.DATA_CLONE_ERR - WebIDL const
 const DOMException_DATA_CLONE_ERR: int = 25
 
-/// DOMException factory - WebIDL constructor binding.
+/// Constructor for DOMException.
+/// 
+/// The **`DOMException`** interface represents an abnormal event (called an exception) that occurs as a result of calling a method or accessing a property of a web API. This is how error conditions are described in web APIs.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMException)
 func newDOMException(message: string, name: string): DOMException {
     return new DOMException(__bx_DOMException_construct(message, name))
 }
@@ -4930,29 +5209,40 @@ extern {
     }
 }
 
-/// DOMImplementation - generated WebIDL binding. From dom spec.
+/// The **`DOMImplementation`** interface represents an object providing methods which are not dependent on any particular document. Such an object is returned by the Document.implementation property.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMImplementation)
 type DOMImplementation {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL operation createDocumentType
+    /// The **`DOMImplementation.createDocumentType()`** method returns a DocumentType object which can either be used with DOMImplementation.createDocument upon document creation or can be put into the document via methods like Node.insertBefore() or Node.replaceChild().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMImplementation/createDocumentType)
     func createDocumentType(name: string, publicId: string, systemId: string): any {
         return __bx_DOMImplementation_createDocumentType(this.handle, name, publicId, systemId)
     }
 
-    /// IDL operation createDocument
+    /// The **`DOMImplementation.createDocument()`** method creates and returns an XMLDocument.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMImplementation/createDocument)
     func createDocument(namespace: option<string>, qualifiedName: string, doctype: any): any {
         return __bx_DOMImplementation_createDocument(this.handle, namespace, qualifiedName, doctype)
     }
 
-    /// IDL operation createHTMLDocument
+    /// The **`DOMImplementation.createHTMLDocument()`** method creates a new HTML Document.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMImplementation/createHTMLDocument)
     func createHTMLDocument(title: string): Document {
         return new Document(__bx_DOMImplementation_createHTMLDocument(this.handle, title))
     }
 
-    /// IDL operation hasFeature
+    /// The **`DOMImplementation.hasFeature()`** method returns a boolean flag indicating if a given feature is supported. It is deprecated and modern browsers return true in all cases.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMImplementation/hasFeature)
     func hasFeature(): bool {
         return __bx_DOMImplementation_hasFeature(this.handle)
     }
@@ -4973,7 +5263,9 @@ extern {
     }
 }
 
-/// DOMStringMap - generated WebIDL binding. From html spec.
+/// The **`DOMStringMap`** interface is used for the HTMLElement.dataset attribute, to represent data for custom attributes added to elements.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMStringMap)
 type DOMStringMap {
     handle: any = none
     private _iterCursor: int = 0
@@ -5000,54 +5292,74 @@ extern {
     }
 }
 
-/// DOMTokenList - generated WebIDL binding. From dom spec.
+/// The **`DOMTokenList`** interface represents a set of space-separated tokens. Such a set is returned by Element.classList or HTMLLinkElement.relList, and many others.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList)
 type DOMTokenList {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute length: unsigned long
+    /// The read-only **`length`** property of the DOMTokenList interface is an integer representing the number of objects stored in the object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/length)
     func length(): int {
         return __bx_DOMTokenList_get_length(this.handle)
     }
 
-    /// IDL operation item
+    /// The **`item()`** method of the DOMTokenList interface returns an item in the list, determined by its position in the list, its index.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/item)
     func item(index: int): option<string> {
         return __bx_DOMTokenList_item(this.handle, index)
     }
 
-    /// IDL operation contains
+    /// The **`contains()`** method of the DOMTokenList interface returns a boolean value — true if the underlying list contains the given token, otherwise false.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/contains)
     func contains(token: string): bool {
         return __bx_DOMTokenList_contains(this.handle, token)
     }
 
-    /// IDL operation add
+    /// The **`add()`** method of the DOMTokenList interface adds the given tokens to the list, omitting any that are already present.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/add)
     func add(tokens: string) {
         __bx_DOMTokenList_add(this.handle, tokens)
     }
 
-    /// IDL operation remove
+    /// The **`remove()`** method of the DOMTokenList interface removes the specified tokens from the list.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/remove)
     func remove(tokens: string) {
         __bx_DOMTokenList_remove(this.handle, tokens)
     }
 
-    /// IDL operation toggle
+    /// The **`toggle()`** method of the DOMTokenList interface removes an existing token from the list and returns false. If the token doesn't exist it's added and the function returns true.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/toggle)
     func toggle(token: string, force: bool): bool {
         return __bx_DOMTokenList_toggle(this.handle, token, force)
     }
 
-    /// IDL operation replace
+    /// The **`replace()`** method of the DOMTokenList interface replaces an existing token with a new token. If the first token doesn't exist, replace() returns false immediately, without adding the new token to the token list.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/replace)
     func replace(token: string, newToken: string): bool {
         return __bx_DOMTokenList_replace(this.handle, token, newToken)
     }
 
-    /// IDL operation supports
+    /// The **`supports()`** method of the DOMTokenList interface returns true if a given token is in the associated attribute's supported tokens. This method is intended to support feature detection.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/supports)
     func supports(token: string): bool {
         return __bx_DOMTokenList_supports(this.handle, token)
     }
 
-    /// IDL attribute value: DOMString
+    /// The **`value`** property of the DOMTokenList interface is a stringifier that returns the value of the list serialized as a string, or clears and sets the list to the given value.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/value)
     func value(): string {
         return __bx_DOMTokenList_get_value(this.handle)
     }
@@ -5113,7 +5425,9 @@ extern {
 }
 
 /// inherits Node
-/// Element - generated WebIDL binding. From dom spec.
+/// **`Element`** is the most general base class from which all element objects (i.e., objects that represent elements) in a Document inherit. It only has methods and properties common to all kinds of elements. More specific classes inherit from Element.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element)
 type Element {
     handle: any = none
     private _iterCursor: int = 0
@@ -5219,7 +5533,7 @@ type Element {
         __bx_Element_set_nodeValue(this.handle, v)
     }
 
-    /// IDL attribute textContent: DOMString
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent)
     func textContent(): option<string> {
         return __bx_Element_get_textContent(this.handle)
     }
@@ -5293,27 +5607,37 @@ type Element {
         return new Node(__bx_Element_removeChild(this.handle, child))
     }
 
-    /// IDL attribute namespaceURI: DOMString
+    /// The **`Element.namespaceURI`** read-only property returns the namespace URI of the element, or null if the element is not in a namespace.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/namespaceURI)
     func namespaceURI(): option<string> {
         return __bx_Element_get_namespaceURI(this.handle)
     }
 
-    /// IDL attribute prefix: DOMString
+    /// The **`Element.prefix`** read-only property returns the namespace prefix of the specified element, or null if no prefix is specified.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/prefix)
     func prefix(): option<string> {
         return __bx_Element_get_prefix(this.handle)
     }
 
-    /// IDL attribute localName: DOMString
+    /// The **`Element.localName`** read-only property returns the local part of the qualified name of an element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/localName)
     func localName(): string {
         return __bx_Element_get_localName(this.handle)
     }
 
-    /// IDL attribute tagName: DOMString
+    /// The **`tagName`** read-only property of the Element interface returns the tag name of the element on which it's called.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/tagName)
     func tagName(): string {
         return __bx_Element_get_tagName(this.handle)
     }
 
-    /// IDL attribute id: DOMString
+    /// The **`id`** property of the Element interface represents the element's identifier, reflecting the id global attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/id)
     func id(): string {
         return __bx_Element_get_id(this.handle)
     }
@@ -5322,7 +5646,9 @@ type Element {
         __bx_Element_set_id(this.handle, v)
     }
 
-    /// IDL attribute className: DOMString
+    /// The **`className`** property of the Element interface gets and sets the value of the class attribute of the specified element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/className)
     func className(): string {
         return __bx_Element_get_className(this.handle)
     }
@@ -5331,12 +5657,16 @@ type Element {
         __bx_Element_set_className(this.handle, v)
     }
 
-    /// IDL attribute classList: DOMTokenList
+    /// The read-only **`classList`** property of the Element interface contains a live DOMTokenList collection representing the class attribute of the element. This can then be used to manipulate the class list.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/classList)
     func classList(): DOMTokenList {
         return new DOMTokenList(__bx_Element_get_classList(this.handle))
     }
 
-    /// IDL attribute slot: DOMString
+    /// The **`slot`** property of the Element interface returns the name of the shadow DOM slot the element is inserted in.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/slot)
     func slot(): string {
         return __bx_Element_get_slot(this.handle)
     }
@@ -5345,97 +5675,135 @@ type Element {
         __bx_Element_set_slot(this.handle, v)
     }
 
-    /// IDL operation hasAttributes
+    /// The **`hasAttributes()`** method of the Element interface returns a boolean value indicating whether the current element has any attributes or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/hasAttributes)
     func hasAttributes(): bool {
         return __bx_Element_hasAttributes(this.handle)
     }
 
-    /// IDL attribute attributes: NamedNodeMap
+    /// The **`Element.attributes`** property returns a live collection of all attribute nodes registered to the specified node. It is a NamedNodeMap, not an Array, so it has no Array methods and the Attr nodes' indexes may differ among browsers. To be more specific, attributes is a key/value pair of strings that represents any information regarding that attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/attributes)
     func attributes(): NamedNodeMap {
         return new NamedNodeMap(__bx_Element_get_attributes(this.handle))
     }
 
-    /// IDL operation getAttributeNames
+    /// The **`getAttributeNames()`** method of the Element interface returns the attribute names of the element as an Array of strings. If the element has no attributes it returns an empty array.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNames)
     func getAttributeNames(): []string {
         return __bx_Element_getAttributeNames(this.handle)
     }
 
-    /// IDL operation getAttribute
+    /// The **`getAttribute()`** method of the Element interface returns the value of a specified attribute on the element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttribute)
     func getAttribute(qualifiedName: string): option<string> {
         return __bx_Element_getAttribute(this.handle, qualifiedName)
     }
 
-    /// IDL operation getAttributeNS
+    /// The **`getAttributeNS()`** method of the Element interface returns the string value of the attribute with the specified namespace and name. If the named attribute does not exist, the value returned will either be null or "" (the empty string); see Notes for details.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNS)
     func getAttributeNS(namespace: option<string>, localName: string): option<string> {
         return __bx_Element_getAttributeNS(this.handle, namespace, localName)
     }
 
-    /// IDL operation setAttribute
+    /// The **`setAttribute()`** method of the Element interface sets the value of an attribute on the specified element. If the attribute already exists, the value is updated; otherwise a new attribute is added with the specified name and value.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setAttribute)
     func setAttribute(qualifiedName: string, value: any) {
         __bx_Element_setAttribute(this.handle, qualifiedName, value)
     }
 
-    /// IDL operation setAttributeNS
+    /// The **`setAttributeNS()`** method of the Element interface adds a new attribute or changes the value of an attribute with the given namespace and name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setAttributeNS)
     func setAttributeNS(namespace: option<string>, qualifiedName: string, value: any) {
         __bx_Element_setAttributeNS(this.handle, namespace, qualifiedName, value)
     }
 
-    /// IDL operation removeAttribute
+    /// The Element method **`removeAttribute()`** removes the attribute with the specified name from the element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/removeAttribute)
     func removeAttribute(qualifiedName: string) {
         __bx_Element_removeAttribute(this.handle, qualifiedName)
     }
 
-    /// IDL operation removeAttributeNS
+    /// The **`removeAttributeNS()`** method of the Element interface removes the specified attribute with the specified namespace from an element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/removeAttributeNS)
     func removeAttributeNS(namespace: option<string>, localName: string) {
         __bx_Element_removeAttributeNS(this.handle, namespace, localName)
     }
 
-    /// IDL operation toggleAttribute
+    /// The **`toggleAttribute()`** method of the Element interface toggles a Boolean attribute (removing it if it is present and adding it if it is not present) on the given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/toggleAttribute)
     func toggleAttribute(qualifiedName: string, force: bool): bool {
         return __bx_Element_toggleAttribute(this.handle, qualifiedName, force)
     }
 
-    /// IDL operation hasAttribute
+    /// The **`Element.hasAttribute()`** method returns a Boolean value indicating whether the specified element has the specified attribute or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/hasAttribute)
     func hasAttribute(qualifiedName: string): bool {
         return __bx_Element_hasAttribute(this.handle, qualifiedName)
     }
 
-    /// IDL operation hasAttributeNS
+    /// The **`hasAttributeNS()`** method of the Element interface returns a boolean value indicating whether the current element has the specified attribute with the specified namespace.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/hasAttributeNS)
     func hasAttributeNS(namespace: option<string>, localName: string): bool {
         return __bx_Element_hasAttributeNS(this.handle, namespace, localName)
     }
 
-    /// IDL operation getAttributeNode
+    /// Returns the specified attribute of the specified element, as an Attr node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNode)
     func getAttributeNode(qualifiedName: string): option<Attr> {
         return new Attr(__bx_Element_getAttributeNode(this.handle, qualifiedName))
     }
 
-    /// IDL operation getAttributeNodeNS
+    /// The **`getAttributeNodeNS()`** method of the Element interface returns the namespaced Attr node of an element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNodeNS)
     func getAttributeNodeNS(namespace: option<string>, localName: string): option<Attr> {
         return new Attr(__bx_Element_getAttributeNodeNS(this.handle, namespace, localName))
     }
 
-    /// IDL operation setAttributeNode
+    /// The **`setAttributeNode()`** method of the Element interface adds a new Attr node to the specified element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setAttributeNode)
     func setAttributeNode(attr: Attr): option<Attr> {
         return new Attr(__bx_Element_setAttributeNode(this.handle, attr))
     }
 
-    /// IDL operation setAttributeNodeNS
+    /// The **`setAttributeNodeNS()`** method of the Element interface adds a new namespaced Attr node to an element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setAttributeNodeNS)
     func setAttributeNodeNS(attr: Attr): option<Attr> {
         return new Attr(__bx_Element_setAttributeNodeNS(this.handle, attr))
     }
 
-    /// IDL operation removeAttributeNode
+    /// The **`removeAttributeNode()`** method of the Element interface removes the specified Attr node from the element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/removeAttributeNode)
     func removeAttributeNode(attr: Attr): Attr {
         return new Attr(__bx_Element_removeAttributeNode(this.handle, attr))
     }
 
-    /// IDL operation attachShadow
+    /// The **`Element.attachShadow()`** method attaches a shadow DOM tree to the specified element and returns a reference to its ShadowRoot.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/attachShadow)
     func attachShadow(init: ShadowRootInit): any {
         return __bx_Element_attachShadow(this.handle, init)
     }
 
-    /// IDL attribute shadowRoot: ShadowRoot
+    /// The **`Element.shadowRoot`** read-only property represents the shadow root hosted by the element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/shadowRoot)
     func shadowRoot(): any {
         return __bx_Element_get_shadowRoot(this.handle)
     }
@@ -5445,42 +5813,58 @@ type Element {
         return __bx_Element_get_customElementRegistry(this.handle)
     }
 
-    /// IDL operation closest
+    /// The **`closest()`** method of the Element interface traverses the element and its parents (heading toward the document root) until it finds a node that matches the specified CSS selector.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/closest)
     func closest(selectors: string): option<Element> {
         return new Element(__bx_Element_closest(this.handle, selectors))
     }
 
-    /// IDL operation matches
+    /// The **`matches()`** method of the Element interface tests whether the element would be selected by the specified CSS selector.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/matches)
     func matches(selectors: string): bool {
         return __bx_Element_matches(this.handle, selectors)
     }
 
-    /// IDL operation webkitMatchesSelector
+    /// @deprecated This is a legacy alias of `matches`.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/matches)
     func webkitMatchesSelector(selectors: string): bool {
         return __bx_Element_webkitMatchesSelector(this.handle, selectors)
     }
 
-    /// IDL operation getElementsByTagName
+    /// The **`Element.getElementsByTagName()`** method returns a live HTMLCollection of elements with the given tag name.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagName)
     func getElementsByTagName(qualifiedName: string): HTMLCollection {
         return new HTMLCollection(__bx_Element_getElementsByTagName(this.handle, qualifiedName))
     }
 
-    /// IDL operation getElementsByTagNameNS
+    /// The **`Element.getElementsByTagNameNS()`** method returns a live HTMLCollection of elements with the given tag name belonging to the given namespace. It is similar to Document.getElementsByTagNameNS, except that its search is restricted to descendants of the specified element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByTagNameNS)
     func getElementsByTagNameNS(namespace: option<string>, localName: string): HTMLCollection {
         return new HTMLCollection(__bx_Element_getElementsByTagNameNS(this.handle, namespace, localName))
     }
 
-    /// IDL operation getElementsByClassName
+    /// The Element method **`getElementsByClassName()`** returns a live HTMLCollection which contains every descendant element which has the specified class name or names.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getElementsByClassName)
     func getElementsByClassName(classNames: string): HTMLCollection {
         return new HTMLCollection(__bx_Element_getElementsByClassName(this.handle, classNames))
     }
 
-    /// IDL operation insertAdjacentElement
+    /// The **`insertAdjacentElement()`** method of the Element interface inserts a given element node at a given position relative to the element it is invoked upon.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/insertAdjacentElement)
     func insertAdjacentElement(where: string, element: Element): option<Element> {
         return new Element(__bx_Element_insertAdjacentElement(this.handle, where, element))
     }
 
-    /// IDL operation insertAdjacentText
+    /// The **`insertAdjacentText()`** method of the Element interface, given a relative position and a string, inserts a new text node at the given position relative to the element it is called from.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/insertAdjacentText)
     func insertAdjacentText(where: string, data: string) {
         __bx_Element_insertAdjacentText(this.handle, where, data)
     }
@@ -5494,12 +5878,14 @@ type Element {
         __bx_Element_set_elementTiming(this.handle, v)
     }
 
-    /// IDL operation requestFullscreen
+    /// The **`Element.requestFullscreen()`** method issues an asynchronous request to make the element be displayed in fullscreen mode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/requestFullscreen)
     func requestFullscreen(options: FullscreenOptions) {
         __bx_Element_requestFullscreen(this.handle, options)
     }
 
-    /// IDL attribute onfullscreenchange: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/fullscreenchange_event)
     func onfullscreenchange(): option<func(event: Event): any> {
         return __bx_Element_get_onfullscreenchange(this.handle)
     }
@@ -5508,7 +5894,7 @@ type Element {
         __bx_Element_set_onfullscreenchange(this.handle, v)
     }
 
-    /// IDL attribute onfullscreenerror: EventHandler
+    ///  [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/fullscreenerror_event)
     func onfullscreenerror(): option<func(event: Event): any> {
         return __bx_Element_get_onfullscreenerror(this.handle)
     }
@@ -5522,17 +5908,23 @@ type Element {
         __bx_Element_setHTML(this.handle, html, options)
     }
 
-    /// IDL operation setHTMLUnsafe
+    /// The **`setHTMLUnsafe()`** method of the Element interface is used to parse HTML input into a DocumentFragment, optionally filtering out unwanted elements and attributes, and those that don't belong in the context, and then using it to replace the element's subtree in the DOM.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setHTMLUnsafe)
     func setHTMLUnsafe(html: any, options: SetHTMLUnsafeOptions) {
         __bx_Element_setHTMLUnsafe(this.handle, html, options)
     }
 
-    /// IDL operation getHTML
+    /// The **`getHTML()`** method of the Element interface is used to serialize an element's DOM to an HTML string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getHTML)
     func getHTML(options: GetHTMLOptions): string {
         return __bx_Element_getHTML(this.handle, options)
     }
 
-    /// IDL attribute innerHTML: [object Object],[object Object]
+    /// The **`innerHTML`** property of the Element interface gets or sets the HTML or XML markup contained within the element, omitting any shadow roots in both cases.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/innerHTML)
     func innerHTML(): any {
         return __bx_Element_get_innerHTML(this.handle)
     }
@@ -5541,7 +5933,9 @@ type Element {
         __bx_Element_set_innerHTML(this.handle, v)
     }
 
-    /// IDL attribute outerHTML: [object Object],[object Object]
+    /// The **`outerHTML`** attribute of the Element interface gets or sets the HTML or XML markup of the element and its descendants, omitting any shadow roots in both cases.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/outerHTML)
     func outerHTML(): any {
         return __bx_Element_get_outerHTML(this.handle)
     }
@@ -5550,27 +5944,37 @@ type Element {
         __bx_Element_set_outerHTML(this.handle, v)
     }
 
-    /// IDL operation insertAdjacentHTML
+    /// The **`insertAdjacentHTML()`** method of the Element interface parses the specified input as HTML or XML and inserts the resulting nodes into the DOM tree at a specified position.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/insertAdjacentHTML)
     func insertAdjacentHTML(position: string, string_: any) {
         __bx_Element_insertAdjacentHTML(this.handle, position, string_)
     }
 
-    /// IDL operation setPointerCapture
+    /// The **`setPointerCapture()`** method of the Element interface is used to designate a specific element as the capture target of future pointer events. Subsequent events for the pointer will be targeted at the capture element until capture is released (via Element.releasePointerCapture() or the pointerup event is fired).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/setPointerCapture)
     func setPointerCapture(pointerId: int) {
         __bx_Element_setPointerCapture(this.handle, pointerId)
     }
 
-    /// IDL operation releasePointerCapture
+    /// The **`releasePointerCapture()`** method of the Element interface releases (stops) pointer capture that was previously set for a specific (PointerEvent) pointer.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/releasePointerCapture)
     func releasePointerCapture(pointerId: int) {
         __bx_Element_releasePointerCapture(this.handle, pointerId)
     }
 
-    /// IDL operation hasPointerCapture
+    /// The **`hasPointerCapture()`** method of the Element interface checks whether the element on which it is invoked has pointer capture for the pointer identified by the given pointer ID.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/hasPointerCapture)
     func hasPointerCapture(pointerId: int): bool {
         return __bx_Element_hasPointerCapture(this.handle, pointerId)
     }
 
-    /// IDL operation requestPointerLock
+    /// The **`requestPointerLock()`** method of the Element interface lets you asynchronously ask for the pointer to be locked on the given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/requestPointerLock)
     func requestPointerLock(options: PointerLockOptions) {
         __bx_Element_requestPointerLock(this.handle, options)
     }
@@ -5613,12 +6017,16 @@ type Element {
         return __bx_Element_pseudo(this.handle, type_)
     }
 
-    /// IDL attribute part: DOMTokenList
+    /// The read-only **`part`** property of the Element interface contains a DOMTokenList object representing the part identifier(s) of the element. It reflects the element's part content attribute. These can be used to style parts of a shadow DOM, via the ::part pseudo-element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/part)
     func part(): DOMTokenList {
         return new DOMTokenList(__bx_Element_get_part(this.handle))
     }
 
-    /// IDL operation computedStyleMap
+    /// The **`computedStyleMap()`** method of the Element interface returns a StylePropertyMapReadOnly interface which provides a read-only representation of a CSS declaration block that is an alternative to CSSStyleDeclaration.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/computedStyleMap)
     func computedStyleMap(): any {
         return __bx_Element_computedStyleMap(this.handle)
     }
@@ -5633,57 +6041,79 @@ type Element {
         return __bx_Element_get_activeViewTransition(this.handle)
     }
 
-    /// IDL operation getClientRects
+    /// The **`getClientRects()`** method of the Element interface returns a collection of DOMRect objects that indicate the bounding rectangles for each CSS border box in a client.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getClientRects)
     func getClientRects(): any {
         return __bx_Element_getClientRects(this.handle)
     }
 
-    /// IDL operation getBoundingClientRect
+    /// The **`Element.getBoundingClientRect()`** method returns a DOMRect object providing information about the size of an element and its position relative to the viewport.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getBoundingClientRect)
     func getBoundingClientRect(): DOMRect {
         return new DOMRect(__bx_Element_getBoundingClientRect(this.handle))
     }
 
-    /// IDL operation checkVisibility
+    /// The **`checkVisibility()`** method of the Element interface checks whether the element is visible.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/checkVisibility)
     func checkVisibility(options: CheckVisibilityOptions): bool {
         return __bx_Element_checkVisibility(this.handle, options)
     }
 
-    /// IDL operation scrollIntoView
+    /// The Element interface's **`scrollIntoView()`** method scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollIntoView)
     func scrollIntoView(arg: any) {
         __bx_Element_scrollIntoView(this.handle, arg)
     }
 
-    /// IDL operation scroll
+    /// The **`scroll()`** method of the Element interface scrolls the element to a particular set of coordinates inside a given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scroll)
     func scroll(options: ScrollToOptions) {
         __bx_Element_scroll(this.handle, options)
     }
 
-    /// IDL operation scroll
+    /// The **`scroll()`** method of the Element interface scrolls the element to a particular set of coordinates inside a given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scroll)
     func scroll(x: float, y: float) {
         __bx_Element_scroll(this.handle, x, y)
     }
 
-    /// IDL operation scrollTo
+    /// The **`scrollTo()`** method of the Element interface scrolls to a particular set of coordinates inside a given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollTo)
     func scrollTo(options: ScrollToOptions) {
         __bx_Element_scrollTo(this.handle, options)
     }
 
-    /// IDL operation scrollTo
+    /// The **`scrollTo()`** method of the Element interface scrolls to a particular set of coordinates inside a given element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollTo)
     func scrollTo(x: float, y: float) {
         __bx_Element_scrollTo(this.handle, x, y)
     }
 
-    /// IDL operation scrollBy
+    /// The **`scrollBy()`** method of the Element interface scrolls an element by the given amount.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollBy)
     func scrollBy(options: ScrollToOptions) {
         __bx_Element_scrollBy(this.handle, options)
     }
 
-    /// IDL operation scrollBy
+    /// The **`scrollBy()`** method of the Element interface scrolls an element by the given amount.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollBy)
     func scrollBy(x: float, y: float) {
         __bx_Element_scrollBy(this.handle, x, y)
     }
 
-    /// IDL attribute scrollTop: unrestricted double
+    /// The **`scrollTop`** property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its top edge. This value is subpixel precise in modern browsers, meaning that it isn't necessarily a whole number.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollTop)
     func scrollTop(): float {
         return __bx_Element_get_scrollTop(this.handle)
     }
@@ -5692,7 +6122,9 @@ type Element {
         __bx_Element_set_scrollTop(this.handle, v)
     }
 
-    /// IDL attribute scrollLeft: unrestricted double
+    /// The **`scrollLeft`** property of the Element interface gets or sets the number of pixels by which an element's content is scrolled from its left edge. This value is subpixel precise in modern browsers, meaning that it isn't necessarily a whole number.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollLeft)
     func scrollLeft(): float {
         return __bx_Element_get_scrollLeft(this.handle)
     }
@@ -5701,37 +6133,51 @@ type Element {
         __bx_Element_set_scrollLeft(this.handle, v)
     }
 
-    /// IDL attribute scrollWidth: long
+    /// The **`scrollWidth`** read-only property of the Element interface is a measurement of the width of an element's content, including content not visible on the screen due to overflow.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollWidth)
     func scrollWidth(): int {
         return __bx_Element_get_scrollWidth(this.handle)
     }
 
-    /// IDL attribute scrollHeight: long
+    /// The **`scrollHeight`** read-only property of the Element interface is a measurement of the height of an element's content, including content not visible on the screen due to overflow.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollHeight)
     func scrollHeight(): int {
         return __bx_Element_get_scrollHeight(this.handle)
     }
 
-    /// IDL attribute clientTop: long
+    /// The **`clientTop`** read-only property of the Element interface returns the width of the top border of an element in pixels.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/clientTop)
     func clientTop(): int {
         return __bx_Element_get_clientTop(this.handle)
     }
 
-    /// IDL attribute clientLeft: long
+    /// The **`clientLeft`** read-only property of the Element interface returns the width of the left border of an element in pixels. It includes the width of the vertical scrollbar if the text direction of the element is right-to-left and if there is an overflow causing a left vertical scrollbar to be rendered. clientLeft does not include the left margin or the left padding.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/clientLeft)
     func clientLeft(): int {
         return __bx_Element_get_clientLeft(this.handle)
     }
 
-    /// IDL attribute clientWidth: long
+    /// The **`clientWidth`** read-only property of the Element interface is zero for inline elements and elements with no CSS; otherwise, it's the inner width of an element in pixels. It includes padding but excludes borders, margins, and vertical scrollbars (if present).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/clientWidth)
     func clientWidth(): int {
         return __bx_Element_get_clientWidth(this.handle)
     }
 
-    /// IDL attribute clientHeight: long
+    /// The **`clientHeight`** read-only property of the Element interface is zero for elements with no CSS or inline layout boxes; otherwise, it's the inner height of an element in pixels. It includes padding but excludes borders, margins, and horizontal scrollbars (if present).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/clientHeight)
     func clientHeight(): int {
         return __bx_Element_get_clientHeight(this.handle)
     }
 
-    /// IDL attribute currentCSSZoom: double
+    /// The **`currentCSSZoom`** read-only property of the Element interface provides the "effective" CSS zoom of an element, taking into account the zoom applied to the element and all its parent elements.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/currentCSSZoom)
     func currentCSSZoom(): float {
         return __bx_Element_get_currentCSSZoom(this.handle)
     }
@@ -7106,24 +7552,32 @@ extern {
     }
 }
 
-/// EventTarget - generated WebIDL binding. From dom spec.
+/// The **`EventTarget`** interface is implemented by objects that can receive events and may have listeners for them. In other words, any target of events implements the three methods associated with this interface.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget)
 type EventTarget {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL operation addEventListener
+    /// The **`addEventListener()`** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
     func addEventListener(type_: string, callback: any, options: any) {
         __bx_EventTarget_addEventListener(this.handle, type_, callback, options)
     }
 
-    /// IDL operation removeEventListener
+    /// The **`removeEventListener()`** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
     func removeEventListener(type_: string, callback: any, options: any) {
         __bx_EventTarget_removeEventListener(this.handle, type_, callback, options)
     }
 
-    /// IDL operation dispatchEvent
+    /// The **`dispatchEvent()`** method of the EventTarget sends an Event to the object, (synchronously) invoking the affected event listeners in the appropriate order. The normal event processing rules (including the capturing and optional bubbling phase) also apply to events dispatched manually with dispatchEvent().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/dispatchEvent)
     func dispatchEvent(event: Event): bool {
         return __bx_EventTarget_dispatchEvent(this.handle, event)
     }
@@ -7134,7 +7588,11 @@ type EventTarget {
     }
 }
 
-/// EventTarget factory - WebIDL constructor binding.
+/// Constructor for EventTarget.
+/// 
+/// The **`EventTarget`** interface is implemented by objects that can receive events and may have listeners for them. In other words, any target of events implements the three methods associated with this interface.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget)
 func newEventTarget(): EventTarget {
     return new EventTarget(__bx_EventTarget_construct())
 }
@@ -7174,7 +7632,9 @@ type HTMLCollection {
         return new Element(__bx_HTMLCollection_item(this.handle, index))
     }
 
-    /// IDL operation namedItem
+    /// The **`namedItem()`** method of the HTMLCollection interface returns the first Element in the collection whose id or name attribute match the specified name, or null if no element matches.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCollection/namedItem)
     func namedItem(name: string): option<Element> {
         return new Element(__bx_HTMLCollection_namedItem(this.handle, name))
     }
@@ -7216,49 +7676,67 @@ extern {
     }
 }
 
-/// NamedNodeMap - generated WebIDL binding. From dom spec.
+/// The **`NamedNodeMap`** interface represents a collection of Attr objects. Objects inside a NamedNodeMap are not in any particular order, unlike NodeList, although they may be accessed by an index as in an array.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap)
 type NamedNodeMap {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute length: unsigned long
+    /// The read-only **`length`** property of the NamedNodeMap interface is the number of objects stored in the map.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/length)
     func length(): int {
         return __bx_NamedNodeMap_get_length(this.handle)
     }
 
-    /// IDL operation item
+    /// The **`item()`** method of the NamedNodeMap interface returns the item in the map matching the index.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/item)
     func item(index: int): option<Attr> {
         return new Attr(__bx_NamedNodeMap_item(this.handle, index))
     }
 
-    /// IDL operation getNamedItem
+    /// The **`getNamedItem()`** method of the NamedNodeMap interface returns the Attr corresponding to the given name, or null if there is no corresponding attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/getNamedItem)
     func getNamedItem(qualifiedName: string): option<Attr> {
         return new Attr(__bx_NamedNodeMap_getNamedItem(this.handle, qualifiedName))
     }
 
-    /// IDL operation getNamedItemNS
+    /// The **`getNamedItemNS()`** method of the NamedNodeMap interface returns the Attr corresponding to the given local name in the given namespace, or null if there is no corresponding attribute.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/getNamedItemNS)
     func getNamedItemNS(namespace: option<string>, localName: string): option<Attr> {
         return new Attr(__bx_NamedNodeMap_getNamedItemNS(this.handle, namespace, localName))
     }
 
-    /// IDL operation setNamedItem
+    /// The **`setNamedItem()`** method of the NamedNodeMap interface puts the Attr identified by its name in the map. If there is already an Attr with the same name in the map, it is replaced.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/setNamedItem)
     func setNamedItem(attr: Attr): option<Attr> {
         return new Attr(__bx_NamedNodeMap_setNamedItem(this.handle, attr))
     }
 
-    /// IDL operation setNamedItemNS
+    /// The **`setNamedItemNS()`** method of the NamedNodeMap interface puts the Attr identified by its name in the map. If there was already an Attr with the same name in the map, it is replaced.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/setNamedItemNS)
     func setNamedItemNS(attr: Attr): option<Attr> {
         return new Attr(__bx_NamedNodeMap_setNamedItemNS(this.handle, attr))
     }
 
-    /// IDL operation removeNamedItem
+    /// The **`removeNamedItem()`** method of the NamedNodeMap interface removes the Attr corresponding to the given name from the map.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/removeNamedItem)
     func removeNamedItem(qualifiedName: string): Attr {
         return new Attr(__bx_NamedNodeMap_removeNamedItem(this.handle, qualifiedName))
     }
 
-    /// IDL operation removeNamedItemNS
+    /// The **`removeNamedItemNS()`** method of the NamedNodeMap interface removes the Attr corresponding to the given namespace and local name from the map.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NamedNodeMap/removeNamedItemNS)
     func removeNamedItemNS(namespace: option<string>, localName: string): Attr {
         return new Attr(__bx_NamedNodeMap_removeNamedItemNS(this.handle, namespace, localName))
     }
@@ -7316,7 +7794,9 @@ extern {
 }
 
 /// inherits EventTarget
-/// Node - generated WebIDL binding. From dom spec.
+/// The DOM **`Node`** interface is an abstract base class upon which many other DOM API objects are based, thus letting those object types be used similarly and often interchangeably. As an abstract class, there is no such thing as a plain Node object. All objects that implement Node functionality are based on one of its subclasses. Most notable are Document, Element, and DocumentFragment.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node)
 type Node {
     handle: any = none
     private _iterCursor: int = 0
@@ -7343,77 +7823,107 @@ type Node {
         return __bx_Node_when_(this.handle, type_, options)
     }
 
-    /// IDL attribute nodeType: unsigned short
+    /// The read-only **`nodeType`** property of a Node interface is an integer that identifies what the node is. It distinguishes different kinds of nodes from each other, such as elements, text, and comments.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/nodeType)
     func nodeType(): int {
         return __bx_Node_get_nodeType(this.handle)
     }
 
-    /// IDL attribute nodeName: DOMString
+    /// The read-only **`nodeName`** property of Node returns the name of the current node as a string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/nodeName)
     func nodeName(): string {
         return __bx_Node_get_nodeName(this.handle)
     }
 
-    /// IDL attribute baseURI: USVString
+    /// The read-only **`baseURI`** property of the Node interface returns the absolute base URL of the document containing the node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/baseURI)
     func baseURI(): string {
         return __bx_Node_get_baseURI(this.handle)
     }
 
-    /// IDL attribute isConnected: boolean
+    /// The read-only **`isConnected`** property of the Node interface returns a boolean indicating whether the node is connected (directly or indirectly) to a Document object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/isConnected)
     func isConnected(): bool {
         return __bx_Node_get_isConnected(this.handle)
     }
 
-    /// IDL attribute ownerDocument: Document
+    /// The read-only **`ownerDocument`** property of the Node interface returns the top-level document object of the node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/ownerDocument)
     func ownerDocument(): option<Document> {
         return new Document(__bx_Node_get_ownerDocument(this.handle))
     }
 
-    /// IDL operation getRootNode
+    /// The **`getRootNode()`** method of the Node interface returns the context object's root, which optionally includes the shadow root if it is available.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/getRootNode)
     func getRootNode(options: GetRootNodeOptions): Node {
         return new Node(__bx_Node_getRootNode(this.handle, options))
     }
 
-    /// IDL attribute parentNode: Node
+    /// The read-only **`parentNode`** property of the Node interface returns the parent of the specified node in the DOM tree.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/parentNode)
     func parentNode(): option<Node> {
         return new Node(__bx_Node_get_parentNode(this.handle))
     }
 
-    /// IDL attribute parentElement: Element
+    /// The read-only **`parentElement`** property of Node interface returns the DOM node's parent Element, or null if the node either has no parent, or its parent isn't a DOM Element. Node.parentNode on the other hand returns any kind of parent, regardless of its type.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/parentElement)
     func parentElement(): option<Element> {
         return new Element(__bx_Node_get_parentElement(this.handle))
     }
 
-    /// IDL operation hasChildNodes
+    /// The **`hasChildNodes()`** method of the Node interface returns a boolean value indicating whether the given Node has child nodes or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/hasChildNodes)
     func hasChildNodes(): bool {
         return __bx_Node_hasChildNodes(this.handle)
     }
 
-    /// IDL attribute childNodes: NodeList
+    /// The read-only **`childNodes`** property of the Node interface returns a live NodeList of child nodes of the given element where the first child node is assigned index 0. Child nodes include elements, text and comments.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/childNodes)
     func childNodes(): NodeList {
         return new NodeList(__bx_Node_get_childNodes(this.handle))
     }
 
-    /// IDL attribute firstChild: Node
+    /// The read-only **`firstChild`** property of the Node interface returns the node's first child in the tree, or null if the node has no children.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/firstChild)
     func firstChild(): option<Node> {
         return new Node(__bx_Node_get_firstChild(this.handle))
     }
 
-    /// IDL attribute lastChild: Node
+    /// The read-only **`lastChild`** property of the Node interface returns the last child of the node, or null if there are no child nodes.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/lastChild)
     func lastChild(): option<Node> {
         return new Node(__bx_Node_get_lastChild(this.handle))
     }
 
-    /// IDL attribute previousSibling: Node
+    /// The read-only **`previousSibling`** property of the Node interface returns the node immediately preceding the specified one in its parent's childNodes list, or null if the specified node is the first in that list.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/previousSibling)
     func previousSibling(): option<Node> {
         return new Node(__bx_Node_get_previousSibling(this.handle))
     }
 
-    /// IDL attribute nextSibling: Node
+    /// The read-only **`nextSibling`** property of the Node interface returns the node immediately following the specified one in their parent's childNodes, or returns null if the specified node is the last child in the parent element.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/nextSibling)
     func nextSibling(): option<Node> {
         return new Node(__bx_Node_get_nextSibling(this.handle))
     }
 
-    /// IDL attribute nodeValue: DOMString
+    /// The **`nodeValue`** property of the Node interface returns or sets the value of the current node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/nodeValue)
     func nodeValue(): option<string> {
         return __bx_Node_get_nodeValue(this.handle)
     }
@@ -7422,7 +7932,9 @@ type Node {
         __bx_Node_set_nodeValue(this.handle, v)
     }
 
-    /// IDL attribute textContent: DOMString
+    /// The **`textContent`** property of the Node interface represents the text content of the node and its descendants.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/textContent)
     func textContent(): option<string> {
         return __bx_Node_get_textContent(this.handle)
     }
@@ -7431,105 +7943,131 @@ type Node {
         __bx_Node_set_textContent(this.handle, v)
     }
 
-    /// IDL operation normalize
+    /// The **`normalize()`** method of the Node interface puts the specified node and all of its sub-tree into a normalized form. In a normalized sub-tree, no text nodes in the sub-tree are empty and there are no adjacent text nodes.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/normalize)
     func normalize() {
         __bx_Node_normalize(this.handle)
     }
 
-    /// IDL operation cloneNode
+    /// The **`cloneNode()`** method of the Node interface returns a duplicate of the node on which this method was called. Its parameter controls if the subtree contained in the node is also cloned or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/cloneNode)
     func cloneNode(subtree: bool): Node {
         return new Node(__bx_Node_cloneNode(this.handle, subtree))
     }
 
-    /// IDL operation isEqualNode
+    /// The **`isEqualNode()`** method of the Node interface tests whether two nodes are equal. Two nodes are equal when they have the same type, defining characteristics (for elements, this would be their ID, number of children, and so forth), its attributes match, and so on. The specific set of data points that must match varies depending on the types of the nodes.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/isEqualNode)
     func isEqualNode(otherNode: option<Node>): bool {
         return __bx_Node_isEqualNode(this.handle, otherNode)
     }
 
-    /// IDL operation isSameNode
+    /// The **`isSameNode()`** method of the Node interface is a legacy alias the for the === strict equality operator. That is, it tests whether two nodes are the same (in other words, whether they reference the same object).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/isSameNode)
     func isSameNode(otherNode: option<Node>): bool {
         return __bx_Node_isSameNode(this.handle, otherNode)
     }
 
-    /// IDL operation compareDocumentPosition
+    /// The **`compareDocumentPosition()`** method of the Node interface reports the position of its argument node relative to the node on which it is called.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/compareDocumentPosition)
     func compareDocumentPosition(other: Node): int {
         return __bx_Node_compareDocumentPosition(this.handle, other)
     }
 
-    /// IDL operation contains
+    /// The **`contains()`** method of the Node interface returns a boolean value indicating whether a node is a descendant of a given node, that is the node itself, one of its direct children (childNodes), one of the children's direct children, and so on.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/contains)
     func contains(other: option<Node>): bool {
         return __bx_Node_contains(this.handle, other)
     }
 
-    /// IDL operation lookupPrefix
+    /// The **`lookupPrefix()`** method of the Node interface returns a string containing the prefix for a given namespace URI, if present, and null if not. When multiple prefixes are possible, the first prefix is returned.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/lookupPrefix)
     func lookupPrefix(namespace: option<string>): option<string> {
         return __bx_Node_lookupPrefix(this.handle, namespace)
     }
 
-    /// IDL operation lookupNamespaceURI
+    /// The **`lookupNamespaceURI()`** method of the Node interface takes a prefix as parameter and returns the namespace URI associated with it on the given node if found (and null if not). This method's existence allows Node objects to be passed as a namespace resolver to XPathEvaluator.createExpression() and XPathEvaluator.evaluate().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/lookupNamespaceURI)
     func lookupNamespaceURI(prefix: option<string>): option<string> {
         return __bx_Node_lookupNamespaceURI(this.handle, prefix)
     }
 
-    /// IDL operation isDefaultNamespace
+    /// The **`isDefaultNamespace()`** method of the Node interface accepts a namespace URI as an argument. It returns a boolean value that is true if the namespace is the default namespace on the given node and false if not. The default namespace can be retrieved with Node.lookupNamespaceURI() by passing null as the argument.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/isDefaultNamespace)
     func isDefaultNamespace(namespace: option<string>): bool {
         return __bx_Node_isDefaultNamespace(this.handle, namespace)
     }
 
-    /// IDL operation insertBefore
+    /// The **`insertBefore()`** method of the Node interface inserts a node before a reference node as a child of a specified parent node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/insertBefore)
     func insertBefore(node: Node, child: option<Node>): Node {
         return new Node(__bx_Node_insertBefore(this.handle, node, child))
     }
 
-    /// IDL operation appendChild
+    /// The **`appendChild()`** method of the Node interface adds a node to the end of the list of children of a specified parent node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/appendChild)
     func appendChild(node: Node): Node {
         return new Node(__bx_Node_appendChild(this.handle, node))
     }
 
-    /// IDL operation replaceChild
+    /// The **`replaceChild()`** method of the Node interface replaces a child node within the given (parent) node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/replaceChild)
     func replaceChild(node: Node, child: Node): Node {
         return new Node(__bx_Node_replaceChild(this.handle, node, child))
     }
 
-    /// IDL operation removeChild
+    /// The **`removeChild()`** method of the Node interface removes a child node from the DOM and returns the removed node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Node/removeChild)
     func removeChild(child: Node): Node {
         return new Node(__bx_Node_removeChild(this.handle, child))
     }
 }
 
-/// Node.ELEMENT_NODE - WebIDL const
+///  node is an element.
 const Node_ELEMENT_NODE: int = 1
 /// Node.ATTRIBUTE_NODE - WebIDL const
 const Node_ATTRIBUTE_NODE: int = 2
-/// Node.TEXT_NODE - WebIDL const
+///  node is a Text node.
 const Node_TEXT_NODE: int = 3
-/// Node.CDATA_SECTION_NODE - WebIDL const
+///  node is a CDATASection node.
 const Node_CDATA_SECTION_NODE: int = 4
 /// Node.ENTITY_REFERENCE_NODE - WebIDL const
 const Node_ENTITY_REFERENCE_NODE: int = 5
 /// Node.ENTITY_NODE - WebIDL const
 const Node_ENTITY_NODE: int = 6
-/// Node.PROCESSING_INSTRUCTION_NODE - WebIDL const
+///  node is a ProcessingInstruction node.
 const Node_PROCESSING_INSTRUCTION_NODE: int = 7
-/// Node.COMMENT_NODE - WebIDL const
+///  node is a Comment node.
 const Node_COMMENT_NODE: int = 8
-/// Node.DOCUMENT_NODE - WebIDL const
+///  node is a document.
 const Node_DOCUMENT_NODE: int = 9
-/// Node.DOCUMENT_TYPE_NODE - WebIDL const
+///  node is a doctype.
 const Node_DOCUMENT_TYPE_NODE: int = 10
-/// Node.DOCUMENT_FRAGMENT_NODE - WebIDL const
+///  node is a DocumentFragment node.
 const Node_DOCUMENT_FRAGMENT_NODE: int = 11
 /// Node.NOTATION_NODE - WebIDL const
 const Node_NOTATION_NODE: int = 12
-/// Node.DOCUMENT_POSITION_DISCONNECTED - WebIDL const
+///  Set when node and other are not in the same tree.
 const Node_DOCUMENT_POSITION_DISCONNECTED: int = 0x01
-/// Node.DOCUMENT_POSITION_PRECEDING - WebIDL const
+///  Set when other is preceding node.
 const Node_DOCUMENT_POSITION_PRECEDING: int = 0x02
-/// Node.DOCUMENT_POSITION_FOLLOWING - WebIDL const
+///  Set when other is following node.
 const Node_DOCUMENT_POSITION_FOLLOWING: int = 0x04
-/// Node.DOCUMENT_POSITION_CONTAINS - WebIDL const
+///  Set when other is an ancestor of node.
 const Node_DOCUMENT_POSITION_CONTAINS: int = 0x08
-/// Node.DOCUMENT_POSITION_CONTAINED_BY - WebIDL const
+///  Set when other is a descendant of node.
 const Node_DOCUMENT_POSITION_CONTAINED_BY: int = 0x10
 /// Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC - WebIDL const
 const Node_DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: int = 0x20
@@ -7642,19 +8180,25 @@ extern {
     }
 }
 
-/// NodeList - generated WebIDL binding. From dom spec.
+/// **`NodeList`** objects are collections of nodes, usually returned by properties such as Node.childNodes and methods such as document.querySelectorAll().
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NodeList)
 type NodeList {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL operation item
+    /// Returns a node from a NodeList by index. This method doesn't throw exceptions as long as you provide arguments. A value of null is returned if the index is out of range, and a TypeError is thrown if no argument is provided.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NodeList/item)
     func item(index: int): option<Node> {
         return new Node(__bx_NodeList_item(this.handle, index))
     }
 
-    /// IDL attribute length: unsigned long
+    /// The **`NodeList.length`** property returns the number of items in a NodeList.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NodeList/length)
     func length(): int {
         return __bx_NodeList_get_length(this.handle)
     }
@@ -7696,7 +8240,9 @@ extern {
 }
 
 /// inherits AbstractRange
-/// Range - generated WebIDL binding. From dom spec.
+/// The **`Range`** interface represents a fragment of a document that can contain nodes and parts of text nodes.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range)
 type Range {
     handle: any = none
     private _iterCursor: int = 0
@@ -7728,122 +8274,171 @@ type Range {
         return __bx_Range_get_collapsed(this.handle)
     }
 
-    /// IDL attribute commonAncestorContainer: Node
+    /// The **`Range.commonAncestorContainer`** read-only property returns the deepest — or furthest down the document tree — Node that contains both boundary points of the Range. This means that if startContainer and endContainer both refer to the same node, this node is the common ancestor container.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/commonAncestorContainer)
     func commonAncestorContainer(): Node {
         return new Node(__bx_Range_get_commonAncestorContainer(this.handle))
     }
 
-    /// IDL operation setStart
+    /// The **`Range.setStart()`** method sets the start position of a Range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/setStart)
     func setStart(node: Node, offset: int) {
         __bx_Range_setStart(this.handle, node, offset)
     }
 
-    /// IDL operation setEnd
+    /// The **`Range.setEnd()`** method sets the end position of a Range to be located at the given offset into the specified node. Setting the end point above (higher in the document) than the start point will result in a collapsed range with the start and end points both set to the specified end position.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/setEnd)
     func setEnd(node: Node, offset: int) {
         __bx_Range_setEnd(this.handle, node, offset)
     }
 
-    /// IDL operation setStartBefore
+    /// The **`Range.setStartBefore()`** method sets the start position of a Range relative to another Node. The parent Node of the start of the Range will be the same as that for the referenceNode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/setStartBefore)
     func setStartBefore(node: Node) {
         __bx_Range_setStartBefore(this.handle, node)
     }
 
-    /// IDL operation setStartAfter
+    /// The **`Range.setStartAfter()`** method sets the start position of a Range relative to a Node. The parent Node of the start of the Range will be the same as that for the referenceNode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/setStartAfter)
     func setStartAfter(node: Node) {
         __bx_Range_setStartAfter(this.handle, node)
     }
 
-    /// IDL operation setEndBefore
+    /// The **`Range.setEndBefore()`** method sets the end position of a Range relative to another Node. The parent Node of end of the Range will be the same as that for the referenceNode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/setEndBefore)
     func setEndBefore(node: Node) {
         __bx_Range_setEndBefore(this.handle, node)
     }
 
-    /// IDL operation setEndAfter
+    /// The **`Range.setEndAfter()`** method sets the end position of a Range relative to another Node. The parent Node of end of the Range will be the same as that for the referenceNode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/setEndAfter)
     func setEndAfter(node: Node) {
         __bx_Range_setEndAfter(this.handle, node)
     }
 
-    /// IDL operation collapse
+    /// The **`collapse()`** method of the Range interface collapses the Range to one of its boundary points.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/collapse)
     func collapse(toStart: bool) {
         __bx_Range_collapse(this.handle, toStart)
     }
 
-    /// IDL operation selectNode
+    /// The **`Range.selectNode()`** method sets the Range to contain the Node and its contents. The parent Node of the start and end of the Range will be the same as the parent of the referenceNode.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/selectNode)
     func selectNode(node: Node) {
         __bx_Range_selectNode(this.handle, node)
     }
 
-    /// IDL operation selectNodeContents
+    /// The **`Range.selectNodeContents()`** method sets the Range to contain the contents of a Node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/selectNodeContents)
     func selectNodeContents(node: Node) {
         __bx_Range_selectNodeContents(this.handle, node)
     }
 
-    /// IDL operation compareBoundaryPoints
+    /// The **`compareBoundaryPoints()`** method of the Range interface compares the boundary points of the Range with those of another range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/compareBoundaryPoints)
     func compareBoundaryPoints(how: int, sourceRange: Range): int {
         return __bx_Range_compareBoundaryPoints(this.handle, how, sourceRange)
     }
 
-    /// IDL operation deleteContents
+    /// The **`Range.deleteContents()`** method removes all completely-selected nodes within this range from the document. For the partially selected nodes at the start or end of the range, only the selected portion of the text is deleted, while the node itself remains intact. Afterwards, the range is collapsed to the end of the last selected node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/deleteContents)
     func deleteContents() {
         __bx_Range_deleteContents(this.handle)
     }
 
-    /// IDL operation extractContents
+    /// The **`extractContents()`** method of the Range interface is similar to a combination of Range.cloneContents() and Range.deleteContents(). It removes the child Nodes of the range from the document, clones them, and returns them as a new DocumentFragment object. For partially selected nodes, only the selected text is deleted, but all containing parent nodes up to the common ancestor are cloned as well, resulting in two copies of these nodes, one in the original document and one in the extracted fragment.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/extractContents)
     func extractContents(): DocumentFragment {
         return new DocumentFragment(__bx_Range_extractContents(this.handle))
     }
 
-    /// IDL operation cloneContents
+    /// The **`cloneContents()`** method of the Range interface copies the selected Node children of the range's commonAncestorContainer and puts them in a new DocumentFragment object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/cloneContents)
     func cloneContents(): DocumentFragment {
         return new DocumentFragment(__bx_Range_cloneContents(this.handle))
     }
 
-    /// IDL operation insertNode
+    /// The **`Range.insertNode()`** method inserts a node at the start of the Range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/insertNode)
     func insertNode(node: Node) {
         __bx_Range_insertNode(this.handle, node)
     }
 
-    /// IDL operation surroundContents
+    /// The **`surroundContents()`** method of the Range interface surrounds the selected content by a provided node. It extracts the contents of the range, replaces the children of newParent with the extracted contents, inserts newParent at the location of the extracted contents, and makes the range select newParent.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/surroundContents)
     func surroundContents(newParent: Node) {
         __bx_Range_surroundContents(this.handle, newParent)
     }
 
-    /// IDL operation cloneRange
+    /// The **`Range.cloneRange()`** method returns a Range object with boundary points identical to the cloned Range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/cloneRange)
     func cloneRange(): Range {
         return new Range(__bx_Range_cloneRange(this.handle))
     }
 
-    /// IDL operation detach
+    /// The **`Range.detach()`** method does nothing. It used to disable the Range object and enable the browser to release associated resources. The method has been kept for compatibility.
+    /// @deprecated
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/detach)
     func detach() {
         __bx_Range_detach(this.handle)
     }
 
-    /// IDL operation isPointInRange
+    /// The **`isPointInRange()`** method of the Range interface determines whether a specified point is within the Range. The point is specified by a reference node and an offset within that node. It is equivalent to calling Range.comparePoint() and checking if the result is 0.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/isPointInRange)
     func isPointInRange(node: Node, offset: int): bool {
         return __bx_Range_isPointInRange(this.handle, node, offset)
     }
 
-    /// IDL operation comparePoint
+    /// The **`comparePoint()`** method of the Range interface determines whether a specified point is before, within, or after the Range. The point is specified by a reference node and an offset within that node.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/comparePoint)
     func comparePoint(node: Node, offset: int): int {
         return __bx_Range_comparePoint(this.handle, node, offset)
     }
 
-    /// IDL operation intersectsNode
+    /// The **`Range.intersectsNode()`** method returns a boolean indicating whether the given Node intersects the Range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/intersectsNode)
     func intersectsNode(node: Node): bool {
         return __bx_Range_intersectsNode(this.handle, node)
     }
 
-    /// IDL operation createContextualFragment
+    /// The **`Range.createContextualFragment()`** method of the Range interface returns a DocumentFragment representing the parsed input HTML or XML.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/createContextualFragment)
     func createContextualFragment(string_: any): DocumentFragment {
         return new DocumentFragment(__bx_Range_createContextualFragment(this.handle, string_))
     }
 
-    /// IDL operation getClientRects
+    /// The **`Range.getClientRects()`** method returns a list of DOMRect objects representing the area of the screen occupied by the range. This is created by aggregating the results of calls to Element.getClientRects() for all the elements in the range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/getClientRects)
     func getClientRects(): any {
         return __bx_Range_getClientRects(this.handle)
     }
 
-    /// IDL operation getBoundingClientRect
+    /// The **`Range.getBoundingClientRect()`** method returns a DOMRect object that bounds the contents of the range; this is a rectangle enclosing the union of the bounding rectangles for all the elements in the range.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range/getBoundingClientRect)
     func getBoundingClientRect(): DOMRect {
         return new DOMRect(__bx_Range_getBoundingClientRect(this.handle))
     }
@@ -7858,7 +8453,11 @@ const Range_END_TO_END: int = 2
 /// Range.END_TO_START - WebIDL const
 const Range_END_TO_START: int = 3
 
-/// Range factory - WebIDL constructor binding.
+/// Constructor for Range.
+/// 
+/// The **`Range`** interface represents a fragment of a document that can contain nodes and parts of text nodes.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Range)
 func newRange(): Range {
     return new Range(__bx_Range_construct())
 }
@@ -7957,7 +8556,9 @@ extern {
 }
 
 /// inherits CharacterData
-/// Text - generated WebIDL binding. From dom spec.
+/// The **`Text`** interface represents a text node in a DOM tree.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Text)
 type Text {
     handle: any = none
     private _iterCursor: int = 0
@@ -8206,12 +8807,16 @@ type Text {
         __bx_Text_remove(this.handle)
     }
 
-    /// IDL operation splitText
+    /// The **`splitText()`** method of the Text interface breaks the Text node into two nodes at the specified offset, keeping both nodes in the tree as siblings.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Text/splitText)
     func splitText(offset: int): Text {
         return new Text(__bx_Text_splitText(this.handle, offset))
     }
 
-    /// IDL attribute wholeText: DOMString
+    /// The read-only **`wholeText`** property of the Text interface returns the full text of all Text nodes logically adjacent to the node. The text is concatenated in document order. This allows specifying any text node and obtaining all adjacent text as a single string.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Text/wholeText)
     func wholeText(): string {
         return __bx_Text_get_wholeText(this.handle)
     }
@@ -8242,7 +8847,11 @@ type Text {
     }
 }
 
-/// Text factory - WebIDL constructor binding.
+/// Constructor for Text.
+/// 
+/// The **`Text`** interface represents a text node in a DOM tree.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Text)
 func newText(data: string): Text {
     return new Text(__bx_Text_construct(data))
 }
@@ -8421,14 +9030,18 @@ extern {
     }
 }
 
-/// URL - generated WebIDL binding. From url spec.
+/// The **`URL`** interface is used to parse, construct, normalize, and encode URLs. It works by providing properties which allow you to easily read and modify the components of a URL.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL)
 type URL {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute href: USVString
+    /// The **`href`** property of the URL interface is a string containing the whole URL.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/href)
     func href(): string {
         return __bx_URL_get_href(this.handle)
     }
@@ -8437,12 +9050,16 @@ type URL {
         __bx_URL_set_href(this.handle, v)
     }
 
-    /// IDL attribute origin: USVString
+    /// The **`origin`** read-only property of the URL interface returns a string containing the Unicode serialization of the origin of the represented URL.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/origin)
     func origin(): string {
         return __bx_URL_get_origin(this.handle)
     }
 
-    /// IDL attribute protocol: USVString
+    /// The **`protocol`** property of the URL interface is a string containing the protocol or scheme of the URL, including the final ":".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/protocol)
     func protocol(): string {
         return __bx_URL_get_protocol(this.handle)
     }
@@ -8451,7 +9068,9 @@ type URL {
         __bx_URL_set_protocol(this.handle, v)
     }
 
-    /// IDL attribute username: USVString
+    /// The **`username`** property of the URL interface is a string containing the username component of the URL. If the URL does not have a username, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/username)
     func username(): string {
         return __bx_URL_get_username(this.handle)
     }
@@ -8460,7 +9079,9 @@ type URL {
         __bx_URL_set_username(this.handle, v)
     }
 
-    /// IDL attribute password: USVString
+    /// The **`password`** property of the URL interface is a string containing the password component of the URL. If the URL does not have a password, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/password)
     func password(): string {
         return __bx_URL_get_password(this.handle)
     }
@@ -8469,7 +9090,9 @@ type URL {
         __bx_URL_set_password(this.handle, v)
     }
 
-    /// IDL attribute host: USVString
+    /// The **`host`** property of the URL interface is a string containing the host, which is the hostname, and then, if the port of the URL is nonempty, a ":", followed by the port of the URL. If the URL does not have a hostname, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/host)
     func host(): string {
         return __bx_URL_get_host(this.handle)
     }
@@ -8478,7 +9101,9 @@ type URL {
         __bx_URL_set_host(this.handle, v)
     }
 
-    /// IDL attribute hostname: USVString
+    /// The **`hostname`** property of the URL interface is a string containing either the domain name or IP address of the URL. If the URL does not have a hostname, this property contains an empty string, "". IPv4 and IPv6 addresses are normalized, such as stripping leading zeros, and domain names are converted to IDN.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/hostname)
     func hostname(): string {
         return __bx_URL_get_hostname(this.handle)
     }
@@ -8487,7 +9112,9 @@ type URL {
         __bx_URL_set_hostname(this.handle, v)
     }
 
-    /// IDL attribute port: USVString
+    /// The **`port`** property of the URL interface is a string containing the port number of the URL. If the port is the default for the protocol (80 for ws: and http:, 443 for wss: and https:, and 21 for ftp:), this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/port)
     func port(): string {
         return __bx_URL_get_port(this.handle)
     }
@@ -8496,7 +9123,9 @@ type URL {
         __bx_URL_set_port(this.handle, v)
     }
 
-    /// IDL attribute pathname: USVString
+    /// The **`pathname`** property of the URL interface represents a location in a hierarchical structure. It is a string constructed from a list of path segments, each of which is prefixed by a / character.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/pathname)
     func pathname(): string {
         return __bx_URL_get_pathname(this.handle)
     }
@@ -8505,7 +9134,9 @@ type URL {
         __bx_URL_set_pathname(this.handle, v)
     }
 
-    /// IDL attribute search: USVString
+    /// The **`search`** property of the URL interface is a search string, also called a query string, that is a string containing a "?" followed by the parameters of the URL. If the URL does not have a search query, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/search)
     func search(): string {
         return __bx_URL_get_search(this.handle)
     }
@@ -8514,12 +9145,16 @@ type URL {
         __bx_URL_set_search(this.handle, v)
     }
 
-    /// IDL attribute searchParams: URLSearchParams
+    /// The **`searchParams`** read-only property of the URL interface returns a URLSearchParams object allowing access to the GET decoded query arguments contained in the URL.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/searchParams)
     func searchParams(): URLSearchParams {
         return new URLSearchParams(__bx_URL_get_searchParams(this.handle))
     }
 
-    /// IDL attribute hash: USVString
+    /// The **`hash`** property of the URL interface is a string containing a "#" followed by the fragment identifier of the URL. If the URL does not have a fragment identifier, this property contains an empty string, "".
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/hash)
     func hash(): string {
         return __bx_URL_get_hash(this.handle)
     }
@@ -8528,30 +9163,44 @@ type URL {
         __bx_URL_set_hash(this.handle, v)
     }
 
-    /// IDL operation toJSON
+    /// The **`toJSON()`** method of the URL interface returns a string containing a serialized version of the URL, although in practice it seems to have the same effect as URL.toString().
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/toJSON)
     func toJSON(): string {
         return __bx_URL_toJSON(this.handle)
     }
 }
 
-/// URL factory - WebIDL constructor binding.
+/// Constructor for URL.
+/// 
+/// The **`URL`** interface is used to parse, construct, normalize, and encode URLs. It works by providing properties which allow you to easily read and modify the components of a URL.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL)
 func newURL(url: string, base: string): URL {
     return new URL(__bx_URL_construct(url, base))
 }
 
-/// URL.parse - WebIDL static method.
+/// The **`URL.parse()`** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
 func URLParse(url: string, base: string): option<URL> {
     return new URL(__bx_URL_static_parse(url, base))
 }
-/// URL.canParse - WebIDL static method.
+/// The **`URL.canParse()`** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
 func URLCanParse(url: string, base: string): bool {
     return __bx_URL_static_canParse(url, base)
 }
-/// URL.createObjectURL - WebIDL static method.
+/// The **`createObjectURL()`** static method of the URL interface creates a string containing a blob URL pointing to the object given in the parameter.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/createObjectURL_static)
 func URLCreateObjectURL(obj: any): string {
     return __bx_URL_static_createObjectURL(obj)
 }
-/// URL.revokeObjectURL - WebIDL static method.
+/// The **`revokeObjectURL()`** static method of the URL interface releases an existing object URL which was previously created by calling URL.createObjectURL().
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/revokeObjectURL_static)
 func URLRevokeObjectURL(url: string) {
     __bx_URL_static_revokeObjectURL(url)
 }
@@ -8643,49 +9292,67 @@ extern {
     }
 }
 
-/// URLSearchParams - generated WebIDL binding. From url spec.
+/// The **`URLSearchParams`** interface defines utility methods to work with the query string of a URL.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams)
 type URLSearchParams {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute size: unsigned long
+    /// The **`size`** read-only property of the URLSearchParams interface indicates the total number of search parameter entries.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/size)
     func size(): int {
         return __bx_URLSearchParams_get_size(this.handle)
     }
 
-    /// IDL operation append
+    /// The **`append()`** method of the URLSearchParams interface appends a specified key/value pair as a new search parameter.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/append)
     func append(name: string, value: string) {
         __bx_URLSearchParams_append(this.handle, name, value)
     }
 
-    /// IDL operation delete
+    /// The **`delete()`** method of the URLSearchParams interface deletes specified parameters and their associated value(s) from the list of all search parameters.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/delete)
     func delete(name: string, value: string) {
         __bx_URLSearchParams_delete(this.handle, name, value)
     }
 
-    /// IDL operation get
+    /// The **`get()`** method of the URLSearchParams interface returns the first value associated to the given search parameter.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/get)
     func get(name: string): option<string> {
         return __bx_URLSearchParams_get(this.handle, name)
     }
 
-    /// IDL operation getAll
+    /// The **`getAll()`** method of the URLSearchParams interface returns all the values associated with a given search parameter as an array.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/getAll)
     func getAll(name: string): []string {
         return __bx_URLSearchParams_getAll(this.handle, name)
     }
 
-    /// IDL operation has
+    /// The **`has()`** method of the URLSearchParams interface returns a boolean value that indicates whether the specified parameter is in the search parameters.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/has)
     func has(name: string, value: string): bool {
         return __bx_URLSearchParams_has(this.handle, name, value)
     }
 
-    /// IDL operation set
+    /// The **`set()`** method of the URLSearchParams interface sets the value associated with a given search parameter to the given value. If there were several matching values, this method deletes the others. If the search parameter doesn't exist, this method creates it.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/set)
     func set(name: string, value: string) {
         __bx_URLSearchParams_set(this.handle, name, value)
     }
 
-    /// IDL operation sort
+    /// The **`URLSearchParams.sort()`** method sorts all key/value pairs contained in this object in place and returns undefined. Key/value pairs are sorted by the values of the UTF-16 code units of the keys. This method uses a stable sorting algorithm (i.e., the relative order between key/value pairs with equal keys will be preserved).
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams/sort)
     func sort() {
         __bx_URLSearchParams_sort(this.handle)
     }
@@ -8704,7 +9371,11 @@ type URLSearchParams {
     }
 }
 
-/// URLSearchParams factory - WebIDL constructor binding.
+/// Constructor for URLSearchParams.
+/// 
+/// The **`URLSearchParams`** interface defines utility methods to work with the query string of a URL.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URLSearchParams)
 func newURLSearchParams(init: any): URLSearchParams {
     return new URLSearchParams(__bx_URLSearchParams_construct(init))
 }

@@ -1,38 +1,52 @@
 package browserx on frontend
 
-/// Headers - generated WebIDL binding. From fetch spec.
+/// The **`Headers`** interface of the Fetch API allows you to perform various actions on HTTP request and response headers. These actions include retrieving, setting, adding to, and removing headers from the list of the request's headers.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers)
 type Headers {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL operation append
+    /// The **`append()`** method of the Headers interface appends a new value onto an existing header inside a Headers object, or adds the header if it does not already exist.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/append)
     func append(name: string, value: string) {
         __bx_Headers_append(this.handle, name, value)
     }
 
-    /// IDL operation delete
+    /// The **`delete()`** method of the Headers interface deletes a header from the current Headers object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/delete)
     func delete(name: string) {
         __bx_Headers_delete(this.handle, name)
     }
 
-    /// IDL operation get
+    /// The **`get()`** method of the Headers interface returns a byte string of all the values of a header within a Headers object with a given name. If the requested header doesn't exist in the Headers object, it returns null.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/get)
     func get(name: string): option<string> {
         return __bx_Headers_get(this.handle, name)
     }
 
-    /// IDL operation getSetCookie
+    /// The **`getSetCookie()`** method of the Headers interface returns an array containing the values of all Set-Cookie headers associated with a response. This allows Headers objects to handle having multiple Set-Cookie headers, which wasn't possible prior to its implementation.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/getSetCookie)
     func getSetCookie(): []string {
         return __bx_Headers_getSetCookie(this.handle)
     }
 
-    /// IDL operation has
+    /// The **`has()`** method of the Headers interface returns a boolean stating whether a Headers object contains a certain header.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/has)
     func has(name: string): bool {
         return __bx_Headers_has(this.handle, name)
     }
 
-    /// IDL operation set
+    /// The **`set()`** method of the Headers interface sets a new value for an existing header inside a Headers object, or adds the header if it does not already exist.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/set)
     func set(name: string, value: string) {
         __bx_Headers_set(this.handle, name, value)
     }
@@ -51,7 +65,11 @@ type Headers {
     }
 }
 
-/// Headers factory - WebIDL constructor binding.
+/// Constructor for Headers.
+/// 
+/// The **`Headers`** interface of the Fetch API allows you to perform various actions on HTTP request and response headers. These actions include retrieving, setting, adding to, and removing headers from the list of the request's headers.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers)
 func newHeaders(init: any): Headers {
     return new Headers(__bx_Headers_construct(init))
 }
@@ -83,69 +101,95 @@ extern {
     }
 }
 
-/// Request - generated WebIDL binding. From fetch spec.
+/// The **`Request`** interface of the Fetch API represents a resource request.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request)
 type Request {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute method: ByteString
+    /// The **`method`** read-only property of the Request interface contains the request's method (GET, POST, etc.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/method)
     func method(): string {
         return __bx_Request_get_method(this.handle)
     }
 
-    /// IDL attribute url: USVString
+    /// The **`url`** read-only property of the Request interface contains the URL of the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/url)
     func url(): string {
         return __bx_Request_get_url(this.handle)
     }
 
-    /// IDL attribute headers: Headers
+    /// The **`headers`** read-only property of the Request interface contains the Headers object associated with the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/headers)
     func headers(): Headers {
         return new Headers(__bx_Request_get_headers(this.handle))
     }
 
-    /// IDL attribute destination: RequestDestination
+    /// The **`destination`** read-only property of the Request interface returns a string describing the type of content being requested.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/destination)
     func destination(): RequestDestination {
         return __bx_Request_get_destination(this.handle)
     }
 
-    /// IDL attribute referrer: USVString
+    /// The **`referrer`** read-only property of the Request interface is set by the user agent to be the referrer of the Request. (e.g., client, no-referrer, or a URL.)
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/referrer)
     func referrer(): string {
         return __bx_Request_get_referrer(this.handle)
     }
 
-    /// IDL attribute referrerPolicy: ReferrerPolicy
+    /// The **`referrerPolicy`** read-only property of the Request interface returns the referrer policy, which governs what referrer information, sent in the Referer header, should be included with the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/referrerPolicy)
     func referrerPolicy(): ReferrerPolicy {
         return __bx_Request_get_referrerPolicy(this.handle)
     }
 
-    /// IDL attribute mode: RequestMode
+    /// The **`mode`** read-only property of the Request interface contains the mode of the request (e.g., cors, no-cors, same-origin, or navigate.) This is used to determine if cross-origin requests lead to valid responses, and which properties of the response are readable.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/mode)
     func mode(): RequestMode {
         return __bx_Request_get_mode(this.handle)
     }
 
-    /// IDL attribute credentials: RequestCredentials
+    /// The **`credentials`** read-only property of the Request interface reflects the value given to the Request() constructor in the credentials option. It determines whether or not the browser sends credentials with the request, as well as whether any Set-Cookie response headers are respected.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/credentials)
     func credentials(): RequestCredentials {
         return __bx_Request_get_credentials(this.handle)
     }
 
-    /// IDL attribute cache: RequestCache
+    /// The **`cache`** read-only property of the Request interface contains the cache mode of the request. It controls how the request will interact with the browser's HTTP cache.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/cache)
     func cache(): RequestCache {
         return __bx_Request_get_cache(this.handle)
     }
 
-    /// IDL attribute redirect: RequestRedirect
+    /// The **`redirect`** read-only property of the Request interface contains the mode for how redirects are handled.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/redirect)
     func redirect(): RequestRedirect {
         return __bx_Request_get_redirect(this.handle)
     }
 
-    /// IDL attribute integrity: DOMString
+    /// The **`integrity`** read-only property of the Request interface contains the subresource integrity value of the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/integrity)
     func integrity(): string {
         return __bx_Request_get_integrity(this.handle)
     }
 
-    /// IDL attribute keepalive: boolean
+    /// The **`keepalive`** read-only property of the Request interface contains the request's keepalive setting (true or false), which indicates whether the browser will keep the associated request alive if the page that initiated it is unloaded before the request is complete.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/keepalive)
     func keepalive(): bool {
         return __bx_Request_get_keepalive(this.handle)
     }
@@ -160,7 +204,9 @@ type Request {
         return __bx_Request_get_isHistoryNavigation(this.handle)
     }
 
-    /// IDL attribute signal: AbortSignal
+    /// The read-only **`signal`** property of the Request interface returns the AbortSignal associated with the request.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/signal)
     func signal(): AbortSignal {
         return new AbortSignal(__bx_Request_get_signal(this.handle))
     }
@@ -170,7 +216,9 @@ type Request {
         return __bx_Request_get_duplex(this.handle)
     }
 
-    /// IDL operation clone
+    /// The **`clone()`** method of the Request interface creates a copy of the current Request object.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/clone)
     func clone(): Request {
         return new Request(__bx_Request_clone(this.handle))
     }
@@ -226,7 +274,11 @@ type Request {
     }
 }
 
-/// Request factory - WebIDL constructor binding.
+/// Constructor for Request.
+/// 
+/// The **`Request`** interface of the Fetch API represents a resource request.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request)
 func newRequest(input: any, init: RequestInit): Request {
     return new Request(__bx_Request_construct(input, init))
 }
@@ -318,49 +370,67 @@ extern {
     }
 }
 
-/// Response - generated WebIDL binding. From fetch spec.
+/// The **`Response`** interface of the Fetch API represents the response to a request.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response)
 type Response {
     handle: any = none
     private _iterCursor: int = 0
 
     new(handle: any) { this.handle = handle }
 
-    /// IDL attribute type: ResponseType
+    /// The **`type`** read-only property of the Response interface contains the type of the response. The type determines whether scripts are able to access the response body and headers.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/type)
     func type_(): ResponseType {
         return __bx_Response_get_type_(this.handle)
     }
 
-    /// IDL attribute url: USVString
+    /// The **`url`** read-only property of the Response interface contains the URL of the response. The value of the url property will be the final URL obtained after any redirects.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/url)
     func url(): string {
         return __bx_Response_get_url(this.handle)
     }
 
-    /// IDL attribute redirected: boolean
+    /// The **`redirected`** read-only property of the Response interface indicates whether or not the response is the result of a request you made which was redirected.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/redirected)
     func redirected(): bool {
         return __bx_Response_get_redirected(this.handle)
     }
 
-    /// IDL attribute status: unsigned short
+    /// The **`status`** read-only property of the Response interface contains the HTTP status codes of the response.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/status)
     func status(): int {
         return __bx_Response_get_status(this.handle)
     }
 
-    /// IDL attribute ok: boolean
+    /// The **`ok`** read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/ok)
     func ok(): bool {
         return __bx_Response_get_ok(this.handle)
     }
 
-    /// IDL attribute statusText: ByteString
+    /// The **`statusText`** read-only property of the Response interface contains the status message corresponding to the HTTP status code in Response.status.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/statusText)
     func statusText(): string {
         return __bx_Response_get_statusText(this.handle)
     }
 
-    /// IDL attribute headers: Headers
+    /// The **`headers`** read-only property of the Response interface contains the Headers object associated with the response.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/headers)
     func headers(): Headers {
         return new Headers(__bx_Response_get_headers(this.handle))
     }
 
-    /// IDL operation clone
+    /// The **`clone()`** method of the Response interface creates a clone of a response object, identical in every way, but stored in a different variable.
+    /// 
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/clone)
     func clone(): Response {
         return new Response(__bx_Response_clone(this.handle))
     }
@@ -411,20 +481,30 @@ type Response {
     }
 }
 
-/// Response factory - WebIDL constructor binding.
+/// Constructor for Response.
+/// 
+/// The **`Response`** interface of the Fetch API represents the response to a request.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response)
 func newResponse(body: any, init: ResponseInit): Response {
     return new Response(__bx_Response_construct(body, init))
 }
 
-/// Response.error - WebIDL static method.
+/// The **`error()`** static method of the Response interface returns a new Response object associated with a network error.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/error_static)
 func ResponseError(): Response {
     return new Response(__bx_Response_static_error())
 }
-/// Response.redirect - WebIDL static method.
+/// The **`redirect()`** static method of the Response interface returns a Response resulting in a redirect to the specified URL.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/redirect_static)
 func ResponseRedirect(url: string, status: int): Response {
     return new Response(__bx_Response_static_redirect(url, status))
 }
-/// Response.json - WebIDL static method.
+/// The **`json()`** static method of the Response interface returns a Response that contains the provided JSON data as body, and a Content-Type header which is set to application/json. The response status, status message, and additional headers can also be set.
+/// 
+/// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/json_static)
 func ResponseJson(data: any, init: ResponseInit): Response {
     return new Response(__bx_Response_static_json(data, init))
 }
